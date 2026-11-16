@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "Omni"
+  },
+  "sidebar": {
+    "navigation": "القائمة الرئيسية",
+    "search": "ابحث أو انتقل إلى...",
+    "noResults": "لا توجد نتائج",
+    "collapse": "طي القائمة",
+    "expand": "توسيع القائمة",
+    "switchWorkspace": "تبديل مساحة العمل",
+    "userMenu": "قائمة المستخدم",
+    "sections": {
+      "engage": "التفاعل",
+      "configure": "التهيئة"
+    },
+    "nav": {
+      "home": "الرئيسية",
+      "inbox": "صندوق الوارد",
+      "calls": "المكالمات",
+      "contacts": "جهات الاتصال",
+      "campaigns": "الحملات",
+      "automation": "الأتمتة",
+      "flows": "مسارات العمل",
+      "chatbots": "روبوتات المحادثة",
+      "callFlows": "مسارات المكالمات",
+      "whatsappForms": "نماذج واتساب",
+      "commentToDm": "من التعليق إلى الرسائل",
+      "reports": "التقارير",
+      "channels": "القنوات",
+      "developers": "المطورون",
+      "settings": "الإعدادات"
+    }
+  },
+  "roles": {
+    "admin": "مسؤول"
+  },
+  "language": {
+    "label": "اللغة"
+  },
+  "demo": {
+    "greeting": "أهلاً {{name}}، عندك {{count}} رسالة جديدة"
+  }
+}

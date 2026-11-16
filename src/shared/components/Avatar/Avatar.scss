@@ -1,0 +1,22 @@
+// Round avatar – 30x30, radius 50%, bg #2E3542 (Figma)
+.omni-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--omni-avatar-size);
+  height: var(--omni-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--omni-avatar-bg);
+  color: var(--omni-on-color);
+  // Initials scale with the avatar size (11px at 30px)
+  font-size: calc(var(--omni-avatar-size) * 0.36);
+  font-weight: 600;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

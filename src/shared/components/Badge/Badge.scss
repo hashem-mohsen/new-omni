@@ -1,0 +1,32 @@
+// Count pill – sizes from Figma: 18px high, min 20px wide, radius 10, padding 1/6
+.omni-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 18px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--omni-badge-bg);
+  color: var(--omni-on-color);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+
+  // Color variants only swap the background token
+  &--warning {
+    --omni-badge-bg: var(--omni-warning);
+  }
+  &--brand {
+    --omni-badge-bg: var(--omni-brand);
+  }
+
+  // Status dot (no number)
+  &--dot {
+    min-width: 0;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+  }
+}

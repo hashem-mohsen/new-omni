@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "Omni"
+  },
+  "sidebar": {
+    "navigation": "Main navigation",
+    "search": "Search or jump to...",
+    "noResults": "No results",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "switchWorkspace": "Switch workspace",
+    "userMenu": "User menu",
+    "sections": {
+      "engage": "Engage",
+      "configure": "Configure"
+    },
+    "nav": {
+      "home": "Home",
+      "inbox": "Inbox",
+      "calls": "Calls",
+      "contacts": "Contacts",
+      "campaigns": "Campaigns",
+      "automation": "Automation",
+      "flows": "Flows",
+      "chatbots": "Chatbots",
+      "callFlows": "Call flows",
+      "whatsappForms": "WhatsApp forms",
+      "commentToDm": "Comment to DM",
+      "reports": "Reports",
+      "channels": "Channels",
+      "developers": "Developers",
+      "settings": "Settings"
+    }
+  },
+  "roles": {
+    "admin": "Admin"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "demo": {
+    "greeting": "Hello {{name}}, you have {{count}} new messages"
+  }
+}

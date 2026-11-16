@@ -1,0 +1,17 @@
+// Icon wrapper: a square box sized by --omni-icon-size (set from the size prop)
+.omni-icon {
+  display: inline-flex;
+  flex-shrink: 0; // never squeezed inside flex rows (sidebar items)
+  width: var(--omni-icon-size);
+  height: var(--omni-icon-size);
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Directional icons (arrows, chevrons) point the other way in Arabic
+[dir='rtl'] .omni-icon--flip-rtl {
+  transform: scaleX(-1);
+}

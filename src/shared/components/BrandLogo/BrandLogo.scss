@@ -1,0 +1,16 @@
+// Brand square – teal (#16B89A) with a white letter in the brand font
+.omni-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--omni-logo-size);
+  height: var(--omni-logo-size);
+  border-radius: calc(var(--omni-logo-size) * 0.25);
+  background: var(--omni-brand);
+  color: var(--omni-on-color);
+  font-family: var(--omni-font-brand);
+  font-size: calc(var(--omni-logo-size) * 0.5);
+  font-weight: 600;
+  line-height: 1;
+}

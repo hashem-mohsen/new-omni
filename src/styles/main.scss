@@ -1,0 +1,20 @@
+// =============================================================
+// Global stylesheet – the ONLY scss file imported in main.jsx
+// -------------------------------------------------------------
+// Order matters:
+//   1. our variables  -> override Bootstrap defaults
+//   2. Bootstrap      -> builds its CSS using our variables
+//   3. theme tokens   -> light / dark CSS variables
+//   4. our globals    -> small project-wide rules
+// =============================================================
+
+@import 'variables';
+@import 'bootstrap/scss/bootstrap';
+@import 'theme';
+
+// ---------- Project-wide base rules ----------
+html,
+body,
+#root {
+  height: 100%;
+}

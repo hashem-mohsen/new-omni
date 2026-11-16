@@ -1,0 +1,22 @@
+// Transparent square button; takes the color of its parent,
+// so it works on the dark sidebar and on light pages alike.
+.omni-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  // Hover tint = 12% of the current text color (no fixed color needed)
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}

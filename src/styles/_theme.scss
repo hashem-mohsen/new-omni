@@ -1,0 +1,47 @@
+// =============================================================
+// Theme tokens (CSS variables) for light & dark mode
+// -------------------------------------------------------------
+// Components use ONLY these variables (var(--omni-...)), never raw
+// hex values. Switching theme = swapping the variable values below.
+// All tokens are prefixed with --omni- to avoid clashing with --bs-.
+// =============================================================
+
+// ---------- Light (default) ----------
+:root,
+[data-bs-theme='light'] {
+  // Fonts
+  --omni-font-brand: #{$font-family-brand};
+
+  // Brand & status
+  --omni-brand: #{$omni-teal};
+  --omni-warning: #{$omni-amber};
+  --omni-on-color: #{$omni-white}; // text on colored backgrounds (logo, badge, avatar)
+
+  // Sidebar (dark navy in the Figma design)
+  --omni-sidebar-bg: linear-gradient(
+    180deg,
+    #{$omni-navy-900} 0%,
+    #{$omni-navy-800} 50%,
+    #{$omni-navy-700} 100%
+  );
+  --omni-sidebar-text: #{$omni-white};
+  --omni-sidebar-item-color: #{$omni-gray-300}; // menu items & sub-items (not active)
+  --omni-sidebar-muted: #{$omni-gray-400}; // workspace name, role, chevrons
+  --omni-sidebar-section-title: #{$omni-slate-blue-500};
+  --omni-sidebar-search-text: #{$omni-gray-100};
+  --omni-sidebar-search-border: rgba(255, 255, 255, 0.5);
+  --omni-sidebar-kbd-border: #{$omni-slate-blue-300};
+  --omni-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+  --omni-sidebar-active-bg: #{$omni-indigo};
+  --omni-sidebar-line: rgba(255, 255, 255, 0.2); // search border, submenu line
+  --omni-sidebar-border: #{$omni-slate-800}; // footer top border
+  --omni-sidebar-popover-bg: #{$omni-navy-900}; // tooltip + flyout (collapsed mode)
+  --omni-avatar-bg: #{$omni-slate-700};
+}
+
+// ---------- Dark ----------
+// Page colors already switch through Bootstrap's own dark palette.
+// TODO(figma): add overrides here once the dark design is shared
+// (e.g. if the sidebar should look different in dark mode).
+[data-bs-theme='dark'] {
+}
