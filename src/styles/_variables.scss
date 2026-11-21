@@ -21,7 +21,87 @@ $omni-gray-400: #8a93a2; // muted text (e.g. "Nile Retail Group")
 $omni-white: #fff;
 $omni-indigo: #3d4e85; // buttons + active sidebar item
 $omni-teal: #16b89a; // brand logo square
-$omni-amber: #d5a815; // count badges (24, 3)
+$omni-amber: #d5a815; // count badges (24, 3), "Agent Management" button
+
+// ---------- Dashboard palette – light (Figma hex list) ----------
+$omni-l-page: #f7f8fa; // page background
+$omni-l-gray-50: #f7f7f9; // subtle fills (filter tabs, table head, benefit cards)
+$omni-l-gray-100: #f2f4f7; // neutral pills (Completed)
+$omni-l-border: #eaecf0; // card borders, grid lines, table rows
+$omni-l-ink-900: #172033; // headings / values
+$omni-l-ink-700: #344054; // body text
+$omni-l-ink-500: #667085; // labels
+$omni-l-ink-400: #98a2b3; // subtle text (30D, table headers)
+$omni-l-gray-300: #d0d5dd; // input borders (sidebar search)
+$omni-l-blue-600: #2563eb; // accent (icons, chart line, links)
+$omni-l-blue-700: #1d4ed8;
+$omni-l-blue-50: #eff6ff;
+$omni-l-blue-200: #bfdbfe;
+$omni-l-green-600: #16a34a;
+$omni-l-green-700: #15803d;
+$omni-l-green-50: #f0fdf4;
+$omni-l-green-200: #bbf7d0;
+$omni-l-red-600: #dc2626;
+$omni-l-red-50: #fef2f2;
+$omni-l-amber-800: #92400e;
+$omni-l-amber-50: #fffbeb;
+$omni-l-amber-100: #fef3c7;
+$omni-l-indigo-800: #3730a3;
+$omni-l-indigo-50: #f5f3ff;
+$omni-l-indigo-100: #e0e7ff;
+$omni-l-pink-700: #be185d;
+$omni-l-pink-50: #fdf2f8;
+$omni-l-pink-200: #fbcfe8;
+
+// ---------- Dashboard palette – dark (Figma inspector) ----------
+$omni-d-page: #080e1c; // page background (dark)
+$omni-d-card-top: #11192a; // card gradient (98%)
+$omni-d-card-bottom: #0c1321;
+$omni-d-border: #202b42; // card borders, grid lines, tracks
+$omni-d-ink-50: #f3f5fb; // values / headings
+$omni-d-ink-100: #e7e9f0; // body text
+$omni-d-ink-300: #bbc4d6; // table numbers
+$omni-d-ink-400: #8994aa; // labels
+$omni-d-ink-600: #626f87; // subtle text (30D, vs. last period)
+$omni-d-icon: #7391ec; // icon strokes, links
+$omni-d-icon-tile: #253e77; // icon tile bg (22%)
+$omni-d-icon-border: #294173;
+$omni-d-chart: #6d8cf5; // chart line + area
+$omni-d-green: #51ba8a;
+$omni-d-red: #d46c72;
+$omni-d-purple: #9b80e5;
+
+// ---------- Avatar colors (team list – same in both themes) ----------
+$omni-avatar-purple: #7857d8;
+$omni-avatar-teal: #247b9d;
+$omni-avatar-rose: #a05c6d;
+$omni-avatar-green: #3c7a67;
+
+// ---------- Inbox (Figma: Design Enterprise CRM Inbox) ----------
+// Contact avatars in the conversation list
+$omni-avatar-indigo: #6366f1;
+$omni-avatar-pink: #ec4899;
+$omni-avatar-sky: #0ea5e9;
+$omni-avatar-emerald: #10b981;
+$omni-avatar-ink: #111827;
+$omni-avatar-orange: #f97316;
+$omni-avatar-violet: #8b5cf6;
+// Chat area (light: olive linear gradient #C9D0A4 56% → #E4E8D2)
+$omni-chat-olive-500: #c9d0a4;
+$omni-chat-olive-200: #e4e8d2;
+$omni-bubble-out: #e9f2ff; // agent message bubble
+$omni-chip-active: #eff8ff; // active status chip ("All 1248")
+// Platform brand colors (small channel marks)
+$omni-platform-whatsapp: #22c55e;
+$omni-platform-instagram: #e11d48;
+$omni-platform-messenger: #2563eb;
+$omni-platform-tiktok: #111827;
+$omni-platform-telegram: #229ed9;
+// Inbox – dark mode (Figma)
+$omni-inbox-d-bg: #212936; // page background around the inbox card
+$omni-inbox-d-panel: #1c2029; // conversation list, chat header, customer details
+$omni-inbox-d-chat: #10141b; // chat messages area
+$omni-inbox-d-border: #353a46; // borders & dividers
 
 // ---------- Fonts ----------
 // Inter -> brand / headings, IBM Plex Sans -> body & navigation.

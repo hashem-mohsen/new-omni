@@ -2,6 +2,17 @@
   "app": {
     "name": "Omni"
   },
+  "common": {
+    "close": "Close",
+    "pagination": {
+      "summary": "{{page}} of {{count}}",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{page}}",
+      "goTo": "Go to page",
+      "perPage": "/ page"
+    }
+  },
   "sidebar": {
     "navigation": "Main navigation",
     "search": "Search or jump to...",
@@ -17,6 +28,7 @@
     "nav": {
       "home": "Home",
       "inbox": "Inbox",
+      "agent": "Agent",
       "calls": "Calls",
       "contacts": "Contacts",
       "campaigns": "Campaigns",
@@ -38,7 +50,657 @@
   "language": {
     "label": "Language"
   },
-  "demo": {
-    "greeting": "Hello {{name}}, you have {{count}} new messages"
+  "topbar": {
+    "home": "Dashboard",
+    "breadcrumb": "Breadcrumb",
+    "tools": "Quick settings",
+    "notifications": "Notifications",
+    "range": {
+      "label": "Date range",
+      "last": "Last {{count}} days"
+    }
+  },
+  "dashboard": {
+    "title": "Overview",
+    "subtitle": "Here’s what’s happening across your workspace today.",
+    "range": {
+      "short": "{{count}}D"
+    },
+    "vsLastPeriod": "vs. last period",
+    "kpis": {
+      "label": "Key metrics",
+      "totalConversations": "Total Conversations",
+      "activeAutomations": "Active Automations",
+      "activeTeamMembers": "Active Team Members",
+      "totalSales": "Total Sales"
+    },
+    "channels": {
+      "title": "Connected Channels",
+      "manage": "Manage channels",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "conversations": "conversations",
+      "names": {
+        "whatsapp": "WhatsApp",
+        "telegram": "Telegram",
+        "instagram": "Instagram",
+        "messenger": "Messenger"
+      }
+    },
+    "automation": {
+      "title": "Automation Performance",
+      "viewWorkflows": "View workflows",
+      "activeWorkflows": "Active workflows",
+      "successful": "Successful",
+      "failed": "Failed",
+      "successRate": "Success rate",
+      "chartLabel": "Successful and failed automation runs per day"
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "viewAll": "View all activity",
+      "types": {
+        "newConversation": {
+          "title": "New WhatsApp conversation",
+          "detail": "From {{phone}}"
+        },
+        "automationCompleted": {
+          "title": "Automation completed",
+          "detail": "{{workflow}}"
+        },
+        "conversationAssigned": {
+          "title": "Conversation assigned",
+          "detail": "Assigned to {{name}}"
+        },
+        "saleCompleted": {
+          "title": "Sale completed",
+          "detail": "Order total {{amount}} · {{channel}}"
+        },
+        "automationFailed": {
+          "title": "Automation failed",
+          "detail": "{{workflow}} · Step {{step}}"
+        }
+      }
+    },
+    "team": {
+      "title": "Team Performance",
+      "viewTeam": "View team",
+      "columns": {
+        "employee": "Employee",
+        "conversations": "Conversations handled",
+        "sales": "Sales generated",
+        "target": "Target achievement"
+      },
+      "roles": {
+        "salesSpecialist": "Sales specialist"
+      }
+    },
+    "time": {
+      "minutes": "{{count}}m",
+      "hours": "{{count}}h"
+    }
+  },
+  "inbox": {
+    "title": "Inbox",
+    "list": "Conversations",
+    "newConversation": "New conversation",
+    "toggleFilters": "Show filters",
+    "search": "Search conversations...",
+    "platform": "Platform",
+    "account": "Account",
+    "allPlatforms": "All Platforms",
+    "allAccounts": "All Accounts",
+    "platforms": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Facebook Messenger",
+      "tiktok": "TikTok"
+    },
+    "statusFilter": "Filter by status",
+    "filters": {
+      "all": "All",
+      "unread": "Unread",
+      "open": "Open",
+      "pending": "Pending",
+      "resolved": "Resolved"
+    },
+    "showing": "{{count}} showing",
+    "sort": {
+      "label": "Sort",
+      "newest": "Newest",
+      "oldest": "Oldest"
+    },
+    "status": {
+      "open": "Open",
+      "pending": "Pending",
+      "resolved": "Resolved"
+    },
+    "priority": "Priority",
+    "you": "You: {{text}}",
+    "unreadCount": "{{count}} unread",
+    "assignedTo": "Assigned to {{name}}",
+    "empty": "No conversations match your filters.",
+    "time": {
+      "now": "now",
+      "minutes": "{{count}}m",
+      "hours": "{{count}}h"
+    },
+    "chat": {
+      "messages": "Conversation with {{name}}",
+      "back": "Back to conversations",
+      "online": "Online",
+      "offline": "Offline",
+      "details": "Customer details",
+      "assign": "Assign conversation",
+      "email": "Send email",
+      "resolve": "Resolve",
+      "reopen": "Reopen",
+      "more": "More actions",
+      "assignedTo": "Assigned to",
+      "unassigned": "Unassigned",
+      "priority": "Priority conversation",
+      "today": "Today",
+      "noMessages": "No messages yet",
+      "empty": "No messages yet. Send the first one to start the conversation.",
+      "read": "Read",
+      "download": "Download {{name}}",
+      "voice": "Voice message",
+      "play": "Play voice message",
+      "pause": "Pause voice message",
+      "replyingFrom": "Replying from {{channel}}",
+      "placeholder": "Message {{name}}...",
+      "emoji": "Emoji",
+      "attach": "Attach file",
+      "image": "Send image",
+      "hint": "Press Enter to send",
+      "send": "Send"
+    },
+    "customer": {
+      "title": "Customer details",
+      "hide": "Hide customer details",
+      "since": "Customer since {{date}}",
+      "call": "Call",
+      "email": "Email",
+      "open": "Open profile",
+      "contact": "Contact information",
+      "edit": "Edit",
+      "phone": "Phone",
+      "emailLabel": "Email",
+      "customerId": "Customer ID",
+      "source": "Source",
+      "crm": "CRM information",
+      "status": "Status",
+      "statuses": {
+        "active": "Active customer",
+        "lead": "Lead"
+      },
+      "assignedTo": "Assigned to",
+      "unassigned": "Unassigned",
+      "tags": "Tags",
+      "addTag": "+ Add",
+      "noTags": "No tags yet",
+      "note": "Internal note",
+      "notePlaceholder": "Add a private note for your team...",
+      "addNote": "Add note",
+      "activity": "Activity history",
+      "viewAll": "View all",
+      "todayAt": "Today, {{time}}",
+      "activityTypes": {
+        "reopened": "Conversation reopened",
+        "resolved": "Conversation resolved",
+        "refundResolved": "Refund request resolved",
+        "noteAdded": "Note added by {{name}}",
+        "started": "Conversation started"
+      },
+      "fullProfile": "View complete customer profile"
+    },
+    "new": {
+      "title": "New Conversation",
+      "subtitle": "Start a customer conversation from a connected channel.",
+      "platform": "Select platform",
+      "account": "Connected account",
+      "sendFrom": "You’ll send from",
+      "findCustomer": "Find an existing customer",
+      "findPlaceholder": "Search name, phone number, or username",
+      "noMatches": "No customers found",
+      "or": "or start with a new contact",
+      "recipient": "Phone number or username",
+      "phonePlaceholder": "+1 (555) 000-0000",
+      "usernamePlaceholder": "@username",
+      "recipientHint": "We’ll create a customer profile automatically if no match is found.",
+      "customerToMessage": "Customer to message",
+      "noRecipient": "No recipient selected",
+      "required": "Required",
+      "clear": "Clear",
+      "cancel": "Cancel",
+      "start": "Start Conversation"
+    },
+    "pageSubtitle": "Manage conversations across all your connected channels.",
+    "listTitle": "Conversations",
+    "totalCount": "{{total}} total"
+  },
+  "campaigns": {
+    "title": "Campaigns",
+    "subtitle": "Group the accounts, channels and agents working on the same promotion.",
+    "create": "Create campaign",
+    "filterByStatus": "Filter by status",
+    "all": "All",
+    "status": {
+      "draft": "Draft",
+      "upcoming": "Upcoming",
+      "active": "Active",
+      "completed": "Completed"
+    },
+    "search": "Search campaigns",
+    "typeFilter": "Campaign type",
+    "allTypes": "All types",
+    "types": {
+      "whiteFriday": "White Friday",
+      "blackFriday": "Black Friday",
+      "ramadan": "Ramadan",
+      "productLaunch": "Product launch",
+      "seasonal": "Seasonal offers",
+      "custom": "Custom"
+    },
+    "platforms": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "telegram": "Telegram"
+    },
+    "showing": "Showing {{shown}} of {{total}} campaigns",
+    "autoStatus": "Status updates automatically based on the campaign dates",
+    "confirmDelete": "Delete “{{name}}”? This can’t be undone.",
+    "copySuffix": "(copy)",
+    "emptyFiltered": "No campaigns match your filters.",
+    "accountsCount_one": "{{count}} account",
+    "accountsCount_other": "{{count}} accounts",
+    "daysCount_one": "{{count}} day",
+    "daysCount_other": "{{count}} days",
+    "noAccounts": "No accounts yet",
+    "notAssigned": "Not assigned",
+    "table": {
+      "campaign": "Campaign",
+      "duration": "Duration",
+      "accounts": "Accounts & channels",
+      "agents": "Agents",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "actions": {
+      "view": "View",
+      "continue": "Continue",
+      "delete": "Delete",
+      "deleteNamed": "Delete {{name}}",
+      "editNamed": "Edit {{name}}",
+      "more": "More actions for {{name}}",
+      "duplicate": "Duplicate",
+      "duplicateNextYear": "Duplicate for next year"
+    },
+    "timing": {
+      "noDates": "No dates yet",
+      "endsToday": "Ends today",
+      "endsTomorrow": "Ends tomorrow",
+      "daysLeft_one": "{{count}} day left",
+      "daysLeft_other": "{{count}} days left",
+      "startsTomorrow": "Starts tomorrow",
+      "startsIn_one": "Starts in {{count}} day",
+      "startsIn_other": "Starts in {{count}} days",
+      "ended": "Ended {{when}}"
+    },
+    "empty": {
+      "title": "Create your first campaign",
+      "description": "A campaign groups the accounts, channels and agents working on the same promotion — like White Friday or Ramadan — so you can follow it from one place.",
+      "cta": "Create your first campaign",
+      "startFrom": "Or start from:",
+      "benefits": {
+        "accounts": {
+          "title": "Pick the accounts",
+          "text": "WhatsApp, Instagram, Messenger and Telegram"
+        },
+        "agents": {
+          "title": "Assign your agents",
+          "text": "Reuse the agents already handling those accounts"
+        },
+        "dates": {
+          "title": "Set the dates",
+          "text": "Status moves from Upcoming to Active automatically"
+        }
+      }
+    },
+    "wizard": {
+      "title": "Create campaign",
+      "editTitle": "Edit campaign",
+      "stepsLabel": "Campaign setup steps",
+      "steps": {
+        "details": "Details",
+        "accounts": "Accounts",
+        "agents": "Agents",
+        "review": "Review"
+      },
+      "subtitles": {
+        "details": "Set up the basics. You can change them any time before the campaign ends.",
+        "accounts": "Choose the accounts that will receive this campaign’s conversations.",
+        "agents": "Choose who will handle this campaign’s conversations.",
+        "review": "Check everything once. You can edit any part before creating."
+      },
+      "untitled": "Untitled campaign",
+      "optional": "(optional)",
+      "cancel": "Cancel",
+      "back": "Back",
+      "saveDraft": "Save as draft",
+      "continue": "Continue",
+      "create": "Create campaign",
+      "saveChanges": "Save changes",
+      "footer": {
+        "step": "Step {{current}} of {{total}} · {{name}}",
+        "draftHint": "Not ready yet? Save it as a draft and finish later.",
+        "accounts_one": "{{count}} account selected",
+        "accounts_other": "{{count}} accounts selected",
+        "agents_one": "{{count}} agent selected",
+        "agents_other": "{{count}} agents selected",
+        "covered": "{{covered}} of {{total}} accounts covered",
+        "ready": "Everything looks good",
+        "statusAfter": "Status after creating: {{status}}"
+      },
+      "details": {
+        "heading": "Campaign details",
+        "subheading": "Name it the way your team will recognise it",
+        "name": "Campaign name",
+        "namePlaceholder": "e.g. White Friday 2026",
+        "type": "Campaign type",
+        "description": "Short description",
+        "descriptionPlaceholder": "e.g. 30% off kitchen appliances. Prioritise order and delivery questions.",
+        "start": "Start date",
+        "end": "End date"
+      },
+      "schedule": {
+        "upcoming_one": "Runs for {{count}} day. It shows as Upcoming until {{date}}, then becomes Active automatically.",
+        "upcoming_other": "Runs for {{count}} days. It shows as Upcoming until {{date}}, then becomes Active automatically.",
+        "active_one": "Runs for {{count}} day and is Active as soon as you create it.",
+        "active_other": "Runs for {{count}} days and is Active as soon as you create it.",
+        "past_one": "These dates are in the past ({{count}} day) — the campaign will show as Completed.",
+        "past_other": "These dates are in the past ({{count}} days) — the campaign will show as Completed."
+      },
+      "errors": {
+        "nameRequired": "Give the campaign a name.",
+        "typeRequired": "Pick a campaign type.",
+        "startRequired": "Choose a start date.",
+        "endRequired": "Choose an end date.",
+        "endBeforeStart": "The end date must be on or after the start date.",
+        "accountsRequired": "Select at least one account to continue.",
+        "agentsRequired": "Select at least one agent to continue."
+      },
+      "accounts": {
+        "heading": "Select accounts & channels",
+        "subheading": "Pick as many as you need, across channels",
+        "selectAll": "Select all {{platform}}",
+        "deselectAll": "Deselect all {{platform}}",
+        "platforms": "Channels",
+        "ofSelected_one": "{{count}} of {{total}} selected",
+        "ofSelected_other": "{{count}} of {{total}} selected",
+        "search": "Search by account name or number",
+        "show": "Show",
+        "filters": {
+          "all": "All accounts",
+          "selected": "Selected",
+          "available": "Not selected"
+        },
+        "inCampaign": "In {{name}}",
+        "none": "No accounts match your search."
+      },
+      "agents": {
+        "heading": "Assign agents",
+        "subheading": "Based on who already handles the accounts you picked",
+        "autoTitle_one": "{{count}} agent already handles these accounts",
+        "autoTitle_other": "{{count}} agents already handle these accounts",
+        "autoText": "From your “Assign Accounts to Agents” setup. They’re selected for you.",
+        "undo": "Undo",
+        "show": "Agents to show",
+        "suggested": "Suggested",
+        "all": "All agents",
+        "search": "Search agents by name or email",
+        "handles_one": "Handles {{count}} of {{total}}",
+        "handles_other": "Handles {{count}} of {{total}}",
+        "noAccess": "No access to these accounts",
+        "noSuggested": "Nobody handles these accounts yet — pick from All agents.",
+        "none": "No agents match your search."
+      },
+      "review": {
+        "heading": "Review & create",
+        "subheading": "Everything this campaign will include",
+        "edit": "Edit",
+        "editSection": "Edit {{section}}",
+        "details": "Campaign details",
+        "accounts": "Accounts & channels",
+        "agents": "Agents",
+        "name": "Name",
+        "type": "Type",
+        "dates": "Dates",
+        "duration": "Duration",
+        "description": "Description"
+      },
+      "summary": {
+        "title": "Campaign summary",
+        "remove": "Remove {{name}}",
+        "clearAll": "Clear all",
+        "nextStep": "Chosen in the next step",
+        "noAccounts": "No accounts selected yet",
+        "afterAccounts": "Chosen after accounts"
+      },
+      "coverage": {
+        "title": "Account coverage",
+        "of": "of {{total}} accounts have an agent",
+        "uncovered_one": "{{count}} account has no agent",
+        "uncovered_other": "{{count}} accounts have no agent",
+        "choose": "Choose an agent",
+        "canStill": "You can still create the campaign — conversations from these accounts will stay unassigned.",
+        "selected": "Selected agents · {{count}}"
+      },
+      "ready": {
+        "title": "Ready to create",
+        "starts_one": "Starts {{date}} · in {{count}} day",
+        "starts_other": "Starts {{date}} · in {{count}} days",
+        "upcomingText": "Shows as Upcoming until then",
+        "liveTitle": "Live as soon as you create it",
+        "liveText": "Shows as Active right away",
+        "pastTitle": "These dates have passed",
+        "pastText": "Shows as Completed",
+        "details": "Campaign details complete",
+        "accounts_one": "{{count}} account across {{channels}} channels",
+        "accounts_other": "{{count}} accounts across {{channels}} channels",
+        "agents_one": "{{count}} agent assigned",
+        "agents_other": "{{count}} agents assigned",
+        "uncovered_one": "{{count}} account without an agent",
+        "uncovered_other": "{{count}} accounts without an agent",
+        "optional": "Optional — you can fix it later from the campaign page."
+      }
+    }
+  },
+  "theme": {
+    "switchTo": {
+      "dark": "Switch to dark mode",
+      "light": "Switch to light mode"
+    }
+  },
+  "agents": {
+    "title": "Agents",
+    "heading": "Agent & Channel Management",
+    "subtitle": "Assign connected communication accounts to the agents who manage them.",
+    "stepsLabel": "Assignment steps",
+    "steps": {
+      "select": "Select agents",
+      "assign": "Assign channels",
+      "review": "Review & save"
+    },
+    "accountsWord_one": "account",
+    "accountsWord_other": "accounts",
+    "platforms": {
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "messenger": "Facebook",
+      "instagram": "Instagram"
+    },
+    "select": {
+      "title": "Select agents",
+      "subtitle": "Choose one or multiple agents",
+      "selected": "{{count}} selected",
+      "search": "Search agents by name or email",
+      "filter": "Filter agents",
+      "tabs": {
+        "all": "All Agents",
+        "assigned": "Assigned",
+        "unassigned": "Unassigned",
+        "custom": "Custom"
+      },
+      "none": "No agents match your search."
+    },
+    "custom": {
+      "title": "No Custom Agents Yet",
+      "text": "Create and assign agents exclusively for this client.",
+      "add": "Add custom agent"
+    },
+    "menu": {
+      "label": "Actions for {{name}}",
+      "edit": "Edit details",
+      "view": "View assigned accounts",
+      "remove": "Remove agent"
+    },
+    "assign": {
+      "title": "Assign channels & accounts",
+      "subtitle": "Select the connected accounts agents can access",
+      "createChannel": "Create Channel",
+      "platforms": "Channels",
+      "connected_one": "{{count}} connected",
+      "connected_other": "{{count}} connected",
+      "search": "Search accounts by name or number",
+      "show": "Show accounts",
+      "filters": {
+        "all": "All",
+        "assigned": "Assigned",
+        "unassigned": "Unassigned"
+      },
+      "lockedTitle": "Select an agent to unlock accounts",
+      "lockedText": "Accounts you check here will be shared with the agents you pick on the left.",
+      "chooseAgents": "Choose agents from the list",
+      "noMatches": "No accounts match your search.",
+      "noAccounts": "No {{platform}} accounts connected yet",
+      "pages": "Account pages"
+    },
+    "accounts": {
+      "status": {
+        "assigned": "Assigned",
+        "unassigned": "Unassigned",
+        "paused": "Paused"
+      },
+      "menu": {
+        "label": "Actions for {{name}}",
+        "customers": "View All Customers",
+        "pause": "Pause Channel",
+        "resume": "Resume Channel",
+        "delete": "Delete Channel"
+      }
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "workEmail": "Work email",
+      "phone": "Phone number",
+      "limit": "Account limit",
+      "optional": "(optional)"
+    },
+    "edit": {
+      "title": "Edit agent details",
+      "subtitle_one": "{{name}} · {{count}} account",
+      "subtitle_other": "{{name}} · {{count}} accounts",
+      "save": "Save changes",
+      "emailLocked": "Email is the agent’s login, so it can’t be changed here.",
+      "changed": "Changed",
+      "phoneWas": "Was {{phone}}. Include the country code.",
+      "phoneHint": "Include the country code.",
+      "nameRequired": "Enter the agent’s name.",
+      "phoneInvalid": "Enter a valid phone number."
+    },
+    "invite": {
+      "title": "Invite new agent",
+      "subtitle": "They’ll receive an email to set a password.",
+      "send": "Send invite",
+      "namePlaceholder": "Mona Adel",
+      "emailPlaceholder": "name@company.com",
+      "phonePlaceholder": "100 734 5521",
+      "countryCode": "Country code",
+      "limitHint": "Max {{max}} per agent on your plan",
+      "errors": {
+        "name": "Enter the agent’s full name.",
+        "email": "Enter a valid work email.",
+        "emailTaken": "This email already belongs to {{name}} on Omni. Emails must be unique — it’s their login.",
+        "phone": "Enter a valid phone number.",
+        "limit": "Choose a number from 1 to {{max}}."
+      }
+    },
+    "customers": {
+      "title": "{{name}} · specific customers",
+      "subtitle_one": "{{platform}} · {{address}} · {{total}} customer",
+      "subtitle_other": "{{platform}} · {{address}} · {{total}} customers",
+      "assigningTo": "Assigning to",
+      "agentsCount_one": "{{name}} +{{count}} more",
+      "agentsCount_other": "{{name}} +{{count}} more",
+      "vip": "VIP",
+      "noVip": "Not connected to any VIP account yet.",
+      "modeLabel": "What to assign",
+      "whole": "Whole account",
+      "specific": "Specific customers",
+      "wholeText_one": "{{name}} will handle the {{total}} customer of {{account}}.",
+      "wholeText_other": "{{name}} will handle all {{total}} customers of {{account}}.",
+      "search": "Search by name or phone number",
+      "sort": "Sort customers",
+      "sortRecent": "Last active",
+      "sortName": "Name A–Z",
+      "selected": "{{count}} selected",
+      "handledBy": "Handled now by",
+      "markVip": "Mark {{name}} as VIP",
+      "none": "No customers match your search.",
+      "pages": "Customer pages",
+      "range": "{{start}}–{{end}} of {{total}}",
+      "cancel": "Cancel",
+      "save": "Save",
+      "ago": {
+        "minutes": "{{count}}m ago",
+        "hours": "{{count}}h ago",
+        "yesterday": "Yesterday",
+        "days": "{{count}}d ago"
+      }
+    },
+    "review": {
+      "title": "Review & save",
+      "subtitle_one": "{{count}} change across {{agents}} agent(s)",
+      "subtitle_other": "{{count}} changes across {{agents}} agent(s)",
+      "back": "Back to editing",
+      "save": "Save assignments"
+    },
+    "footer": {
+      "selected_one": "{{count}} agent selected",
+      "selected_other": "{{count}} agents selected",
+      "unsaved_one": "{{count}} unsaved change",
+      "unsaved_other": "{{count}} unsaved changes",
+      "saved": "All assignment changes are saved",
+      "discard": "Discard changes",
+      "review": "Review & save"
+    },
+    "toast": {
+      "removed": "{{name}} was removed",
+      "updated": "{{name}}’s details were updated",
+      "invited": "Invite sent to {{email}}",
+      "paused": "{{name}} is paused",
+      "resumed": "{{name}} is active again",
+      "deleted": "{{name}} was deleted",
+      "customers_one": "{{count}} customer of {{name}} assigned",
+      "customers_other": "{{count}} customers of {{name}} assigned",
+      "wholeAccount": "All customers of {{name}} assigned",
+      "channelSoon": "Connecting new channels is coming soon.",
+      "saved": "Assignments saved"
+    },
+    "confirmRemove": "Remove {{name}}? Their account assignments will be cleared.",
+    "confirmDelete": "Delete the channel “{{name}}”? Agents will lose access to it."
   }
 }

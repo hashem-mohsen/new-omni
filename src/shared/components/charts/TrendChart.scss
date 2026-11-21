@@ -1,0 +1,122 @@
+// Chart colors – all from theme tokens
+.omni-trend {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  svg {
+    display: block;
+    overflow: visible;
+    touch-action: pan-y; // vertical page scroll still works on touch
+  }
+}
+
+.omni-trend__grid {
+  stroke: var(--omni-chart-grid);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.omni-trend__tick {
+  fill: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-trend__area-top {
+  stop-color: var(--omni-chart-area-top);
+}
+.omni-trend__area-bottom {
+  stop-color: var(--omni-chart-area-bottom);
+}
+
+// Tones: primary (blue line) | negative (red, e.g. failed runs)
+.omni-trend__line,
+.omni-trend__dot,
+.omni-trend__swatch {
+  --omni-series: var(--omni-chart-line);
+
+  &--negative {
+    --omni-series: var(--omni-chart-negative);
+  }
+}
+
+.omni-trend__line {
+  fill: none;
+  stroke: var(--omni-series);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &.is-dashed {
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+  }
+}
+
+.omni-trend__crosshair {
+  stroke: var(--omni-text-subtle);
+  stroke-width: 1;
+}
+
+// Dot with a 2px surface ring so it stands off the line
+.omni-trend__dot {
+  fill: var(--omni-series);
+  stroke: var(--omni-surface-solid);
+  stroke-width: 2;
+}
+
+// ---------- Tooltip ----------
+// The chart is always LTR (time runs left→right), so its position must
+// not be mirrored by postcss-rtlcss in Arabic.
+/* rtl:begin:ignore */
+.omni-trend__tooltip {
+  position: absolute;
+  top: 0;
+  left: var(--omni-tooltip-x);
+  z-index: 2;
+  min-width: 150px;
+  padding: 8px 10px;
+  border: 0.8px solid var(--omni-border);
+  border-radius: 8px;
+  background: var(--omni-surface-solid);
+  box-shadow: var(--omni-shadow);
+  color: var(--omni-text);
+  font-size: 12px;
+  pointer-events: none;
+  transform: translateX(12px);
+
+  // Near the right edge → show on the other side of the crosshair
+  &.is-left {
+    transform: translateX(calc(-100% - 12px));
+  }
+}
+/* rtl:end:ignore */
+
+.omni-trend__tooltip-title {
+  margin-bottom: 4px;
+  color: var(--omni-text-muted);
+}
+
+.omni-trend__tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 20px;
+}
+
+.omni-trend__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--omni-series);
+}
+
+.omni-trend__tooltip-label {
+  flex: 1;
+}
+
+.omni-trend__tooltip-value {
+  color: var(--omni-text-strong);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

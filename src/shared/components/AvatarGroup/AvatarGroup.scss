@@ -1,0 +1,30 @@
+.omni-avatar-group {
+  display: inline-flex;
+  align-items: center;
+
+  > * {
+    box-shadow: 0 0 0 2px var(--omni-surface-solid);
+  }
+
+  > * + * {
+    margin-inline-start: calc(var(--omni-group-size) * -0.3);
+  }
+
+  .omni-avatar {
+    font-size: calc(var(--omni-group-size) * 0.36);
+  }
+}
+
+.omni-avatar-group__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--omni-group-size);
+  height: var(--omni-group-size);
+  border: 1px solid var(--omni-border);
+  border-radius: 50%;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-muted);
+  font-size: 9px;
+  font-weight: 600;
+}

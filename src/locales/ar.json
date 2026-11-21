@@ -2,6 +2,17 @@
   "app": {
     "name": "Omni"
   },
+  "common": {
+    "close": "إغلاق",
+    "pagination": {
+      "summary": "{{page}} من {{count}}",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية",
+      "page": "صفحة {{page}}",
+      "goTo": "اذهب إلى صفحة",
+      "perPage": "/ صفحة"
+    }
+  },
   "sidebar": {
     "navigation": "القائمة الرئيسية",
     "search": "ابحث أو انتقل إلى...",
@@ -17,6 +28,7 @@
     "nav": {
       "home": "الرئيسية",
       "inbox": "صندوق الوارد",
+      "agent": "الوكلاء",
       "calls": "المكالمات",
       "contacts": "جهات الاتصال",
       "campaigns": "الحملات",
@@ -38,7 +50,770 @@
   "language": {
     "label": "اللغة"
   },
-  "demo": {
-    "greeting": "أهلاً {{name}}، عندك {{count}} رسالة جديدة"
+  "topbar": {
+    "home": "لوحة التحكم",
+    "breadcrumb": "مسار التنقل",
+    "tools": "إعدادات سريعة",
+    "notifications": "الإشعارات",
+    "range": {
+      "label": "الفترة الزمنية",
+      "last_zero": "آخر {{count}} يوم",
+      "last_one": "آخر يوم",
+      "last_two": "آخر يومين",
+      "last_few": "آخر {{count}} أيام",
+      "last_many": "آخر {{count}} يومًا",
+      "last_other": "آخر {{count}} يوم"
+    }
+  },
+  "dashboard": {
+    "title": "نظرة عامة",
+    "subtitle": "إليك ما يحدث في مساحة عملك اليوم.",
+    "range": {
+      "short": "{{count}} ي"
+    },
+    "vsLastPeriod": "مقارنة بالفترة السابقة",
+    "kpis": {
+      "label": "المؤشرات الرئيسية",
+      "totalConversations": "إجمالي المحادثات",
+      "activeAutomations": "الأتمتة النشطة",
+      "activeTeamMembers": "أعضاء الفريق النشطون",
+      "totalSales": "إجمالي المبيعات"
+    },
+    "channels": {
+      "title": "القنوات المتصلة",
+      "manage": "إدارة القنوات",
+      "connected": "متصل",
+      "disconnected": "غير متصل",
+      "conversations": "محادثة",
+      "names": {
+        "whatsapp": "واتساب",
+        "telegram": "تيليجرام",
+        "instagram": "إنستجرام",
+        "messenger": "ماسنجر"
+      }
+    },
+    "automation": {
+      "title": "أداء الأتمتة",
+      "viewWorkflows": "عرض مسارات العمل",
+      "activeWorkflows": "مسارات العمل النشطة",
+      "successful": "ناجحة",
+      "failed": "فاشلة",
+      "successRate": "نسبة النجاح",
+      "chartLabel": "عمليات الأتمتة الناجحة والفاشلة يوميًا"
+    },
+    "activity": {
+      "title": "آخر النشاطات",
+      "viewAll": "عرض كل النشاطات",
+      "types": {
+        "newConversation": {
+          "title": "محادثة واتساب جديدة",
+          "detail": "من {{phone}}"
+        },
+        "automationCompleted": {
+          "title": "اكتملت الأتمتة",
+          "detail": "{{workflow}}"
+        },
+        "conversationAssigned": {
+          "title": "تم إسناد محادثة",
+          "detail": "أُسندت إلى {{name}}"
+        },
+        "saleCompleted": {
+          "title": "تمت عملية بيع",
+          "detail": "إجمالي الطلب {{amount}} · {{channel}}"
+        },
+        "automationFailed": {
+          "title": "فشلت الأتمتة",
+          "detail": "{{workflow}} · الخطوة {{step}}"
+        }
+      }
+    },
+    "team": {
+      "title": "أداء الفريق",
+      "viewTeam": "عرض الفريق",
+      "columns": {
+        "employee": "الموظف",
+        "conversations": "المحادثات المُعالجة",
+        "sales": "المبيعات المحققة",
+        "target": "تحقيق الهدف"
+      },
+      "roles": {
+        "salesSpecialist": "أخصائي مبيعات"
+      }
+    },
+    "time": {
+      "minutes": "{{count}} د",
+      "hours": "{{count}} س"
+    }
+  },
+  "inbox": {
+    "title": "صندوق الوارد",
+    "list": "المحادثات",
+    "newConversation": "محادثة جديدة",
+    "toggleFilters": "إظهار عوامل التصفية",
+    "search": "ابحث في المحادثات...",
+    "platform": "المنصة",
+    "account": "الحساب",
+    "allPlatforms": "كل المنصات",
+    "allAccounts": "كل الحسابات",
+    "platforms": {
+      "whatsapp": "واتساب",
+      "instagram": "إنستغرام",
+      "messenger": "فيسبوك ماسنجر",
+      "tiktok": "تيك توك"
+    },
+    "statusFilter": "التصفية حسب الحالة",
+    "filters": {
+      "all": "الكل",
+      "unread": "غير مقروءة",
+      "open": "مفتوحة",
+      "pending": "معلّقة",
+      "resolved": "محلولة"
+    },
+    "showing": "{{count}} معروضة",
+    "sort": {
+      "label": "الترتيب",
+      "newest": "الأحدث",
+      "oldest": "الأقدم"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "pending": "معلّقة",
+      "resolved": "محلولة"
+    },
+    "priority": "أولوية",
+    "you": "أنت: {{text}}",
+    "unreadCount": "{{count}} غير مقروءة",
+    "assignedTo": "مُسندة إلى {{name}}",
+    "empty": "لا توجد محادثات تطابق عوامل التصفية.",
+    "time": {
+      "now": "الآن",
+      "minutes": "{{count}} د",
+      "hours": "{{count}} س"
+    },
+    "chat": {
+      "messages": "المحادثة مع {{name}}",
+      "back": "العودة إلى المحادثات",
+      "online": "متصل",
+      "offline": "غير متصل",
+      "details": "تفاصيل العميل",
+      "assign": "إسناد المحادثة",
+      "email": "إرسال بريد إلكتروني",
+      "resolve": "حل",
+      "reopen": "إعادة فتح",
+      "more": "إجراءات أخرى",
+      "assignedTo": "مُسندة إلى",
+      "unassigned": "غير مُسندة",
+      "priority": "محادثة ذات أولوية",
+      "today": "اليوم",
+      "noMessages": "لا توجد رسائل بعد",
+      "empty": "لا توجد رسائل بعد. أرسل الرسالة الأولى لبدء المحادثة.",
+      "read": "مقروءة",
+      "download": "تنزيل {{name}}",
+      "voice": "رسالة صوتية",
+      "play": "تشغيل الرسالة الصوتية",
+      "pause": "إيقاف الرسالة الصوتية مؤقتًا",
+      "replyingFrom": "الرد من {{channel}}",
+      "placeholder": "راسل {{name}}...",
+      "emoji": "رموز تعبيرية",
+      "attach": "إرفاق ملف",
+      "image": "إرسال صورة",
+      "hint": "اضغط Enter للإرسال",
+      "send": "إرسال"
+    },
+    "customer": {
+      "title": "تفاصيل العميل",
+      "hide": "إخفاء تفاصيل العميل",
+      "since": "عميل منذ {{date}}",
+      "call": "اتصال",
+      "email": "بريد إلكتروني",
+      "open": "فتح الملف",
+      "contact": "معلومات الاتصال",
+      "edit": "تعديل",
+      "phone": "الهاتف",
+      "emailLabel": "البريد",
+      "customerId": "رقم العميل",
+      "source": "المصدر",
+      "crm": "معلومات CRM",
+      "status": "الحالة",
+      "statuses": {
+        "active": "عميل نشط",
+        "lead": "عميل محتمل"
+      },
+      "assignedTo": "مُسند إلى",
+      "unassigned": "غير مُسند",
+      "tags": "الوسوم",
+      "addTag": "+ إضافة",
+      "noTags": "لا توجد وسوم بعد",
+      "note": "ملاحظة داخلية",
+      "notePlaceholder": "أضف ملاحظة خاصة لفريقك...",
+      "addNote": "إضافة ملاحظة",
+      "activity": "سجل النشاط",
+      "viewAll": "عرض الكل",
+      "todayAt": "اليوم، {{time}}",
+      "activityTypes": {
+        "reopened": "أُعيد فتح المحادثة",
+        "resolved": "تم حل المحادثة",
+        "refundResolved": "تم حل طلب الاسترداد",
+        "noteAdded": "أضاف {{name}} ملاحظة",
+        "started": "بدأت المحادثة"
+      },
+      "fullProfile": "عرض ملف العميل الكامل"
+    },
+    "new": {
+      "title": "محادثة جديدة",
+      "subtitle": "ابدأ محادثة مع عميل من قناة متصلة.",
+      "platform": "اختر المنصة",
+      "account": "الحساب المتصل",
+      "sendFrom": "سترسل من",
+      "findCustomer": "ابحث عن عميل حالي",
+      "findPlaceholder": "ابحث بالاسم أو رقم الهاتف أو اسم المستخدم",
+      "noMatches": "لم يُعثر على عملاء",
+      "or": "أو ابدأ مع جهة اتصال جديدة",
+      "recipient": "رقم الهاتف أو اسم المستخدم",
+      "phonePlaceholder": "+1 (555) 000-0000",
+      "usernamePlaceholder": "@username",
+      "recipientHint": "سننشئ ملف عميل تلقائيًا إذا لم يُعثر على تطابق.",
+      "customerToMessage": "العميل المراد مراسلته",
+      "noRecipient": "لم يتم اختيار مستلم",
+      "required": "مطلوب",
+      "clear": "مسح",
+      "cancel": "إلغاء",
+      "start": "بدء المحادثة"
+    },
+    "pageSubtitle": "أدِر المحادثات عبر كل قنواتك المتصلة.",
+    "listTitle": "المحادثات",
+    "totalCount": "{{total}} إجمالي"
+  },
+  "campaigns": {
+    "title": "الحملات",
+    "subtitle": "اجمع الحسابات والقنوات والموظفين العاملين على نفس العرض.",
+    "create": "إنشاء حملة",
+    "filterByStatus": "التصفية حسب الحالة",
+    "all": "الكل",
+    "status": {
+      "draft": "مسودة",
+      "upcoming": "قادمة",
+      "active": "نشطة",
+      "completed": "مكتملة"
+    },
+    "search": "ابحث في الحملات",
+    "typeFilter": "نوع الحملة",
+    "allTypes": "كل الأنواع",
+    "types": {
+      "whiteFriday": "الجمعة البيضاء",
+      "blackFriday": "الجمعة السوداء",
+      "ramadan": "رمضان",
+      "productLaunch": "إطلاق منتج",
+      "seasonal": "عروض موسمية",
+      "custom": "مخصصة"
+    },
+    "platforms": {
+      "whatsapp": "واتساب",
+      "instagram": "إنستغرام",
+      "messenger": "ماسنجر",
+      "telegram": "تيليجرام"
+    },
+    "showing": "عرض {{shown}} من {{total}} حملة",
+    "autoStatus": "تتحدث الحالة تلقائيًا حسب تواريخ الحملة",
+    "confirmDelete": "حذف «{{name}}»؟ لا يمكن التراجع عن ذلك.",
+    "copySuffix": "(نسخة)",
+    "emptyFiltered": "لا توجد حملات تطابق عوامل التصفية.",
+    "accountsCount_zero": "{{count}} حساب",
+    "accountsCount_one": "حساب واحد",
+    "accountsCount_two": "حسابان",
+    "accountsCount_few": "{{count}} حسابات",
+    "accountsCount_many": "{{count}} حساب",
+    "accountsCount_other": "{{count}} حساب",
+    "daysCount_zero": "{{count}} يوم",
+    "daysCount_one": "يوم واحد",
+    "daysCount_two": "يومان",
+    "daysCount_few": "{{count}} أيام",
+    "daysCount_many": "{{count}} يوم",
+    "daysCount_other": "{{count}} يوم",
+    "noAccounts": "لا توجد حسابات بعد",
+    "notAssigned": "غير مُسندة",
+    "table": {
+      "campaign": "الحملة",
+      "duration": "المدة",
+      "accounts": "الحسابات والقنوات",
+      "agents": "الموظفون",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "view": "عرض",
+      "continue": "متابعة",
+      "delete": "حذف",
+      "deleteNamed": "حذف {{name}}",
+      "editNamed": "تعديل {{name}}",
+      "more": "إجراءات أخرى لـ {{name}}",
+      "duplicate": "تكرار",
+      "duplicateNextYear": "تكرار للعام القادم"
+    },
+    "timing": {
+      "noDates": "لا توجد تواريخ بعد",
+      "endsToday": "تنتهي اليوم",
+      "endsTomorrow": "تنتهي غدًا",
+      "daysLeft_zero": "متبقٍ {{count}} يوم",
+      "daysLeft_one": "متبقٍ يوم واحد",
+      "daysLeft_two": "متبقٍ يومان",
+      "daysLeft_few": "متبقٍ {{count}} أيام",
+      "daysLeft_many": "متبقٍ {{count}} يوم",
+      "daysLeft_other": "متبقٍ {{count}} يوم",
+      "startsTomorrow": "تبدأ غدًا",
+      "startsIn_zero": "تبدأ بعد {{count}} يوم",
+      "startsIn_one": "تبدأ بعد يوم واحد",
+      "startsIn_two": "تبدأ بعد يومين",
+      "startsIn_few": "تبدأ بعد {{count}} أيام",
+      "startsIn_many": "تبدأ بعد {{count}} يوم",
+      "startsIn_other": "تبدأ بعد {{count}} يوم",
+      "ended": "انتهت {{when}}"
+    },
+    "empty": {
+      "title": "أنشئ حملتك الأولى",
+      "description": "تجمع الحملة الحسابات والقنوات والموظفين العاملين على نفس العرض — مثل الجمعة البيضاء أو رمضان — لتتابعها من مكان واحد.",
+      "cta": "أنشئ حملتك الأولى",
+      "startFrom": "أو ابدأ من:",
+      "benefits": {
+        "accounts": {
+          "title": "اختر الحسابات",
+          "text": "واتساب وإنستغرام وماسنجر وتيليجرام"
+        },
+        "agents": {
+          "title": "عيّن موظفيك",
+          "text": "أعد استخدام الموظفين الذين يديرون هذه الحسابات بالفعل"
+        },
+        "dates": {
+          "title": "حدد التواريخ",
+          "text": "تنتقل الحالة من قادمة إلى نشطة تلقائيًا"
+        }
+      }
+    },
+    "wizard": {
+      "title": "إنشاء حملة",
+      "editTitle": "تعديل الحملة",
+      "stepsLabel": "خطوات إعداد الحملة",
+      "steps": {
+        "details": "التفاصيل",
+        "accounts": "الحسابات",
+        "agents": "الموظفون",
+        "review": "المراجعة"
+      },
+      "subtitles": {
+        "details": "أعدّ الأساسيات. يمكنك تغييرها في أي وقت قبل انتهاء الحملة.",
+        "accounts": "اختر الحسابات التي ستستقبل محادثات هذه الحملة.",
+        "agents": "اختر من سيتولى محادثات هذه الحملة.",
+        "review": "راجع كل شيء مرة واحدة. يمكنك تعديل أي جزء قبل الإنشاء."
+      },
+      "untitled": "حملة بدون اسم",
+      "optional": "(اختياري)",
+      "cancel": "إلغاء",
+      "back": "رجوع",
+      "saveDraft": "حفظ كمسودة",
+      "continue": "متابعة",
+      "create": "إنشاء الحملة",
+      "saveChanges": "حفظ التغييرات",
+      "footer": {
+        "step": "الخطوة {{current}} من {{total}} · {{name}}",
+        "draftHint": "لست جاهزًا بعد؟ احفظها كمسودة وأكملها لاحقًا.",
+        "accounts_zero": "تم اختيار {{count}} حساب",
+        "accounts_one": "تم اختيار حساب واحد",
+        "accounts_two": "تم اختيار حسابين",
+        "accounts_few": "تم اختيار {{count}} حسابات",
+        "accounts_many": "تم اختيار {{count}} حساب",
+        "accounts_other": "تم اختيار {{count}} حساب",
+        "agents_zero": "تم اختيار {{count}} موظف",
+        "agents_one": "تم اختيار موظف واحد",
+        "agents_two": "تم اختيار موظفَين",
+        "agents_few": "تم اختيار {{count}} موظفين",
+        "agents_many": "تم اختيار {{count}} موظف",
+        "agents_other": "تم اختيار {{count}} موظف",
+        "covered": "{{covered}} من {{total}} حساب مغطاة",
+        "ready": "كل شيء يبدو جيدًا",
+        "statusAfter": "الحالة بعد الإنشاء: {{status}}"
+      },
+      "details": {
+        "heading": "تفاصيل الحملة",
+        "subheading": "سمّها بالطريقة التي سيتعرف بها فريقك عليها",
+        "name": "اسم الحملة",
+        "namePlaceholder": "مثال: الجمعة البيضاء 2026",
+        "type": "نوع الحملة",
+        "description": "وصف قصير",
+        "descriptionPlaceholder": "مثال: خصم 30% على الأجهزة المنزلية. أعطِ الأولوية لأسئلة الطلبات والتوصيل.",
+        "start": "تاريخ البدء",
+        "end": "تاريخ الانتهاء"
+      },
+      "schedule": {
+        "upcoming_zero": "تستمر {{count}} يومًا. تظهر كقادمة حتى {{date}}، ثم تصبح نشطة تلقائيًا.",
+        "upcoming_one": "تستمر يومًا واحدًا. تظهر كقادمة حتى {{date}}، ثم تصبح نشطة تلقائيًا.",
+        "upcoming_two": "تستمر يومين. تظهر كقادمة حتى {{date}}، ثم تصبح نشطة تلقائيًا.",
+        "upcoming_few": "تستمر {{count}} أيام. تظهر كقادمة حتى {{date}}، ثم تصبح نشطة تلقائيًا.",
+        "upcoming_many": "تستمر {{count}} يومًا. تظهر كقادمة حتى {{date}}، ثم تصبح نشطة تلقائيًا.",
+        "upcoming_other": "تستمر {{count}} يومًا. تظهر كقادمة حتى {{date}}، ثم تصبح نشطة تلقائيًا.",
+        "active_zero": "تستمر {{count}} يومًا وتصبح نشطة فور إنشائها.",
+        "active_one": "تستمر يومًا واحدًا وتصبح نشطة فور إنشائها.",
+        "active_two": "تستمر يومين وتصبح نشطة فور إنشائها.",
+        "active_few": "تستمر {{count}} أيام وتصبح نشطة فور إنشائها.",
+        "active_many": "تستمر {{count}} يومًا وتصبح نشطة فور إنشائها.",
+        "active_other": "تستمر {{count}} يومًا وتصبح نشطة فور إنشائها.",
+        "past_zero": "هذه التواريخ في الماضي — ستظهر الحملة كمكتملة.",
+        "past_one": "هذه التواريخ في الماضي — ستظهر الحملة كمكتملة.",
+        "past_two": "هذه التواريخ في الماضي — ستظهر الحملة كمكتملة.",
+        "past_few": "هذه التواريخ في الماضي — ستظهر الحملة كمكتملة.",
+        "past_many": "هذه التواريخ في الماضي — ستظهر الحملة كمكتملة.",
+        "past_other": "هذه التواريخ في الماضي — ستظهر الحملة كمكتملة."
+      },
+      "errors": {
+        "nameRequired": "أدخل اسمًا للحملة.",
+        "typeRequired": "اختر نوع الحملة.",
+        "startRequired": "اختر تاريخ البدء.",
+        "endRequired": "اختر تاريخ الانتهاء.",
+        "endBeforeStart": "يجب أن يكون تاريخ الانتهاء في يوم البدء أو بعده.",
+        "accountsRequired": "اختر حسابًا واحدًا على الأقل للمتابعة.",
+        "agentsRequired": "اختر موظفًا واحدًا على الأقل للمتابعة."
+      },
+      "accounts": {
+        "heading": "اختر الحسابات والقنوات",
+        "subheading": "اختر ما تحتاجه من القنوات المختلفة",
+        "selectAll": "تحديد كل حسابات {{platform}}",
+        "deselectAll": "إلغاء تحديد {{platform}}",
+        "platforms": "القنوات",
+        "ofSelected_zero": "{{count}} من {{total}} محدد",
+        "ofSelected_one": "{{count}} من {{total}} محدد",
+        "ofSelected_two": "{{count}} من {{total}} محدد",
+        "ofSelected_few": "{{count}} من {{total}} محدد",
+        "ofSelected_many": "{{count}} من {{total}} محدد",
+        "ofSelected_other": "{{count}} من {{total}} محدد",
+        "search": "ابحث باسم الحساب أو الرقم",
+        "show": "عرض",
+        "filters": {
+          "all": "كل الحسابات",
+          "selected": "المحددة",
+          "available": "غير المحددة"
+        },
+        "inCampaign": "في {{name}}",
+        "none": "لا توجد حسابات تطابق البحث."
+      },
+      "agents": {
+        "heading": "تعيين الموظفين",
+        "subheading": "بناءً على من يدير الحسابات التي اخترتها بالفعل",
+        "autoTitle_zero": "{{count}} موظفًا يديرون هذه الحسابات بالفعل",
+        "autoTitle_one": "موظف واحد يدير هذه الحسابات بالفعل",
+        "autoTitle_two": "موظفان يديران هذه الحسابات بالفعل",
+        "autoTitle_few": "{{count}} موظفين يديرون هذه الحسابات بالفعل",
+        "autoTitle_many": "{{count}} موظفًا يديرون هذه الحسابات بالفعل",
+        "autoTitle_other": "{{count}} موظفًا يديرون هذه الحسابات بالفعل",
+        "autoText": "من إعداد «تعيين الحسابات للموظفين». تم اختيارهم لك.",
+        "undo": "تراجع",
+        "show": "الموظفون المعروضون",
+        "suggested": "مقترحون",
+        "all": "كل الموظفين",
+        "search": "ابحث عن موظف بالاسم أو البريد",
+        "handles_zero": "يدير {{count}} من {{total}}",
+        "handles_one": "يدير {{count}} من {{total}}",
+        "handles_two": "يدير {{count}} من {{total}}",
+        "handles_few": "يدير {{count}} من {{total}}",
+        "handles_many": "يدير {{count}} من {{total}}",
+        "handles_other": "يدير {{count}} من {{total}}",
+        "noAccess": "لا يملك صلاحية على هذه الحسابات",
+        "noSuggested": "لا أحد يدير هذه الحسابات بعد — اختر من كل الموظفين.",
+        "none": "لا يوجد موظفون يطابقون البحث."
+      },
+      "review": {
+        "heading": "المراجعة والإنشاء",
+        "subheading": "كل ما ستتضمنه هذه الحملة",
+        "edit": "تعديل",
+        "editSection": "تعديل {{section}}",
+        "details": "تفاصيل الحملة",
+        "accounts": "الحسابات والقنوات",
+        "agents": "الموظفون",
+        "name": "الاسم",
+        "type": "النوع",
+        "dates": "التواريخ",
+        "duration": "المدة",
+        "description": "الوصف"
+      },
+      "summary": {
+        "title": "ملخص الحملة",
+        "remove": "إزالة {{name}}",
+        "clearAll": "مسح الكل",
+        "nextStep": "يُختار في الخطوة التالية",
+        "noAccounts": "لم يتم اختيار حسابات بعد",
+        "afterAccounts": "يُختار بعد الحسابات"
+      },
+      "coverage": {
+        "title": "تغطية الحسابات",
+        "of": "من {{total}} حساب لديها موظف",
+        "uncovered_zero": "{{count}} حساب بدون موظف",
+        "uncovered_one": "حساب واحد بدون موظف",
+        "uncovered_two": "حسابان بدون موظف",
+        "uncovered_few": "{{count}} حسابات بدون موظف",
+        "uncovered_many": "{{count}} حساب بدون موظف",
+        "uncovered_other": "{{count}} حساب بدون موظف",
+        "choose": "اختر موظفًا",
+        "canStill": "لا يزال بإمكانك إنشاء الحملة — ستبقى محادثات هذه الحسابات غير مُسندة.",
+        "selected": "الموظفون المختارون · {{count}}"
+      },
+      "ready": {
+        "title": "جاهزة للإنشاء",
+        "starts_zero": "تبدأ {{date}} · بعد {{count}} يوم",
+        "starts_one": "تبدأ {{date}} · بعد يوم واحد",
+        "starts_two": "تبدأ {{date}} · بعد يومين",
+        "starts_few": "تبدأ {{date}} · بعد {{count}} أيام",
+        "starts_many": "تبدأ {{date}} · بعد {{count}} يوم",
+        "starts_other": "تبدأ {{date}} · بعد {{count}} يوم",
+        "upcomingText": "تظهر كقادمة حتى ذلك الحين",
+        "liveTitle": "تبدأ فور إنشائها",
+        "liveText": "تظهر كنشطة مباشرة",
+        "pastTitle": "هذه التواريخ قد مضت",
+        "pastText": "تظهر كمكتملة",
+        "details": "تفاصيل الحملة مكتملة",
+        "accounts_zero": "{{count}} حساب عبر {{channels}} قنوات",
+        "accounts_one": "حساب واحد عبر {{channels}} قنوات",
+        "accounts_two": "حسابان عبر {{channels}} قنوات",
+        "accounts_few": "{{count}} حسابات عبر {{channels}} قنوات",
+        "accounts_many": "{{count}} حساب عبر {{channels}} قنوات",
+        "accounts_other": "{{count}} حساب عبر {{channels}} قنوات",
+        "agents_zero": "تم تعيين {{count}} موظف",
+        "agents_one": "تم تعيين موظف واحد",
+        "agents_two": "تم تعيين موظفَين",
+        "agents_few": "تم تعيين {{count}} موظفين",
+        "agents_many": "تم تعيين {{count}} موظف",
+        "agents_other": "تم تعيين {{count}} موظف",
+        "uncovered_zero": "{{count}} حساب بدون موظف",
+        "uncovered_one": "حساب واحد بدون موظف",
+        "uncovered_two": "حسابان بدون موظف",
+        "uncovered_few": "{{count}} حسابات بدون موظف",
+        "uncovered_many": "{{count}} حساب بدون موظف",
+        "uncovered_other": "{{count}} حساب بدون موظف",
+        "optional": "اختياري — يمكنك إصلاحه لاحقًا من صفحة الحملة."
+      }
+    }
+  },
+  "theme": {
+    "switchTo": {
+      "dark": "التبديل إلى الوضع الداكن",
+      "light": "التبديل إلى الوضع الفاتح"
+    }
+  },
+  "agents": {
+    "title": "الوكلاء",
+    "heading": "إدارة الوكلاء والقنوات",
+    "subtitle": "اربط حسابات التواصل المتصلة بالوكلاء الذين يديرونها.",
+    "stepsLabel": "خطوات التعيين",
+    "steps": {
+      "select": "اختيار الوكلاء",
+      "assign": "تعيين القنوات",
+      "review": "المراجعة والحفظ"
+    },
+    "accountsWord_zero": "حساب",
+    "accountsWord_one": "حساب",
+    "accountsWord_two": "حسابان",
+    "accountsWord_few": "حسابات",
+    "accountsWord_many": "حساب",
+    "accountsWord_other": "حساب",
+    "platforms": {
+      "whatsapp": "واتساب",
+      "telegram": "تيليجرام",
+      "messenger": "فيسبوك",
+      "instagram": "إنستغرام"
+    },
+    "select": {
+      "title": "اختر الوكلاء",
+      "subtitle": "اختر وكيلًا واحدًا أو أكثر",
+      "selected": "{{count}} محدد",
+      "search": "ابحث عن وكيل بالاسم أو البريد",
+      "filter": "تصفية الوكلاء",
+      "tabs": {
+        "all": "كل الوكلاء",
+        "assigned": "مُعيَّنون",
+        "unassigned": "غير مُعيَّنين",
+        "custom": "مخصصون"
+      },
+      "none": "لا يوجد وكلاء يطابقون البحث."
+    },
+    "custom": {
+      "title": "لا يوجد وكلاء مخصصون بعد",
+      "text": "أنشئ وكلاء وعيّنهم لهذا العميل حصريًا.",
+      "add": "إضافة وكيل مخصص"
+    },
+    "menu": {
+      "label": "إجراءات {{name}}",
+      "edit": "تعديل البيانات",
+      "view": "عرض الحسابات المعيّنة",
+      "remove": "إزالة الوكيل"
+    },
+    "assign": {
+      "title": "تعيين القنوات والحسابات",
+      "subtitle": "اختر الحسابات المتصلة التي يمكن للوكلاء الوصول إليها",
+      "createChannel": "إنشاء قناة",
+      "platforms": "القنوات",
+      "connected_zero": "{{count}} متصل",
+      "connected_one": "حساب واحد متصل",
+      "connected_two": "حسابان متصلان",
+      "connected_few": "{{count}} متصلة",
+      "connected_many": "{{count}} متصل",
+      "connected_other": "{{count}} متصل",
+      "search": "ابحث باسم الحساب أو الرقم",
+      "show": "عرض الحسابات",
+      "filters": {
+        "all": "الكل",
+        "assigned": "مُعيَّنة",
+        "unassigned": "غير مُعيَّنة"
+      },
+      "lockedTitle": "اختر وكيلًا لفتح الحسابات",
+      "lockedText": "الحسابات التي تحددها هنا ستُشارك مع الوكلاء الذين تختارهم على اليمين.",
+      "chooseAgents": "اختر الوكلاء من القائمة",
+      "noMatches": "لا توجد حسابات تطابق البحث.",
+      "noAccounts": "لا توجد حسابات {{platform}} متصلة بعد",
+      "pages": "صفحات الحسابات"
+    },
+    "accounts": {
+      "status": {
+        "assigned": "مُعيَّن",
+        "unassigned": "غير مُعيَّن",
+        "paused": "متوقف"
+      },
+      "menu": {
+        "label": "إجراءات {{name}}",
+        "customers": "عرض كل العملاء",
+        "pause": "إيقاف القناة",
+        "resume": "استئناف القناة",
+        "delete": "حذف القناة"
+      }
+    },
+    "fields": {
+      "name": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "workEmail": "بريد العمل",
+      "phone": "رقم الهاتف",
+      "limit": "حد الحسابات",
+      "optional": "(اختياري)"
+    },
+    "edit": {
+      "title": "تعديل بيانات الوكيل",
+      "subtitle_zero": "{{name}} · {{count}} حساب",
+      "subtitle_one": "{{name}} · حساب واحد",
+      "subtitle_two": "{{name}} · حسابان",
+      "subtitle_few": "{{name}} · {{count}} حسابات",
+      "subtitle_many": "{{name}} · {{count}} حساب",
+      "subtitle_other": "{{name}} · {{count}} حساب",
+      "save": "حفظ التغييرات",
+      "emailLocked": "البريد هو بيانات دخول الوكيل، لذلك لا يمكن تغييره من هنا.",
+      "changed": "تم التغيير",
+      "phoneWas": "كان {{phone}}. أضِف رمز الدولة.",
+      "phoneHint": "أضِف رمز الدولة.",
+      "nameRequired": "أدخل اسم الوكيل.",
+      "phoneInvalid": "أدخل رقم هاتف صحيحًا."
+    },
+    "invite": {
+      "title": "دعوة وكيل جديد",
+      "subtitle": "سيصله بريد لتعيين كلمة المرور.",
+      "send": "إرسال الدعوة",
+      "namePlaceholder": "منى عادل",
+      "emailPlaceholder": "name@company.com",
+      "phonePlaceholder": "100 734 5521",
+      "countryCode": "رمز الدولة",
+      "limitHint": "الحد الأقصى {{max}} لكل وكيل في خطتك",
+      "errors": {
+        "name": "أدخل الاسم الكامل للوكيل.",
+        "email": "أدخل بريد عمل صحيحًا.",
+        "emailTaken": "هذا البريد مستخدم بالفعل لـ {{name}} على Omni. يجب أن يكون البريد فريدًا — فهو بيانات الدخول.",
+        "phone": "أدخل رقم هاتف صحيحًا.",
+        "limit": "اختر رقمًا من 1 إلى {{max}}."
+      }
+    },
+    "customers": {
+      "title": "{{name}} · عملاء محددون",
+      "subtitle_zero": "{{platform}} · {{address}} · {{total}} عميل",
+      "subtitle_one": "{{platform}} · {{address}} · عميل واحد",
+      "subtitle_two": "{{platform}} · {{address}} · عميلان",
+      "subtitle_few": "{{platform}} · {{address}} · {{total}} عملاء",
+      "subtitle_many": "{{platform}} · {{address}} · {{total}} عميل",
+      "subtitle_other": "{{platform}} · {{address}} · {{total}} عميل",
+      "assigningTo": "التعيين إلى",
+      "agentsCount_zero": "{{name}} +{{count}}",
+      "agentsCount_one": "{{name}} +{{count}}",
+      "agentsCount_two": "{{name}} +{{count}}",
+      "agentsCount_few": "{{name}} +{{count}}",
+      "agentsCount_many": "{{name}} +{{count}}",
+      "agentsCount_other": "{{name}} +{{count}}",
+      "vip": "VIP",
+      "noVip": "غير مرتبط بأي حساب VIP بعد.",
+      "modeLabel": "ما الذي سيتم تعيينه",
+      "whole": "الحساب بالكامل",
+      "specific": "عملاء محددون",
+      "wholeText_zero": "سيتولى {{name}} كل العملاء ({{total}}) في {{account}}.",
+      "wholeText_one": "سيتولى {{name}} العميل الوحيد في {{account}}.",
+      "wholeText_two": "سيتولى {{name}} العميلين في {{account}}.",
+      "wholeText_few": "سيتولى {{name}} كل العملاء ({{total}}) في {{account}}.",
+      "wholeText_many": "سيتولى {{name}} كل العملاء ({{total}}) في {{account}}.",
+      "wholeText_other": "سيتولى {{name}} كل العملاء ({{total}}) في {{account}}.",
+      "search": "ابحث بالاسم أو رقم الهاتف",
+      "sort": "ترتيب العملاء",
+      "sortRecent": "آخر نشاط",
+      "sortName": "الاسم أ–ي",
+      "selected": "{{count}} محدد",
+      "handledBy": "يتولاه الآن",
+      "markVip": "تمييز {{name}} كـ VIP",
+      "none": "لا يوجد عملاء يطابقون البحث.",
+      "pages": "صفحات العملاء",
+      "range": "{{start}}–{{end}} من {{total}}",
+      "cancel": "إلغاء",
+      "save": "حفظ",
+      "ago": {
+        "minutes": "منذ {{count}} د",
+        "hours": "منذ {{count}} س",
+        "yesterday": "أمس",
+        "days": "منذ {{count}} يوم"
+      }
+    },
+    "review": {
+      "title": "المراجعة والحفظ",
+      "subtitle_zero": "{{count}} تغيير لدى {{agents}} وكيل",
+      "subtitle_one": "تغيير واحد لدى {{agents}} وكيل",
+      "subtitle_two": "تغييران لدى {{agents}} وكيل",
+      "subtitle_few": "{{count}} تغييرات لدى {{agents}} وكيل",
+      "subtitle_many": "{{count}} تغيير لدى {{agents}} وكيل",
+      "subtitle_other": "{{count}} تغيير لدى {{agents}} وكيل",
+      "back": "العودة للتعديل",
+      "save": "حفظ التعيينات"
+    },
+    "footer": {
+      "selected_zero": "تم اختيار {{count}} وكيل",
+      "selected_one": "تم اختيار وكيل واحد",
+      "selected_two": "تم اختيار وكيلين",
+      "selected_few": "تم اختيار {{count}} وكلاء",
+      "selected_many": "تم اختيار {{count}} وكيل",
+      "selected_other": "تم اختيار {{count}} وكيل",
+      "unsaved_zero": "{{count}} تغيير غير محفوظ",
+      "unsaved_one": "تغيير واحد غير محفوظ",
+      "unsaved_two": "تغييران غير محفوظين",
+      "unsaved_few": "{{count}} تغييرات غير محفوظة",
+      "unsaved_many": "{{count}} تغيير غير محفوظ",
+      "unsaved_other": "{{count}} تغيير غير محفوظ",
+      "saved": "كل تغييرات التعيين محفوظة",
+      "discard": "تجاهل التغييرات",
+      "review": "المراجعة والحفظ"
+    },
+    "toast": {
+      "removed": "تمت إزالة {{name}}",
+      "updated": "تم تحديث بيانات {{name}}",
+      "invited": "تم إرسال الدعوة إلى {{email}}",
+      "paused": "تم إيقاف {{name}}",
+      "resumed": "عادت {{name}} للعمل",
+      "deleted": "تم حذف {{name}}",
+      "customers_zero": "تم تعيين {{count}} عميل من {{name}}",
+      "customers_one": "تم تعيين عميل واحد من {{name}}",
+      "customers_two": "تم تعيين عميلين من {{name}}",
+      "customers_few": "تم تعيين {{count}} عملاء من {{name}}",
+      "customers_many": "تم تعيين {{count}} عميل من {{name}}",
+      "customers_other": "تم تعيين {{count}} عميل من {{name}}",
+      "wholeAccount": "تم تعيين كل عملاء {{name}}",
+      "channelSoon": "ربط قنوات جديدة سيتوفر قريبًا.",
+      "saved": "تم حفظ التعيينات"
+    },
+    "confirmRemove": "إزالة {{name}}؟ سيتم مسح تعيينات حساباته.",
+    "confirmDelete": "حذف القناة «{{name}}»؟ سيفقد الوكلاء الوصول إليها."
   }
 }

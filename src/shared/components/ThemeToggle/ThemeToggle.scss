@@ -1,0 +1,33 @@
+// Same look as the header bell: 38×38, radius 8, 0.8px border
+.omni-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0.8px solid var(--omni-border);
+  border-radius: 8px;
+  background: var(--omni-surface);
+  color: var(--omni-text);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--omni-text-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+
+  .omni-icon {
+    transition: transform 0.25s ease;
+  }
+
+  &:hover .omni-icon {
+    transform: rotate(-15deg);
+  }
+}

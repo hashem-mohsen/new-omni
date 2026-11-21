@@ -1,0 +1,126 @@
+.omni-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+// Figma: 12px semi-bold label, red star
+.omni-field__label {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.omni-field__required {
+  color: var(--omni-negative);
+}
+
+.omni-field__optional {
+  color: var(--omni-text-subtle);
+  font-weight: 400;
+}
+
+.omni-field__hint {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 15px;
+
+  .has-error & {
+    color: var(--omni-negative);
+  }
+}
+
+// Shared input look (40px, radius 8)
+.omni-input,
+.omni-textarea {
+  border: 1px solid var(--omni-input-border);
+  border-radius: 8px;
+  background: var(--omni-input-bg);
+  color: var(--omni-text-strong);
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  .has-error & {
+    border-color: var(--omni-negative);
+  }
+}
+
+.omni-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+
+  &:focus-within {
+    border-color: var(--omni-link);
+    box-shadow: var(--omni-focus-ring);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+
+    &::placeholder {
+      color: var(--omni-text-subtle);
+    }
+
+    // Native date picker icon follows the theme
+    &::-webkit-calendar-picker-indicator {
+      opacity: 0.6;
+      cursor: pointer;
+    }
+  }
+}
+
+[data-bs-theme='dark'] .omni-input input {
+  color-scheme: dark;
+}
+
+.omni-input__affix {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  outline: 0;
+  resize: vertical;
+
+  &::placeholder {
+    color: var(--omni-text-subtle);
+  }
+
+  &:focus {
+    border-color: var(--omni-link);
+    box-shadow: var(--omni-focus-ring);
+  }
+}
+
+// Standalone error line (groups without a single input, e.g. a radio grid)
+.omni-field__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--omni-negative);
+  font-size: 11px;
+}

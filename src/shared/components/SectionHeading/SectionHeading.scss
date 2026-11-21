@@ -1,0 +1,49 @@
+// "01  Campaign details / Name it the way your team will recognise it"
+.omni-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  // Optional action (link / button / pill) pushed to the end side
+  > .omni-section-heading__action {
+    margin-inline-start: auto;
+    align-self: center;
+  }
+}
+
+.omni-section-heading__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--omni-subtle-bg);
+  color: var(--omni-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.omni-section-heading__text {
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-primary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+    line-height: 15px;
+  }
+}
+
+[data-bs-theme='dark'] .omni-section-heading__text h2 {
+  color: var(--omni-text-strong);
+}

@@ -1,0 +1,79 @@
+// Figma: 28px squares, radius 6, current page navy
+.omni-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  // Chevrons follow the reading direction
+  [dir='rtl'] & .omni-btn .omni-icon {
+    transform: scaleX(-1);
+  }
+
+  .omni-btn--sm {
+    --omni-btn-h: 28px;
+    min-width: 28px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--compact {
+    justify-content: flex-end;
+  }
+}
+
+.omni-pagination__summary {
+  margin-inline-end: 4px;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.omni-pagination__gap {
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+}
+
+// "____ / page" go-to box
+.omni-pagination__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  margin-inline-start: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--omni-input-border);
+  border-radius: 6px;
+  background: var(--omni-input-bg);
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+
+  &:focus-within {
+    border-color: var(--omni-link);
+    box-shadow: var(--omni-focus-ring);
+  }
+
+  input {
+    width: 34px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--omni-text-strong);
+    font: inherit;
+    text-align: center;
+    -moz-appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+
+    &::placeholder {
+      color: var(--omni-text-subtle);
+    }
+  }
+}

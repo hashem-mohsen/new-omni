@@ -8,7 +8,10 @@ function AppLayout({ children }) {
   return (
     <div className="d-flex min-vh-100">
       <Sidebar />
-      <main className="flex-grow-1 bg-body-tertiary">{children}</main>
+      {/* min-width: 0 lets wide content (tables, charts) shrink instead of overflowing */}
+      <main className="flex-grow-1" style={{ minWidth: 0, background: 'var(--omni-page-bg)' }}>
+        {children}
+      </main>
     </div>
   )
 }

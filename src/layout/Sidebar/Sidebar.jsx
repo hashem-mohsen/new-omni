@@ -6,11 +6,13 @@
 //   sidebar.mock.js  → workspace, user, counts (temporary data)
 // State:
 //   collapsed → saved in localStorage (remembered after reload)
-//   activeId  → local for now; becomes the current route once pages exist
+//   activeId  → the item whose `path` matches the current route; items
+//               without a page yet are highlighted locally until the route changes
 //   query     → search text; filters the menu while expanded
 // =============================================================
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { STORAGE_KEYS } from '@/config/app.config'
 import { usePersistentState } from '@/shared/hooks/usePersistentState'
 import { SIDEBAR_MENU } from './sidebarMenu'
@@ -22,10 +24,31 @@ import SidebarItem from './SidebarItem'
 import SidebarUser from './SidebarUser'
 import './Sidebar.scss'
 
+// Every menu item (incl. sub-items) that owns a route: path → id
+const ROUTE_ITEMS = SIDEBAR_MENU.flatMap((section) => section.items).filter((item) => item.path)
+
 function Sidebar() {
   const { t } = useTranslation()
   const [collapsed, setCollapsed] = usePersistentState(STORAGE_KEYS.sidebarCollapsed, false)
-  const [activeId, setActiveId] = useState('home')
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  // Local pick for items without a page; only valid on the route where it was made
+  const [picked, setPicked] = useState(null)
+  // "/campaigns/new" still highlights "Campaigns" ("/" only matches exactly)
+  const routeId = ROUTE_ITEMS.find(
+    (item) => item.path === pathname || (item.path !== '/' && pathname.startsWith(`${item.path}/`)),
+  )?.id
+  const activeId = picked?.pathname === pathname ? picked.id : routeId
+
+  const selectItem = (id) => {
+    const target = ROUTE_ITEMS.find((item) => item.id === id)
+    if (target) {
+      setPicked(null)
+      navigate(target.path)
+    } else {
+      setPicked({ id, pathname })
+    }
+  }
   const [query, setQuery] = useState('')
   const searchRef = useRef(null)
 
@@ -45,7 +68,7 @@ function Sidebar() {
   const jumpToFirstResult = () => {
     const id = getFirstMenuId(menu)
     if (!id) return
-    setActiveId(id)
+    selectItem(id)
     setQuery('')
     searchRef.current?.blur()
   }
@@ -95,7 +118,7 @@ function Sidebar() {
                   collapsed={collapsed}
                   forceOpen={isSearching}
                   activeId={activeId}
-                  onSelect={setActiveId}
+                  onSelect={selectItem}
                 />
               ))}
             </ul>

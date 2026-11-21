@@ -1,0 +1,636 @@
+// =============================================================
+// Campaigns – list (Figma A/B) + create wizard (Figma D1–D4)
+// Only layout + campaign-specific bits live here; buttons, tables,
+// tabs, pills, cards… come from src/shared/components.
+// Colors come only from theme tokens; logical properties for RTL.
+// =============================================================
+
+// =============================================================
+// List page
+// =============================================================
+// Page: <TopBar /> + one card holding the list (Figma A)
+.omni-campaigns {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  @media (max-width: 767.98px) {
+    padding: 12px 16px 24px;
+  }
+}
+
+.omni-campaigns__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface);
+
+  @media (max-width: 575.98px) {
+    padding: 14px;
+  }
+}
+
+.omni-campaigns__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+// Search 260 + type filter 150 (Figma)
+.omni-campaigns__search {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) 150px;
+  gap: 10px;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr) 130px;
+    width: 100%;
+  }
+}
+
+.omni-campaigns__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-campaigns__auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.omni-campaigns__empty-frame {
+  border: 1px dashed var(--omni-border);
+  border-radius: 12px;
+}
+
+// ---------- Table cells ----------
+.omni-campaign-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.omni-campaign-cell__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.omni-campaign-cell__name {
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.omni-campaign-cell__value {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.omni-campaign-cell__sub {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 15px;
+  white-space: nowrap;
+
+  // "Ends tomorrow" – gold, the campaign is about to finish
+  &.is-soon {
+    color: var(--omni-tone-amber-fg);
+    font-weight: 500;
+  }
+
+  &.is-muted {
+    color: var(--omni-text-subtle);
+  }
+}
+
+.omni-campaign-cell__marks,
+.omni-wizard__marks {
+  display: inline-flex;
+  gap: 3px;
+}
+
+// Pill + progress bar stacked, bar as wide as the column allows
+.omni-campaign-status {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 82px;
+
+  .omni-progress-bar {
+    width: 82px;
+  }
+}
+
+.omni-campaign-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+// ---------- Empty state extras ----------
+.omni-campaigns-empty__benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 220px);
+  gap: 10px;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 320px);
+  }
+}
+
+.omni-campaigns-empty__templates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--omni-text-muted);
+  font-size: 12px;
+}
+
+// =============================================================
+// Wizard
+// =============================================================
+.omni-wizard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--omni-text);
+  font-size: 13px;
+}
+
+.omni-wizard__page {
+  flex: 1;
+  width: 100%;
+  padding: 16px 18px 40px;
+
+  > .omni-topbar {
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 767.98px) {
+    padding: 24px 16px 32px;
+  }
+}
+
+// Step content | side card (Figma ~620 | 330), in one card
+.omni-wizard__grid {
+  display: grid;
+  padding: 20px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  align-items: start;
+  gap: 24px;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-wizard__side {
+  position: sticky;
+  top: 24px;
+
+  @media (max-width: 991.98px) {
+    position: static;
+  }
+}
+
+.omni-wizard__empty {
+  margin: 0;
+  padding: 24px 12px;
+  border: 1px dashed var(--omni-border);
+  border-radius: 9px;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+  text-align: center;
+}
+
+.omni-wizard__muted {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-wizard__handles {
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+// ---------- Step layout ----------
+.omni-wizard-step {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.omni-wizard-step__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+    float: none;
+  }
+}
+
+// Campaign types: 3 columns (Figma)
+.omni-wizard-step__types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.omni-wizard-step__dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 479.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-wizard-step__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  .omni-search-input {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  > .omni-select {
+    width: 150px;
+  }
+}
+
+// Accounts: 2 columns of checkbox cards
+.omni-wizard-step__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-wizard-step__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  outline: 0;
+}
+
+// ---------- Side cards ----------
+.omni-side-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-subtle-bg);
+}
+
+.omni-side-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.omni-side-card__subtitle {
+  margin: 4px 0 0;
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// Summary list – small caps labels, value below
+.omni-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+
+  dt {
+    margin-bottom: 4px;
+    color: var(--omni-text-subtle);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.omni-summary__placeholder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px dashed var(--omni-input-border);
+  border-radius: 8px;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.omni-summary__group + .omni-summary__group {
+  margin-top: 8px;
+}
+
+.omni-summary__platform,
+.omni-review__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--omni-text-strong);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.omni-summary__count {
+  color: var(--omni-text-subtle);
+  font-weight: 500;
+}
+
+.omni-summary__chips,
+.omni-review__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.omni-summary__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--omni-border);
+  font-size: 11px;
+}
+
+// Coverage
+.omni-coverage__count {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-size: 12px;
+
+  strong {
+    color: var(--omni-text-strong);
+    font-family: var(--omni-font-brand);
+    font-size: 24px;
+    font-weight: 600;
+  }
+}
+
+.omni-coverage__accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 8px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--omni-text-strong);
+    font-weight: 500;
+  }
+}
+
+.omni-coverage__hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+}
+
+.omni-coverage__agents {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+
+    > span:not(.omni-avatar) {
+      flex: 1;
+    }
+  }
+}
+
+// ---------- Review ----------
+.omni-review__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+
+  dt {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  &--wide {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 14px;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.omni-review__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .omni-review__platform {
+    min-width: 130px;
+  }
+
+  .omni-review__chips {
+    margin: 0;
+  }
+}
+
+.omni-review__agents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    > span:last-child {
+      display: flex;
+      flex-direction: column;
+      font-size: 11px;
+      line-height: 15px;
+    }
+  }
+
+  strong {
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  span span {
+    color: var(--omni-text-subtle);
+  }
+}
+
+// ---------- Ready card ----------
+.omni-ready__when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--omni-border);
+  border-radius: 10px;
+  background: var(--omni-surface-solid);
+
+  > span:last-child {
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  strong {
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  span span {
+    color: var(--omni-text-subtle);
+  }
+}
+
+.omni-ready__checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+
+    > .omni-icon {
+      margin-top: 1px;
+    }
+
+    &.is-ok > .omni-icon {
+      color: var(--omni-positive);
+    }
+
+    &.is-warn > .omni-icon {
+      color: var(--omni-warning);
+    }
+  }
+
+  small {
+    display: block;
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+}
+

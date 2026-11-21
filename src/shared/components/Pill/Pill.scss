@@ -1,0 +1,46 @@
+.omni-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 5px;
+  border: 1px solid var(--omni-pill-border);
+  border-radius: 999px;
+  background: var(--omni-pill-bg);
+  color: var(--omni-pill-fg);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+
+  &--md {
+    height: 24px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  &--sm {
+    height: 20px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  @each $tone in neutral, amber, blue, green, red, indigo, pink {
+    &--#{$tone} {
+      --omni-pill-fg: var(--omni-tone-#{$tone}-fg);
+      --omni-pill-bg: var(--omni-tone-#{$tone}-bg);
+      --omni-pill-border: transparent;
+    }
+  }
+
+  // Draft: outline only
+  &--dashed {
+    --omni-pill-bg: transparent;
+    --omni-pill-border: var(--omni-tone-neutral-border);
+    border-style: dashed;
+  }
+}
+
+.omni-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}

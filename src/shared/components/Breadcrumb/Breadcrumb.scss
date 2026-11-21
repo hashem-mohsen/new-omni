@@ -1,0 +1,72 @@
+// Pill: 15px padding on each side, radius 10, 1px border
+.omni-breadcrumb {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 15px;
+  border: 1px solid var(--omni-border);
+  border-radius: 10px;
+  background: var(--omni-surface);
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--omni-text-muted);
+    font-size: 12px;
+    line-height: 18px;
+    white-space: nowrap;
+
+    // "/" between items
+    & + li::before {
+      content: '/';
+      color: var(--omni-text-subtle);
+    }
+  }
+
+  a,
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a {
+    border-radius: 4px;
+
+    &:hover {
+      color: var(--omni-text-strong);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--omni-link);
+      outline-offset: 2px;
+    }
+  }
+
+  // Current page: gold dot + strong text
+  .is-current span {
+    color: var(--omni-text-strong);
+    font-weight: 600;
+
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--omni-warning);
+    }
+  }
+}

@@ -1,0 +1,52 @@
+// Card surface – Figma: radius 11, border 0.8px, gradient bg (dark)
+.omni-panel {
+  min-width: 0; // allow shrinking inside grid / flex
+  padding: 16px;
+  border: 0.8px solid var(--omni-border);
+  border-radius: 11px;
+  background: var(--omni-surface);
+  color: var(--omni-text);
+}
+
+.omni-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+// Inter 600 – "Connected Channels", "Recent Activity"…
+.omni-panel__title {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+// "Manage channels →"
+.omni-panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--omni-link);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}

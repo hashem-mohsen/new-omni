@@ -8,14 +8,16 @@
 //   shortcut  → keyboard hint shown in the collapsed tooltip
 //   arrow     → shows ">" (Campaigns – no action yet)
 //   children  → sub-items (ids), shown as a submenu / hover flyout
+//   path      → route the item opens (items without one only highlight for now)
 // Section `title` → translation key "sidebar.sections.<title>"
 // =============================================================
 export const SIDEBAR_MENU = [
   {
     id: 'main',
     items: [
-      { id: 'home', icon: 'home' },
-      { id: 'inbox', icon: 'inbox', dot: 'brand', shortcut: 'C+H' },
+      { id: 'home', icon: 'home', path: '/' },
+      { id: 'inbox', icon: 'inbox', path: '/inbox', dot: 'brand', shortcut: 'C+H' },
+      { id: 'agent', icon: 'user', path: '/agents' },
       { id: 'calls', icon: 'calls' },
       { id: 'contacts', icon: 'contacts' },
     ],
@@ -24,7 +26,7 @@ export const SIDEBAR_MENU = [
     id: 'engage',
     title: 'engage',
     items: [
-      { id: 'campaigns', icon: 'campaigns', arrow: true },
+      { id: 'campaigns', icon: 'campaigns', path: '/campaigns', arrow: true },
       {
         id: 'automation',
         icon: 'automation',

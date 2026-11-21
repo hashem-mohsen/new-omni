@@ -1,0 +1,15 @@
+.omni-platform-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--omni-mark-size);
+  height: var(--omni-mark-size);
+  border-radius: 50%;
+  background: var(--omni-mark-bg);
+  color: var(--omni-on-color);
+  font-family: var(--omni-font-brand);
+  font-size: calc(var(--omni-mark-size) * 0.55);
+  font-weight: 700;
+  line-height: 1;
+}

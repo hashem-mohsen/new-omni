@@ -3,6 +3,7 @@
 //   expanded : 216px wide, padding 14/12/12, gap 16, items 192×34
 //   collapsed: 60px wide (40px column), gap 2
 // Colors come only from --omni-sidebar-* tokens (_theme.scss).
+// The sidebar is always navy – the same in light and dark mode.
 // Logical properties (inline-start/end) are used so Arabic RTL works.
 // =============================================================
 
@@ -18,7 +19,15 @@
   height: 100vh;
   padding: 14px 12px 12px;
   overflow: hidden; // only the nav scrolls (see .omni-sidebar__nav)
+  border-inline-end: 0.8px solid var(--omni-sidebar-edge);
   background: var(--omni-sidebar-bg);
+  // Logo, count badges and the user avatar use shared components whose
+  // colours change with the theme elsewhere – keep them fixed in here.
+  --omni-brand: var(--omni-sidebar-brand);
+  --omni-badge-warning-bg: var(--omni-sidebar-badge-bg);
+  --omni-badge-warning-fg: var(--omni-sidebar-badge-fg);
+  --omni-avatar-bg: var(--omni-sidebar-avatar-bg);
+  --omni-avatar-fg: var(--omni-sidebar-avatar-fg);
   color: var(--omni-sidebar-text);
   font-size: 13px;
   line-height: 1.5;
@@ -232,7 +241,7 @@
 
   &.is-active {
     background: var(--omni-sidebar-active-bg);
-    color: var(--omni-sidebar-text);
+    color: var(--omni-sidebar-active-text);
   }
 }
 

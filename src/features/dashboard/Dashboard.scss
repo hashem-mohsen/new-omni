@@ -1,0 +1,490 @@
+// =============================================================
+// Dashboard styles – sizes from Figma
+//   content frame: fill width (1164 @ 1440), vertical stack, gap 16
+//   KPI cards: 4 columns, min height 148, radius 11
+// Colors come only from theme tokens (_theme.scss).
+// Logical properties (inline-start/end) keep Arabic RTL working.
+// =============================================================
+
+.omni-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1440px;
+  padding: 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  @media (max-width: 575.98px) {
+    padding: 16px;
+  }
+}
+
+// ---------- KPI cards ----------
+.omni-dashboard__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-kpi {
+  display: flex;
+  flex-direction: column;
+  min-height: 148px;
+  padding: 14px 16px;
+}
+
+.omni-kpi__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.omni-kpi__range {
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+// Figma: IBM Plex Sans 400, 12/18
+.omni-kpi__label {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+// Figma: Inter 600, 25/32, -0.5px
+.omni-kpi__value {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-kpi__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.omni-kpi__delta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin: 0;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.omni-kpi__change {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 500;
+
+  &.is-up {
+    color: var(--omni-positive);
+  }
+  &.is-down {
+    color: var(--omni-negative);
+  }
+}
+
+.omni-kpi__vs {
+  color: var(--omni-text-subtle);
+}
+
+.omni-kpi__spark {
+  flex-shrink: 0;
+  color: var(--omni-chart-line);
+}
+
+// ---------- Connected channels ----------
+// Figma: grid 1×4, 882.8px wide (centered in the card).
+// Each cell: 220.7 × 52 min, padding 2/18/2/2, gap 10, divider 0.8px on the end side.
+.omni-channels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: 883px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-channels__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 2px 18px 2px 2px;
+
+  // Divider between cells (not after the last one)
+  &:not(:last-child) {
+    border-inline-end: 0.8px solid var(--omni-border);
+  }
+  // Breathing room after a divider
+  & + & {
+    padding-inline-start: 14px;
+  }
+
+  // 2 columns: divider only between the pair
+  @media (max-width: 1199.98px) {
+    &:nth-child(2n) {
+      border-inline-end: 0;
+    }
+    &:nth-child(2n + 1) {
+      padding-inline-start: 2px;
+    }
+  }
+  // 1 column: no dividers
+  @media (max-width: 575.98px) {
+    border-inline-end: 0 !important;
+    padding-inline-start: 2px !important;
+  }
+}
+
+.omni-channels__info,
+.omni-channels__count {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.omni-channels__info {
+  flex: 1;
+}
+
+.omni-channels__name {
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.omni-channels__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--omni-text-subtle);
+  }
+
+  &.is-on::before {
+    background: var(--omni-positive);
+  }
+}
+
+// Number + "conversations" pushed to the end of the cell
+.omni-channels__count {
+  flex-shrink: 0;
+  align-items: flex-end;
+  text-align: end;
+}
+
+.omni-channels__number {
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-channels__unit {
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+// ---------- Chart + activity row ----------
+.omni-dashboard__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 16px;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// ---------- Automation performance ----------
+.omni-automation__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  gap: 20px;
+  align-items: start;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-automation__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+
+.omni-automation__pair {
+  display: flex;
+  gap: 16px;
+}
+
+.omni-stat {
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--omni-text-muted);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-family: var(--omni-font-brand);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--negative dd {
+    color: var(--omni-negative);
+  }
+}
+
+// Legend swatch next to "Successful" / "Failed"
+.omni-stat__swatch {
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--omni-chart-line);
+
+  &.is-dashed {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--omni-chart-negative) 0 3px,
+      transparent 3px 5px
+    );
+  }
+}
+
+// ---------- Progress bar (success rate, team target) ----------
+.omni-progress {
+  display: block;
+  flex: 1;
+  height: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--omni-track);
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--omni-chart-line);
+  }
+
+  &--positive > span {
+    background: var(--omni-positive);
+  }
+}
+
+// ---------- Recent activity ----------
+.omni-activity {
+  display: flex;
+  flex-direction: column;
+}
+
+.omni-activity__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omni-activity__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+
+  & + & {
+    border-top: 0.8px solid var(--omni-border);
+  }
+}
+
+.omni-activity__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.omni-activity__title {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.omni-activity__detail {
+  overflow: hidden;
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.omni-activity__time {
+  align-self: flex-start;
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.omni-activity__all {
+  align-self: center;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--omni-text-muted);
+}
+
+// ---------- Team performance ----------
+.omni-team__table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 10px 12px;
+    border-bottom: 0.8px solid var(--omni-border);
+    text-align: start;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-inline-start: 0;
+  }
+
+  thead th {
+    padding-top: 0;
+    color: var(--omni-text-subtle);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover > * {
+    background: var(--omni-row-hover);
+  }
+
+  td {
+    color: var(--omni-text);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody th {
+    font-weight: 400;
+  }
+}
+
+.omni-team__person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.omni-team__person-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.omni-team__name {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.omni-team__role {
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+}
+
+.omni-team__target {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 200px;
+
+  .omni-progress {
+    margin-top: 0;
+  }
+}
+
+.omni-team__percent {
+  min-width: 32px;
+  color: var(--omni-text-muted);
+  font-size: 11px;
+}

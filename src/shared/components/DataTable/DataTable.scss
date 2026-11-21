@@ -1,0 +1,66 @@
+// Figma "CampaignTable": card radius 12, 1px border, grey header row,
+// rows ~77px with 1px dividers.
+.omni-table {
+  overflow: hidden;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface);
+}
+
+.omni-table__scroll {
+  overflow-x: auto;
+}
+
+.omni-table table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--omni-text);
+  font-size: 12px;
+}
+
+.omni-table th,
+.omni-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--omni-border);
+  text-align: start;
+  vertical-align: middle;
+
+  &:first-child {
+    padding-inline-start: 16px;
+  }
+  &:last-child {
+    padding-inline-end: 16px;
+  }
+
+  &.is-end {
+    text-align: end;
+  }
+}
+
+.omni-table thead th {
+  padding-block: 12px;
+  background: var(--omni-subtle-bg);
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+// Row headers (first column) look like normal cells
+.omni-table tbody th {
+  font-weight: 400;
+}
+
+.omni-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.omni-table tbody tr:hover > * {
+  background: var(--omni-row-hover);
+}
+
+.omni-table__empty {
+  padding: 40px 16px !important;
+  color: var(--omni-text-subtle);
+  text-align: center !important;
+}

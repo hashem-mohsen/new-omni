@@ -1,0 +1,31 @@
+// Figma: 31×31, radius 8, border 0.8px
+.omni-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--omni-tile-size);
+  height: var(--omni-tile-size);
+  border: 0.8px solid var(--omni-tile-border);
+  border-radius: 8px;
+  background: var(--omni-tile-bg);
+  color: var(--omni-tile-fg);
+  font-family: var(--omni-font-brand);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+
+  &--accent {
+    --omni-tile-bg: var(--omni-icon-tile-bg);
+    --omni-tile-border: var(--omni-icon-tile-border);
+    --omni-tile-fg: var(--omni-icon-tile-fg);
+  }
+
+  @each $tone in green, blue, pink, indigo, amber, red {
+    &--#{$tone} {
+      --omni-tile-bg: var(--omni-tone-#{$tone}-bg);
+      --omni-tile-border: var(--omni-tone-#{$tone}-border);
+      --omni-tile-fg: var(--omni-tone-#{$tone}-fg);
+    }
+  }
+}

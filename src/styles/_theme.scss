@@ -8,40 +8,254 @@
 
 // ---------- Light (default) ----------
 :root,
-[data-bs-theme='light'] {
+[data-bs-theme="light"] {
   // Fonts
   --omni-font-brand: #{$font-family-brand};
 
   // Brand & status
-  --omni-brand: #{$omni-teal};
+  --omni-brand: #{$omni-l-blue-600}; // logo square (blue in light, teal in dark)
   --omni-warning: #{$omni-amber};
   --omni-on-color: #{$omni-white}; // text on colored backgrounds (logo, badge, avatar)
+  --omni-badge-warning-bg: #{$omni-l-amber-100}; // count badges (24, 3)
+  --omni-badge-warning-fg: #{$omni-l-amber-800};
+  --omni-notify-dot: #{$omni-l-red-600}; // bell dot
 
-  // Sidebar (dark navy in the Figma design)
+  // Sidebar – always dark navy (Figma), the same in light and dark mode.
+  // Defined once here; the dark block below does NOT override these.
   --omni-sidebar-bg: linear-gradient(
     180deg,
     #{$omni-navy-900} 0%,
     #{$omni-navy-800} 50%,
     #{$omni-navy-700} 100%
   );
+  --omni-sidebar-edge: transparent;
   --omni-sidebar-text: #{$omni-white};
-  --omni-sidebar-item-color: #{$omni-gray-300}; // menu items & sub-items (not active)
-  --omni-sidebar-muted: #{$omni-gray-400}; // workspace name, role, chevrons
+  --omni-sidebar-item-color: #{$omni-gray-300};
+  --omni-sidebar-muted: #{$omni-gray-400};
   --omni-sidebar-section-title: #{$omni-slate-blue-500};
   --omni-sidebar-search-text: #{$omni-gray-100};
   --omni-sidebar-search-border: rgba(255, 255, 255, 0.5);
   --omni-sidebar-kbd-border: #{$omni-slate-blue-300};
   --omni-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
   --omni-sidebar-active-bg: #{$omni-indigo};
-  --omni-sidebar-line: rgba(255, 255, 255, 0.2); // search border, submenu line
-  --omni-sidebar-border: #{$omni-slate-800}; // footer top border
-  --omni-sidebar-popover-bg: #{$omni-navy-900}; // tooltip + flyout (collapsed mode)
-  --omni-avatar-bg: #{$omni-slate-700};
+  --omni-sidebar-active-text: #{$omni-white};
+  --omni-sidebar-line: rgba(255, 255, 255, 0.2);
+  --omni-sidebar-border: #{$omni-slate-800};
+  --omni-sidebar-popover-bg: #{$omni-navy-900};
+  // Shared tokens the sidebar re-points inside itself (see Sidebar.scss)
+  --omni-sidebar-brand: #{$omni-amber}; // logo square
+  --omni-sidebar-badge-bg: #{$omni-amber}; // count badges (24, 3)
+  --omni-sidebar-badge-fg: #{$omni-white};
+  --omni-sidebar-avatar-bg: #{$omni-slate-700}; // user avatar
+  --omni-sidebar-avatar-fg: #{$omni-white};
+  --omni-avatar-bg: #{$omni-l-indigo-100};
+  --omni-avatar-fg: #{$omni-l-indigo-800};
+
+  // Page content (dashboard & future screens)
+  --omni-page-bg: #{$omni-l-page};
+  --omni-surface: #{$omni-white}; // cards / panels (may be a gradient)
+  --omni-surface-solid: #{$omni-white}; // solid version (tooltips, chart rings)
+  --omni-border: #{$omni-l-border};
+  --omni-text-strong: #{$omni-l-ink-900}; // titles, big numbers
+  --omni-text: #{$omni-l-ink-700};
+  --omni-text-muted: #{$omni-l-ink-500}; // labels
+  --omni-text-subtle: #{$omni-l-ink-400}; // 30D, table headers, timestamps
+  --omni-link: #{$omni-l-blue-600};
+  --omni-row-hover: #{$omni-l-page};
+  --omni-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+
+  // Icon tile (KPI icons) – accent tone
+  --omni-icon-tile-bg: #{$omni-l-blue-50};
+  --omni-icon-tile-border: #{$omni-l-blue-200};
+  --omni-icon-tile-fg: #{$omni-l-blue-600};
+
+  // Trend & status text
+  --omni-positive: #{$omni-l-green-600};
+  --omni-negative: #{$omni-l-red-600};
+
+  // Charts
+  --omni-chart-line: #{$omni-l-blue-600};
+  --omni-chart-area-top: rgba(37, 99, 235, 0.22);
+  --omni-chart-area-bottom: rgba(37, 99, 235, 0.02);
+  --omni-chart-negative: #{$omni-l-red-600}; // "failed" dashed line
+  --omni-chart-grid: #{$omni-l-border};
+  --omni-track: #{$omni-l-border}; // progress bar background
+
+  // Primary call-to-action ("Agent Management") – blue in light, amber in dark
+  --omni-cta-bg: #{$omni-l-blue-600};
+  --omni-cta-text: #{$omni-white};
+
+  // Tones – tinted tiles (channels, activity icons). fg / bg / border
+  --omni-tone-green-fg: #{$omni-l-green-700};
+  --omni-tone-green-bg: #{$omni-l-green-50};
+  --omni-tone-green-border: #{$omni-l-green-200};
+  --omni-tone-blue-fg: #{$omni-l-blue-700};
+  --omni-tone-blue-bg: #{$omni-l-blue-50};
+  --omni-tone-blue-border: #{$omni-l-blue-200};
+  --omni-tone-pink-fg: #{$omni-l-pink-700};
+  --omni-tone-pink-bg: #{$omni-l-pink-50};
+  --omni-tone-pink-border: #{$omni-l-pink-200};
+  --omni-tone-indigo-fg: #{$omni-l-indigo-800};
+  --omni-tone-indigo-bg: #{$omni-l-indigo-50};
+  --omni-tone-indigo-border: #{$omni-l-indigo-100};
+  --omni-tone-amber-fg: #{$omni-l-amber-800};
+  --omni-tone-amber-bg: #{$omni-l-amber-50};
+  --omni-tone-amber-border: #{$omni-l-amber-100};
+  --omni-tone-red-fg: #{$omni-l-red-600};
+  --omni-tone-red-bg: #{$omni-l-red-50};
+  --omni-tone-red-border: color-mix(
+    in srgb,
+    #{$omni-l-red-600} 25%,
+    transparent
+  );
+
+  // Avatar colors (team list)
+  --omni-avatar-purple: #{$omni-avatar-purple};
+  --omni-avatar-teal: #{$omni-avatar-teal};
+  --omni-avatar-rose: #{$omni-avatar-rose};
+  --omni-avatar-green: #{$omni-avatar-green};
+  --omni-avatar-indigo: #{$omni-avatar-indigo};
+  --omni-avatar-pink: #{$omni-avatar-pink};
+  --omni-avatar-sky: #{$omni-avatar-sky};
+  --omni-avatar-emerald: #{$omni-avatar-emerald};
+  --omni-avatar-ink: #{$omni-avatar-ink};
+  --omni-avatar-orange: #{$omni-avatar-orange};
+  --omni-avatar-violet: #{$omni-avatar-violet};
+
+  --omni-hero-bg: #{$omni-white}; // page header card (TopBar)
+
+  // Shared controls (buttons, tabs, tables, forms)
+  --omni-primary: #{$omni-navy-800}; // primary button (Figma #0D2366)
+  --omni-primary-hover: #{$omni-navy-900};
+  --omni-primary-fg: #{$omni-white};
+  --omni-subtle-bg: #{$omni-l-gray-50}; // tab track, table head, benefit cards
+  --omni-focus-ring: 0 0 0 3px #{rgba($omni-l-blue-600, 0.15)};
+  --omni-tone-neutral-fg: #{$omni-l-ink-500};
+  --omni-tone-neutral-bg: #{$omni-l-gray-100};
+  --omni-tone-neutral-border: #{$omni-l-gray-300};
+
+  // Inbox
+  --omni-chat-bg: linear-gradient(
+    180deg,
+    #{$omni-chat-olive-500} 56%,
+    #{$omni-chat-olive-200} 100%
+  );
+  --omni-bubble-in-bg: #{$omni-white};
+  --omni-bubble-in-border: #{$omni-l-border};
+  --omni-bubble-out-bg: #{$omni-bubble-out};
+  --omni-bubble-out-border: #{$omni-l-blue-200};
+  --omni-selected-bg: #{$omni-l-blue-50}; // selected conversation row
+  --omni-selected-bar: #{$omni-l-blue-600}; // its start-side accent bar
+  --omni-chip-active-bg: #{$omni-chip-active};
+  --omni-chip-active-border: #{$omni-l-blue-200};
+  --omni-chip-active-fg: #{$omni-l-blue-700};
+  --omni-count-bg: #{$omni-l-blue-600}; // unread count circle
+  --omni-banner-bg: #{$omni-l-amber-50}; // "Assigned to … · Priority" strip
+  --omni-input-bg: #{$omni-white};
+  --omni-input-border: #{$omni-l-gray-300};
+  --omni-backdrop: rgba(16, 24, 40, 0.35); // modal overlay
+  --omni-platform-whatsapp: #{$omni-platform-whatsapp};
+  --omni-platform-instagram: #{$omni-platform-instagram};
+  --omni-platform-messenger: #{$omni-platform-messenger};
+  --omni-platform-tiktok: #{$omni-platform-tiktok};
+  --omni-platform-telegram: #{$omni-platform-telegram};
 }
 
 // ---------- Dark ----------
-// Page colors already switch through Bootstrap's own dark palette.
-// TODO(figma): add overrides here once the dark design is shared
-// (e.g. if the sidebar should look different in dark mode).
-[data-bs-theme='dark'] {
+[data-bs-theme="dark"] {
+  --omni-brand: #{$omni-amber};
+  --omni-badge-warning-bg: #{$omni-amber};
+  --omni-badge-warning-fg: #{$omni-white};
+  --omni-notify-dot: #{$omni-amber};
+
+  --omni-avatar-bg: #{$omni-slate-700};
+  --omni-avatar-fg: #{$omni-white};
+
+  --omni-cta-bg: #{$omni-amber};
+  --omni-cta-text: #{$omni-l-ink-900};
+
+  --omni-page-bg: #{$omni-d-page};
+  --omni-surface: linear-gradient(
+    180deg,
+    #{rgba($omni-d-card-top, 0.98)} 0%,
+    #{rgba($omni-d-card-bottom, 0.98)} 100%
+  );
+  --omni-surface-solid: #{$omni-d-card-bottom};
+  --omni-border: #{$omni-d-border};
+  --omni-text-strong: #{$omni-d-ink-50};
+  --omni-text: #{$omni-d-ink-100};
+  --omni-text-muted: #{$omni-d-ink-400};
+  --omni-text-subtle: #{$omni-d-ink-600};
+  --omni-link: #{$omni-d-icon};
+  --omni-row-hover: rgba(255, 255, 255, 0.03);
+  --omni-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  --omni-icon-tile-bg: #{rgba($omni-d-icon-tile, 0.22)};
+  --omni-icon-tile-border: #{$omni-d-icon-border};
+  --omni-icon-tile-fg: #{$omni-d-icon};
+
+  --omni-positive: #{$omni-d-green};
+  --omni-negative: #{$omni-d-red};
+
+  --omni-chart-line: #{$omni-d-chart};
+  --omni-chart-area-top: rgba(109, 140, 245, 0.28);
+  --omni-chart-area-bottom: rgba(109, 140, 245, 0);
+  --omni-chart-negative: #{$omni-d-red};
+  --omni-chart-grid: #{$omni-d-border};
+  --omni-track: #{$omni-d-border};
+
+  // Dark tones: one fg color, bg & border are tints of it
+  --omni-tone-green-fg: #{$omni-d-green};
+  --omni-tone-blue-fg: #{$omni-d-chart};
+  --omni-tone-pink-fg: #{$omni-d-red};
+  --omni-tone-indigo-fg: #{$omni-d-purple};
+  --omni-tone-amber-fg: #{$omni-amber};
+  --omni-tone-red-fg: #{$omni-d-red};
+
+  --omni-hero-bg: linear-gradient(135deg, #13265a 0%, #0c1834 100%);
+
+  // Shared controls
+  --omni-primary: #3557d6;
+  --omni-primary-hover: #2c4bc0;
+  --omni-subtle-bg: rgba(255, 255, 255, 0.03);
+  --omni-focus-ring: 0 0 0 3px #{rgba($omni-d-chart, 0.25)};
+  --omni-tone-neutral-fg: #{$omni-d-ink-400};
+  --omni-tone-neutral-bg: rgba(255, 255, 255, 0.05);
+  --omni-tone-neutral-border: #{$omni-d-border};
+
+  // Inbox
+  --omni-avatar-ink: #{$omni-slate-700};
+  --omni-platform-tiktok: #{$omni-slate-700};
+  --omni-chat-bg: linear-gradient(180deg, #0f1726 0%, #0b1220 100%);
+  --omni-bubble-in-bg: #{$omni-d-card-top};
+  --omni-bubble-in-border: #{$omni-d-border};
+  --omni-bubble-out-bg: #{rgba($omni-d-icon-tile, 0.55)};
+  --omni-bubble-out-border: #{$omni-d-icon-border};
+  --omni-selected-bg: #{rgba($omni-d-icon-tile, 0.35)};
+  --omni-selected-bar: #{$omni-d-chart};
+  --omni-chip-active-bg: #{rgba($omni-d-icon-tile, 0.35)};
+  --omni-chip-active-border: #{$omni-d-icon-border};
+  --omni-chip-active-fg: #{$omni-d-icon};
+  --omni-count-bg: #{$omni-l-blue-600};
+  --omni-banner-bg: #{rgba($omni-amber, 0.08)};
+  --omni-input-bg: #{$omni-d-page};
+  --omni-input-border: #{$omni-d-border};
+  --omni-backdrop: rgba(0, 0, 0, 0.55);
+  --omni-inbox-bg: #{$omni-inbox-d-bg};
+  --omni-inbox-panel: #{$omni-inbox-d-panel};
+  --omni-inbox-chat: #{$omni-inbox-d-chat};
+  --omni-inbox-border: #{$omni-inbox-d-border};
+
+  @each $tone in green, blue, pink, indigo, amber, red {
+    --omni-tone-#{$tone}-bg: color-mix(
+      in srgb,
+      var(--omni-tone-#{$tone}-fg) 12%,
+      transparent
+    );
+    --omni-tone-#{$tone}-border: color-mix(
+      in srgb,
+      var(--omni-tone-#{$tone}-fg) 35%,
+      transparent
+    );
+  }
 }

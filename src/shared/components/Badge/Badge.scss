@@ -9,14 +9,15 @@
   padding: 1px 6px;
   border-radius: 10px;
   background: var(--omni-badge-bg);
-  color: var(--omni-on-color);
+  color: var(--omni-badge-fg, var(--omni-on-color));
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
 
   // Color variants only swap the background token
   &--warning {
-    --omni-badge-bg: var(--omni-warning);
+    --omni-badge-bg: var(--omni-badge-warning-bg);
+    --omni-badge-fg: var(--omni-badge-warning-fg);
   }
   &--brand {
     --omni-badge-bg: var(--omni-brand);

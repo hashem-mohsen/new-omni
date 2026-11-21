@@ -1,0 +1,126 @@
+// Field – Figma: 150 × 40, radius 8, border 1px, padding-x 14, gap 10
+.omni-select {
+  position: relative;
+  min-width: 0;
+}
+
+.omni-select__button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-select--field .omni-select__button {
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--omni-input-border);
+  border-radius: 8px;
+  background: var(--omni-input-bg);
+  color: var(--omni-text-strong);
+  font-size: 12px;
+
+  &[aria-expanded='true'] {
+    border-color: var(--omni-link);
+    box-shadow: var(--omni-focus-ring);
+  }
+}
+
+.omni-select--field.omni-select--md .omni-select__button {
+  height: 40px;
+}
+
+.omni-select--field.omni-select--sm .omni-select__button {
+  height: 34px;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 6px;
+}
+
+.omni-select--link .omni-select__button {
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--omni-text-muted);
+  font-size: 11px;
+}
+
+.omni-select__value {
+  flex: 1;
+  overflow: hidden;
+  text-align: start;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.omni-select__chevron {
+  color: var(--omni-text-muted);
+  transition: transform 0.15s ease;
+
+  &.is-open {
+    transform: rotate(180deg);
+  }
+}
+
+.omni-select__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: max(100%, 180px);
+  max-height: 280px;
+  padding: 5px;
+  overflow-y: auto;
+  border: 1px solid var(--omni-border);
+  border-radius: 9px;
+  background: var(--omni-surface-solid);
+  box-shadow: var(--omni-shadow);
+
+  &--start {
+    inset-inline-start: 0;
+  }
+  &--end {
+    inset-inline-end: 0;
+  }
+}
+
+.omni-select__option {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--omni-text);
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: 0;
+    background: var(--omni-row-hover);
+  }
+
+  &[aria-selected='true'] {
+    color: var(--omni-text-strong);
+    font-weight: 500;
+  }
+}
+
+.omni-select__check {
+  color: var(--omni-link);
+}

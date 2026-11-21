@@ -1,0 +1,98 @@
+// Steps sit in a row; each step after the first draws a connector
+// line on its start side (pseudo-element), coloured when reached.
+.omni-stepper {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omni-stepper__step {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  // Wider labels? set --omni-step-w on a parent (all steps share one width)
+  width: var(--omni-step-w, 64px);
+
+  // Connector between this step and the previous one
+  & + &::before {
+    content: '';
+    position: absolute;
+    top: 11px;
+    inset-inline-end: calc(50% + 16px);
+    width: calc(100% - 32px);
+    height: 2px;
+    border-radius: 1px;
+    background: var(--omni-border);
+  }
+
+  &.is-done + &::before,
+  &.is-current::before {
+    background: var(--omni-primary);
+  }
+}
+
+.omni-stepper__target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+button.omni-stepper__target {
+  cursor: pointer;
+
+  &:hover .omni-stepper__label {
+    color: var(--omni-text-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.omni-stepper__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--omni-border);
+  border-radius: 50%;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  font-weight: 600;
+
+  .is-done &,
+  .is-current & {
+    border-color: var(--omni-primary);
+    background: var(--omni-primary);
+    color: var(--omni-primary-fg);
+  }
+
+  .is-current & {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--omni-primary) 18%, transparent);
+  }
+}
+
+.omni-stepper__label {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+
+  .is-done &,
+  .is-current & {
+    color: var(--omni-text-strong);
+    font-weight: 500;
+  }
+}

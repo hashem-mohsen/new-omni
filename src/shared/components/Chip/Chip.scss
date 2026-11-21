@@ -1,0 +1,70 @@
+.omni-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 100%;
+  gap: 5px;
+  border: 1px solid var(--omni-border);
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-strong);
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+
+  &--tag {
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  // Figma "Template/White Friday": 32px, radius 16, padding-x 12, gap 6
+  &--pill {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  &.is-button {
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--omni-text-subtle);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--omni-link);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.omni-chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.omni-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: -3px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--omni-text-subtle);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: 0;
+    background: var(--omni-tone-neutral-bg);
+    color: var(--omni-text-strong);
+  }
+}

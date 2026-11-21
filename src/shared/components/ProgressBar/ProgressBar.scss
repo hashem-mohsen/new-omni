@@ -1,0 +1,29 @@
+.omni-progress-bar {
+  display: block;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--omni-track);
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--omni-progress-fill);
+    transition: width 0.3s ease;
+  }
+
+  &--accent {
+    --omni-progress-fill: var(--omni-chart-line);
+  }
+  &--amber {
+    --omni-progress-fill: var(--omni-warning);
+  }
+  &--green {
+    --omni-progress-fill: var(--omni-positive);
+  }
+  &--navy {
+    --omni-progress-fill: var(--omni-primary);
+  }
+}
