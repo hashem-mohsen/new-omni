@@ -40,8 +40,15 @@
       "commentToDm": "من التعليق إلى الرسائل",
       "reports": "التقارير",
       "channels": "القنوات",
-      "developers": "المطورون",
-      "settings": "الإعدادات"
+      "settings": "الإعدادات",
+      "tasks": "المهام",
+      "callLogs": "سجل المكالمات",
+      "callSettings": "إعدادات المكالمات",
+      "allCampaigns": "كل الحملات",
+      "ads": "الإعلانات",
+      "messageTemplates": "قوالب الرسائل",
+      "templateLibrary": "مكتبة القوالب",
+      "integrations": "التكاملات"
     }
   },
   "roles": {
@@ -99,7 +106,8 @@
       "successful": "ناجحة",
       "failed": "فاشلة",
       "successRate": "نسبة النجاح",
-      "chartLabel": "عمليات الأتمتة الناجحة والفاشلة يوميًا"
+      "chartLabel": "عمليات الأتمتة الناجحة والفاشلة يوميًا",
+      "chartTitle": "تنفيذات مسارات العمل"
     },
     "activity": {
       "title": "آخر النشاطات",

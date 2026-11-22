@@ -60,6 +60,24 @@ export function smoothPath(points) {
   return d
 }
 
+// Soft, wavy curve (Catmull-Rom → cubic Bézier). Unlike smoothPath it may
+// bulge slightly past a point, which gives the rounded peaks of the Figma chart.
+// tension: 0 = straight lines … 1 = very loose (0.5 is the classic look)
+export function wavyPath(points, tension = 0.5) {
+  if (points.length < 3) return linePath(points)
+
+  const k = tension / 3
+  let d = `M${points[0].x},${points[0].y}`
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] ?? points[i]
+    const p1 = points[i]
+    const p2 = points[i + 1]
+    const p3 = points[i + 2] ?? p2
+    d += ` C${p1.x + (p2.x - p0.x) * k},${p1.y + (p2.y - p0.y) * k} ${p2.x - (p3.x - p1.x) * k},${p2.y - (p3.y - p1.y) * k} ${p2.x},${p2.y}`
+  }
+  return d
+}
+
 // Close a line path down to the baseline → area path
 export function areaPath(line, points, baseline) {
   return `${line} L${points.at(-1).x},${baseline} L${points[0].x},${baseline} Z`

@@ -22,6 +22,7 @@ $omni-white: #fff;
 $omni-indigo: #3d4e85; // buttons + active sidebar item
 $omni-teal: #16b89a; // brand logo square
 $omni-amber: #d5a815; // count badges (24, 3), "Agent Management" button
+$omni-sidebar-bg: #0a1131;
 
 // ---------- Dashboard palette – light (Figma hex list) ----------
 $omni-l-page: #f7f8fa; // page background
@@ -107,8 +108,10 @@ $omni-inbox-d-border: #353a46; // borders & dividers
 // Inter -> brand / headings, IBM Plex Sans -> body & navigation.
 // "IBM Plex Sans Arabic" comes second: the browser uses it only for
 // Arabic letters, so mixed text (e.g. "واتساب WhatsApp") renders nicely.
-$font-family-brand: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-$font-family-sans-serif: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Roboto, sans-serif;
+$font-family-brand: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+$font-family-sans-serif:
+  "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, "Segoe UI", Roboto,
+  sans-serif;
 
 // ---------- Bootstrap colors ----------
 // .btn-primary, links, focus rings… all use $primary

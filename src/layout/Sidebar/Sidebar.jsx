@@ -8,6 +8,8 @@
 //   collapsed → saved in localStorage (remembered after reload)
 //   activeId  → the item whose `path` matches the current route; items
 //               without a page yet are highlighted locally until the route changes
+//   openId    → the one submenu that is open (accordion). Follows the
+//               active route's parent until the user toggles a group.
 //   query     → search text; filters the menu while expanded
 // =============================================================
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -15,7 +17,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { STORAGE_KEYS } from '@/config/app.config'
 import { usePersistentState } from '@/shared/hooks/usePersistentState'
-import { SIDEBAR_MENU } from './sidebarMenu'
+import { ALL_MENU_ITEMS, SIDEBAR_MENU, getParentId } from './sidebarMenu'
 import { MOCK_COUNTS, MOCK_USER, MOCK_WORKSPACE } from './sidebar.mock'
 import { filterSidebarMenu, getFirstMenuId } from './filterSidebarMenu'
 import SidebarHeader from './SidebarHeader'
@@ -24,8 +26,8 @@ import SidebarItem from './SidebarItem'
 import SidebarUser from './SidebarUser'
 import './Sidebar.scss'
 
-// Every menu item (incl. sub-items) that owns a route: path → id
-const ROUTE_ITEMS = SIDEBAR_MENU.flatMap((section) => section.items).filter((item) => item.path)
+// Every menu item (incl. sub-items) that owns a route
+const ROUTE_ITEMS = ALL_MENU_ITEMS.filter((item) => item.path)
 
 function Sidebar() {
   const { t } = useTranslation()
@@ -39,6 +41,12 @@ function Sidebar() {
     (item) => item.path === pathname || (item.path !== '/' && pathname.startsWith(`${item.path}/`)),
   )?.id
   const activeId = picked?.pathname === pathname ? picked.id : routeId
+
+  // Accordion: by default the group holding the active item is open.
+  // A manual toggle is remembered only until the active item changes.
+  const [toggled, setToggled] = useState(null)
+  const openId = toggled?.activeId === activeId ? toggled.openId : getParentId(activeId)
+  const toggleGroup = (id) => setToggled({ activeId, openId: openId === id ? null : id })
 
   const selectItem = (id) => {
     const target = ROUTE_ITEMS.find((item) => item.id === id)
@@ -116,9 +124,10 @@ function Sidebar() {
                   item={item}
                   count={MOCK_COUNTS[item.id]}
                   collapsed={collapsed}
-                  forceOpen={isSearching}
+                  open={isSearching || openId === item.id}
                   activeId={activeId}
                   onSelect={selectItem}
+                  onToggle={toggleGroup}
                 />
               ))}
             </ul>

@@ -28,7 +28,7 @@
     "nav": {
       "home": "Home",
       "inbox": "Inbox",
-      "agent": "Agent",
+      "agent": "Agents",
       "calls": "Calls",
       "contacts": "Contacts",
       "campaigns": "Campaigns",
@@ -40,8 +40,15 @@
       "commentToDm": "Comment to DM",
       "reports": "Reports",
       "channels": "Channels",
-      "developers": "Developers",
-      "settings": "Settings"
+      "settings": "Settings",
+      "tasks": "Tasks",
+      "callLogs": "Call logs",
+      "callSettings": "Call settings",
+      "allCampaigns": "All campaigns",
+      "ads": "Ads",
+      "messageTemplates": "Message templates",
+      "templateLibrary": "Template library",
+      "integrations": "Integrations"
     }
   },
   "roles": {
@@ -94,7 +101,8 @@
       "successful": "Successful",
       "failed": "Failed",
       "successRate": "Success rate",
-      "chartLabel": "Successful and failed automation runs per day"
+      "chartLabel": "Successful and failed automation runs per day",
+      "chartTitle": "Workflow executions"
     },
     "activity": {
       "title": "Recent Activity",

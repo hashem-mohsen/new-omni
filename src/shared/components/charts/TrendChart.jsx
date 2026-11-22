@@ -3,7 +3,8 @@
 // -------------------------------------------------------------
 //   <TrendChart
 //     data={[{ day: 0, successful: 980, failed: 32 }, …]}
-//     xLabel={(row) => 'Mon'}
+//     xLabel={(row) => 'Mon'}          (return null to skip a label)
+//     tooltipLabel={(row) => 'Mon 12:00'}  (optional, defaults to xLabel)
 //     series={[
 //       { key: 'successful', label: 'Successful', variant: 'area' },
 //       { key: 'failed', label: 'Failed', variant: 'dashed', tone: 'negative' },
@@ -11,19 +12,19 @@
 //     formatValue={(v) => …}  formatTick={(v) => …}
 //   />
 // - Drawn at real pixel size (useElementSize) → crisp text & lines.
-// - One y-axis, recessive grid, smooth monotone curves.
+// - One y-axis, recessive grid, soft wavy curves (wavyPath).
 // - Hover / touch: crosshair + dots + tooltip with every series value.
 // - Always left→right (time), also in Arabic.
 // Colors come from --omni-chart-* tokens (see TrendChart.scss).
 // =============================================================
 import { useId, useState } from 'react'
 import { useElementSize } from '@/shared/hooks/useElementSize'
-import { areaPath, linearScale, niceTicks, smoothPath, svgId } from './chartUtils'
+import { areaPath, linearScale, niceTicks, svgId, wavyPath } from './chartUtils'
 import './TrendChart.scss'
 
 const PAD = { top: 10, right: 12, bottom: 26, left: 36 }
 
-function TrendChart({ data, series, xLabel, formatValue = String, formatTick = String, height = 220, label }) {
+function TrendChart({ data, series, xLabel, tooltipLabel = xLabel, formatValue = String, formatTick = String, height = 220, label }) {
   const [ref, { width }] = useElementSize()
   const [hoverIndex, setHoverIndex] = useState(null)
   const gradientId = svgId(useId())
@@ -36,7 +37,7 @@ function TrendChart({ data, series, xLabel, formatValue = String, formatTick = S
 
   const lines = series.map((s) => {
     const points = data.map((row, i) => ({ x: x(i), y: y(row[s.key]) }))
-    return { ...s, points, d: smoothPath(points) }
+    return { ...s, points, d: wavyPath(points) }
   })
 
   // Nearest data index to the pointer
@@ -86,11 +87,16 @@ function TrendChart({ data, series, xLabel, formatValue = String, formatTick = S
           ))}
 
           {/* X-axis labels */}
-          {data.map((row, i) => (
-            <text key={i} className="omni-trend__tick" x={x(i)} y={height - 6} textAnchor="middle">
-              {xLabel(row)}
-            </text>
-          ))}
+          {data.map((row, i) => {
+            const text = xLabel(row)
+            return (
+              text != null && (
+                <text key={i} className="omni-trend__tick" x={x(i)} y={height - 6} textAnchor="middle">
+                  {text}
+                </text>
+              )
+            )
+          })}
 
           {/* Series: areas first, lines on top */}
           {lines
@@ -130,7 +136,7 @@ function TrendChart({ data, series, xLabel, formatValue = String, formatTick = S
           style={{ '--omni-tooltip-x': `${hoverX}px` }}
           aria-hidden="true"
         >
-          <div className="omni-trend__tooltip-title">{xLabel(data[hoverIndex])}</div>
+          <div className="omni-trend__tooltip-title">{tooltipLabel(data[hoverIndex])}</div>
           {series.map((s) => (
             <div key={s.key} className="omni-trend__tooltip-row">
               <span className={`omni-trend__swatch omni-trend__swatch--${s.tone ?? 'primary'}`} />

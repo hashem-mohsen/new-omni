@@ -21,14 +21,14 @@ function ConversationList({ conversations, totals, filters, onFiltersChange, sel
 
   const platformOptions = [
     { value: 'all', label: t('inbox.allPlatforms') },
-    ...PLATFORMS.map((platform) => ({ value: platform.id, label: t(`inbox.platforms.${platform.id}`), prefix: <PlatformMark platform={platform.id} /> })),
+    ...PLATFORMS.map((platform) => ({ value: platform.id, label: t(`inbox.platforms.${platform.id}`), prefix: <PlatformMark platform={platform.id} size={15} /> })),
   ]
 
   // Accounts of the chosen platform (or every account when "All Platforms")
   const accountOptions = [
     { value: 'all', label: t('inbox.allAccounts') },
     ...PLATFORMS.filter((platform) => filters.platform === 'all' || platform.id === filters.platform).flatMap((platform) =>
-      platform.accounts.map((account) => ({ value: account.id, label: account.name, prefix: <PlatformMark platform={platform.id} /> })),
+      platform.accounts.map((account) => ({ value: account.id, label: account.name, prefix: <PlatformMark platform={platform.id} size={15} /> })),
     ),
   ]
 

@@ -13,3 +13,14 @@
   font-weight: 700;
   line-height: 1;
 }
+
+// Brand logo (SVG) – the logo draws its own coloured circle
+.omni-platform-mark--logo {
+  background: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

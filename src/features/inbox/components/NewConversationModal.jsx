@@ -107,7 +107,7 @@ function NewConversationModal({ contacts, onClose, onStart }) {
                 className="omni-modal__platform"
                 onClick={() => choosePlatform(item.id)}
               >
-                <PlatformMark platform={item.id} size={28} />
+                <PlatformMark platform={item.id} size={32} />
                 <span>{t(`inbox.platforms.${item.id}`)}</span>
                 {checked && (
                   <span className="omni-modal__platform-check">

@@ -18,7 +18,7 @@ export function filterSidebarMenu(menu, query, t) {
       ...section,
       items: section.items.flatMap((item) => {
         if (matches(item.id)) return [item]
-        const children = item.children?.filter(matches)
+        const children = item.children?.filter((child) => matches(child.id))
         return children?.length ? [{ ...item, children }] : []
       }),
     }))
@@ -29,5 +29,5 @@ export function filterSidebarMenu(menu, query, t) {
 // (or its first sub-item when the first result is a parent like Automation).
 export function getFirstMenuId(menu) {
   const first = menu[0]?.items[0]
-  return first?.children?.[0] ?? first?.id ?? null
+  return first?.children?.[0]?.id ?? first?.id ?? null
 }

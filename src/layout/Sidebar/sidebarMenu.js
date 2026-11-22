@@ -6,8 +6,8 @@
 //   icon      → file name in src/assets/icons
 //   dot       → dot color when the sidebar is collapsed and the item has a count
 //   shortcut  → keyboard hint shown in the collapsed tooltip
-//   arrow     → shows ">" (Campaigns – no action yet)
-//   children  → sub-items (ids), shown as a submenu / hover flyout
+//   children  → sub-items { id, path? }, shown as a submenu / hover flyout.
+//               Only one submenu is open at a time (accordion).
 //   path      → route the item opens (items without one only highlight for now)
 // Section `title` → translation key "sidebar.sections.<title>"
 // =============================================================
@@ -17,21 +17,34 @@ export const SIDEBAR_MENU = [
     items: [
       { id: 'home', icon: 'home', path: '/' },
       { id: 'inbox', icon: 'inbox', path: '/inbox', dot: 'brand', shortcut: 'C+H' },
-      { id: 'agent', icon: 'user', path: '/agents' },
-      { id: 'calls', icon: 'calls' },
+      { id: 'agent', icon: 'headset', path: '/agents' },
       { id: 'contacts', icon: 'contacts' },
+      { id: 'tasks', icon: 'tasks' },
+      {
+        id: 'calls',
+        icon: 'calls',
+        children: [{ id: 'callLogs' }, { id: 'callFlows' }, { id: 'callSettings' }],
+      },
     ],
   },
   {
     id: 'engage',
     title: 'engage',
     items: [
-      { id: 'campaigns', icon: 'campaigns', path: '/campaigns', arrow: true },
+      {
+        id: 'campaigns',
+        icon: 'campaigns',
+        children: [
+          { id: 'allCampaigns', path: '/campaigns' },
+          { id: 'ads' },
+          { id: 'messageTemplates' },
+          { id: 'whatsappForms' },
+        ],
+      },
       {
         id: 'automation',
         icon: 'automation',
-        defaultOpen: true,
-        children: ['flows', 'chatbots', 'callFlows', 'whatsappForms', 'commentToDm'],
+        children: [{ id: 'flows' }, { id: 'chatbots' }, { id: 'commentToDm' }, { id: 'templateLibrary' }],
       },
       { id: 'reports', icon: 'reports' },
     ],
@@ -41,8 +54,22 @@ export const SIDEBAR_MENU = [
     title: 'configure',
     items: [
       { id: 'channels', icon: 'channels', dot: 'warning' },
-      { id: 'developers', icon: 'developers' },
+      { id: 'integrations', icon: 'integrations' },
       { id: 'settings', icon: 'settings' },
     ],
   },
 ]
+
+// Every item and sub-item in one flat list
+export const ALL_MENU_ITEMS = SIDEBAR_MENU.flatMap((section) =>
+  section.items.flatMap((item) => [item, ...(item.children ?? [])]),
+)
+
+// The parent id of a sub-item (null for top-level items)
+export function getParentId(id) {
+  for (const section of SIDEBAR_MENU) {
+    const parent = section.items.find((item) => item.children?.some((child) => child.id === id))
+    if (parent) return parent.id
+  }
+  return null
+}

@@ -24,17 +24,24 @@ export const MOCK_CHANNELS = [
   { id: 'messenger', letter: 'M', tone: 'indigo', conversations: 1356, connected: true },
 ]
 
-// Automation runs per day (day 0 = Monday). Sums match the summary below.
+// Workflow executions every 12 hours (day 0 = Monday, 0.5 = Monday 12:00).
+// Shaped like the Figma chart – TEMPORARY, replace with real API data.
 export const MOCK_AUTOMATION = {
   summary: { activeWorkflows: 47, successful: 8924, failed: 186, successRate: 97.9 },
   daily: [
-    { day: 0, successful: 980, failed: 32 },
-    { day: 1, successful: 1150, failed: 24 },
-    { day: 2, successful: 1060, failed: 30 },
-    { day: 3, successful: 1320, failed: 22 },
-    { day: 4, successful: 1240, failed: 28 },
-    { day: 5, successful: 1484, failed: 26 },
-    { day: 6, successful: 1690, failed: 24 },
+    { day: 0, successful: 850, failed: 600 },
+    { day: 0.5, successful: 1220, failed: 610 },
+    { day: 1, successful: 1420, failed: 590 },
+    { day: 1.5, successful: 1230, failed: 580 },
+    { day: 2, successful: 1880, failed: 630 },
+    { day: 2.5, successful: 2170, failed: 700 },
+    { day: 3, successful: 1970, failed: 760 },
+    { day: 3.5, successful: 1600, failed: 800 },
+    { day: 4, successful: 1900, failed: 850 },
+    { day: 4.5, successful: 2600, failed: 950 },
+    { day: 5, successful: 2600, failed: 960 },
+    { day: 5.5, successful: 2330, failed: 930 },
+    { day: 6, successful: 3000, failed: 1000 },
   ],
 }
 

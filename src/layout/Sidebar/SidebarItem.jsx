@@ -1,23 +1,23 @@
 // =============================================================
 // One sidebar menu item (+ its sub-items, if any)
 // -------------------------------------------------------------
-// Expanded  : icon + label + badge/chevron. Items with children
-//             open/close an inline submenu.
+// Expanded  : icon + label + badge/chevron. Groups (items with children)
+//             open/close an inline submenu – only one at a time,
+//             the open state lives in Sidebar.jsx.
 // Collapsed : icon only (+ status dot). Hovering / focusing shows
 //             a popover on the side – done in pure CSS (Sidebar.scss):
 //               • tooltip  → label + badge + shortcut
 //               • flyout   → the sub-items (e.g. Automation)
 // =============================================================
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Icon from '@/shared/components/Icon/Icon'
 import Badge from '@/shared/components/Badge/Badge'
 
 // List of sub-item buttons – shared by the inline submenu and the flyout
-function SubItems({ ids, activeId, onSelect }) {
+function SubItems({ items, activeId, onSelect }) {
   const { t } = useTranslation()
 
-  return ids.map((id) => (
+  return items.map(({ id }) => (
     <li key={id}>
       <button
         type="button"
@@ -31,26 +31,29 @@ function SubItems({ ids, activeId, onSelect }) {
   ))
 }
 
-// forceOpen: keep the submenu open regardless of the user's toggle
-// (used while searching so matching sub-items are visible)
-function SidebarItem({ item, count, collapsed, forceOpen = false, activeId, onSelect }) {
+function SidebarItem({ item, count, collapsed, open = false, activeId, onSelect, onToggle }) {
   const { t } = useTranslation()
-  const [userOpen, setUserOpen] = useState(Boolean(item.defaultOpen))
-  const open = forceOpen || userOpen
 
   const label = t(`sidebar.nav.${item.id}`)
   const hasChildren = Boolean(item.children)
+  const hasActiveChild = Boolean(item.children?.some((child) => child.id === activeId))
   // When collapsed, the parent lights up if one of its sub-items is active
-  const isActive = activeId === item.id || (collapsed && item.children?.includes(activeId))
+  const isActive = activeId === item.id || (collapsed && hasActiveChild)
+  // Expanded: an open group (or one holding the active page) gets white, bolder text
+  const isCurrentGroup = !collapsed && hasChildren && (open || hasActiveChild)
 
-  // Parents toggle their submenu; normal items become active
-  const handleClick = () => (hasChildren ? setUserOpen((value) => !value) : onSelect(item.id))
+  // Groups toggle their submenu; normal items become active
+  const handleClick = () => (hasChildren ? onToggle(item.id) : onSelect(item.id))
+
+  const linkClass = ['omni-sidebar__link', isActive && 'is-active', isCurrentGroup && 'is-current']
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <li className="omni-sidebar__item">
       <button
         type="button"
-        className={`omni-sidebar__link ${isActive ? 'is-active' : ''}`}
+        className={linkClass}
         aria-current={isActive ? 'page' : undefined}
         aria-expanded={hasChildren && !collapsed ? open : undefined}
         aria-label={collapsed ? label : undefined}
@@ -65,9 +68,13 @@ function SidebarItem({ item, count, collapsed, forceOpen = false, activeId, onSe
           <>
             <span className="omni-sidebar__label">{label}</span>
             <Badge count={count} />
-            {item.arrow && <Icon name="chevron-right" size={14} flipRtl className="omni-sidebar__chevron" />}
             {hasChildren && (
-              <Icon name="chevron-down" size={14} className={`omni-sidebar__chevron ${open ? '' : 'is-closed'}`} />
+              <Icon
+                name={open ? 'chevron-down' : 'chevron-right'}
+                size={14}
+                flipRtl={!open}
+                className="omni-sidebar__chevron"
+              />
             )}
           </>
         )}
@@ -76,7 +83,7 @@ function SidebarItem({ item, count, collapsed, forceOpen = false, activeId, onSe
       {/* Expanded: inline submenu with a vertical guide line */}
       {!collapsed && hasChildren && open && (
         <ul className="omni-sidebar__submenu">
-          <SubItems ids={item.children} activeId={activeId} onSelect={onSelect} />
+          <SubItems items={item.children} activeId={activeId} onSelect={onSelect} />
         </ul>
       )}
 
@@ -86,7 +93,7 @@ function SidebarItem({ item, count, collapsed, forceOpen = false, activeId, onSe
           <div className="omni-sidebar__popover omni-sidebar__flyout">
             <div className="omni-sidebar__flyout-title">{label}</div>
             <ul className="list-unstyled m-0">
-              <SubItems ids={item.children} activeId={activeId} onSelect={onSelect} />
+              <SubItems items={item.children} activeId={activeId} onSelect={onSelect} />
             </ul>
           </div>
         ) : (

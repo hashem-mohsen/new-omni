@@ -22,12 +22,7 @@
 
   // Sidebar – always dark navy (Figma), the same in light and dark mode.
   // Defined once here; the dark block below does NOT override these.
-  --omni-sidebar-bg: linear-gradient(
-    180deg,
-    #{$omni-navy-900} 0%,
-    #{$omni-navy-800} 50%,
-    #{$omni-navy-700} 100%
-  );
+  --omni-sidebar-bg: linear-gradient(#{$omni-sidebar-bg});
   --omni-sidebar-edge: transparent;
   --omni-sidebar-text: #{$omni-white};
   --omni-sidebar-item-color: #{$omni-gray-300};
@@ -39,6 +34,7 @@
   --omni-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
   --omni-sidebar-active-bg: #{$omni-indigo};
   --omni-sidebar-active-text: #{$omni-white};
+  --omni-sidebar-indicator: #{$omni-amber}; // gold marker on the active row
   --omni-sidebar-line: rgba(255, 255, 255, 0.2);
   --omni-sidebar-border: #{$omni-slate-800};
   --omni-sidebar-popover-bg: #{$omni-navy-900};

@@ -242,11 +242,25 @@
   &.is-active {
     background: var(--omni-sidebar-active-bg);
     color: var(--omni-sidebar-active-text);
+    font-weight: 500;
+  }
+
+  // Gold marker on the start edge of the active row (sub-items move it
+  // onto the submenu guide line – see .omni-sidebar__sublink)
+  &.is-active::before {
+    content: '';
+    position: absolute;
+    inset-block: 7px;
+    inset-inline-start: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--omni-sidebar-indicator);
   }
 }
 
 // Main item row: 34px high, radius 8, padding-x 10, gap 10
 .omni-sidebar__link {
+  position: relative; // anchor for the active marker
   display: flex;
   align-items: center;
   gap: 10px;
@@ -260,6 +274,12 @@
     width: 40px;
     height: 36px;
     padding: 0;
+  }
+
+  // Open group / group holding the active page (e.g. "Calls" ⌄)
+  &.is-current {
+    color: var(--omni-sidebar-text);
+    font-weight: 500;
   }
 }
 
@@ -283,35 +303,57 @@
 }
 
 .omni-sidebar__chevron {
+  flex-shrink: 0;
   color: var(--omni-sidebar-muted);
-  transition: transform 0.15s ease;
-
-  // Closed submenu → chevron points sideways.
-  // postcss-rtlcss mirrors this rotation automatically in Arabic.
-  &.is-closed {
-    transform: rotate(-90deg);
-  }
 }
 
 // ---------- Inline submenu (expanded) ----------
+// Rows are full width (like main items). A guide line runs under the
+// parent icon's center; sub-item text lines up with the parent label.
+//   link padding 10 + icon 17 + gap 10 = 37px  → label start
+//   10 + 17 / 2 ≈ 18px                         → guide line
+$omni-sidebar-guide: 18px;
+
 .omni-sidebar__submenu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin: 2px 0 4px;
-  margin-inline-start: 18px;
   padding: 0;
-  padding-inline-start: 6px;
-  border-inline-start: 1px solid var(--omni-sidebar-line);
   list-style: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: $omni-sidebar-guide;
+    width: 1px;
+    background: var(--omni-sidebar-line);
+  }
 }
 
 // Sub-item row – used by the inline submenu and the flyout
 .omni-sidebar__sublink {
+  position: relative;
   display: flex;
   align-items: center;
   width: 100%;
-  height: 28px;
+  height: 30px;
   padding: 0 10px;
-  border-radius: 6px;
+  border-radius: 8px;
   white-space: nowrap;
+
+  .omni-sidebar__submenu & {
+    padding-inline-start: 37px;
+
+    // Marker sits on the guide line, covering it for this row
+    &.is-active::before {
+      inset-block: 0;
+      inset-inline-start: $omni-sidebar-guide - 0.5px;
+      border-radius: 0;
+    }
+  }
 }
 
 // ---------- Collapsed popovers (tooltip + flyout) ----------
