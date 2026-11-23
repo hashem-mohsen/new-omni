@@ -8,13 +8,17 @@ import '@/styles/main.scss'
 // App systems – imported first so <html lang/dir/data-bs-theme> are set before render
 import '@/i18n'
 import '@/shared/hooks/useTheme'
+import SessionProvider from '@/shared/session/SessionProvider'
 import App from '@/App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* BrowserRouter enables page links (used by the sidebar later) */}
     <BrowserRouter>
-      <App />
+      {/* Signed-in user + workspace, available everywhere via useSession() */}
+      <SessionProvider>
+        <App />
+      </SessionProvider>
     </BrowserRouter>
   </StrictMode>,
 )

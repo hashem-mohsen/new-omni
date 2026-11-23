@@ -15,7 +15,7 @@ export const SIDEBAR_MENU = [
   {
     id: 'main',
     items: [
-      { id: 'home', icon: 'home', path: '/' },
+      { id: 'home', icon: 'home', path: '/dashboard' },
       { id: 'inbox', icon: 'inbox', path: '/inbox', dot: 'brand', shortcut: 'C+H' },
       { id: 'agent', icon: 'headset', path: '/agents' },
       { id: 'contacts', icon: 'contacts' },

@@ -7,7 +7,10 @@
 //                              an agent is picked)
 //   <ActionBar />  "3 agents selected"  [Discard changes] [Review & save]
 // Modals: edit agent, invite agent, pick customers, review changes.
-// State lives in useAgentManagement (saved vs draft assignments).
+// <AgentsPage> loads the agents (API) and shows loading / error states;
+// <AgentManagement> is the page itself – its state lives in
+// useAgentManagement (saved vs draft assignments).
+// Invite / edit / remove call the API first and update the page on success.
 // =============================================================
 import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -15,7 +18,9 @@ import TopBar from '@/layout/TopBar/TopBar'
 import Stepper from '@/shared/components/Stepper/Stepper'
 import ActionBar from '@/shared/components/ActionBar/ActionBar'
 import Button from '@/shared/components/Button/Button'
+import EmptyState from '@/shared/components/EmptyState/EmptyState'
 import { useToast } from '@/shared/components/Toast/toastStore'
+import { useApiData } from '@/shared/hooks/useApiData'
 import AgentList from './components/AgentList'
 import AccountPanel from './components/AccountPanel'
 import EditAgentModal from './components/EditAgentModal'
@@ -23,15 +28,46 @@ import InviteAgentModal from './components/InviteAgentModal'
 import CustomerPickerModal from './components/CustomerPickerModal'
 import ReviewModal from './components/ReviewModal'
 import { useAgentManagement } from './useAgentManagement'
-import { matchesAgentTab, matchesQuery } from './agents.utils'
+import * as agentsApi from './agents.api'
+import { apiErrorText, formatMobile, matchesAgentTab, matchesQuery, toApiMobile } from './agents.utils'
+import { MAX_ACCOUNTS_PER_AGENT } from './agents.mock'
 import './Agents.scss'
 
 const STEPS = ['select', 'assign', 'review']
 
 function AgentsPage() {
   const { t } = useTranslation()
+  const { data, error, reload } = useApiData(agentsApi.getAgents)
+
+  if (data) return <AgentManagement initial={data} />
+
+  // Loading / error (no Figma state – decision GAP-B02)
+  return (
+    <div className="omni-agents">
+      <div className="omni-agents__page">
+        <TopBar breadcrumb={[{ label: t('agents.title') }]} title={t('agents.heading')} subtitle={t('agents.subtitle')} />
+        <section className="omni-agents__card" aria-busy={!error}>
+          <EmptyState
+            icon={error ? 'alert-triangle' : 'users'}
+            title={t(error ? 'agents.loadError' : 'agents.loading')}
+            description={error ? apiErrorText(error, t) : undefined}
+          >
+            {error && (
+              <Button variant="primary" onClick={reload}>
+                {t('agents.retry')}
+              </Button>
+            )}
+          </EmptyState>
+        </section>
+      </div>
+    </div>
+  )
+}
+
+function AgentManagement({ initial }) {
+  const { t } = useTranslation()
   const toast = useToast()
-  const store = useAgentManagement()
+  const store = useAgentManagement(initial)
   const { agents, accounts, draft } = store
 
   const [selectedIds, setSelectedIds] = useState([])
@@ -62,24 +98,45 @@ function AgentsPage() {
     setAccountFilter('assigned')
   }
 
-  const removeAgent = (agent) => {
+  const removeAgent = async (agent) => {
     if (!window.confirm(t('agents.confirmRemove', { name: agent.name }))) return
+    try {
+      await agentsApi.removeAgent(agent.id)
+    } catch (error) {
+      toast(apiErrorText(error, t), { tone: 'danger' })
+      return
+    }
     store.removeAgent(agent.id)
     setSelectedIds((ids) => ids.filter((id) => id !== agent.id))
     toast(t('agents.toast.removed', { name: agent.name }), { tone: 'neutral' })
   }
 
-  const saveAgent = (changes) => {
-    store.updateAgent(editing.id, changes)
+  // The modals show API errors themselves, so these let them throw
+  const saveAgent = async (changes) => {
+    await agentsApi.updateAgent(editing, changes)
+    store.updateAgent(editing.id, { ...changes, phone: formatMobile(toApiMobile(changes.phone)) })
     setEditing(null)
     toast(t('agents.toast.updated', { name: changes.name }))
   }
 
-  const invite = (details) => {
-    store.addAgent({ id: crypto.randomUUID(), custom: true, name: details.name, email: details.email, phone: details.phone })
+  const invite = async (details) => {
+    const { uid, emailed } = await agentsApi.inviteAgent(details)
+    // Invited agents are always "custom" (exclusive to this client)
+    store.addAgent({
+      id: uid,
+      custom: true,
+      name: details.name,
+      email: details.email,
+      phone: formatMobile(toApiMobile(details.phone)),
+      limit: details.limit ?? MAX_ACCOUNTS_PER_AGENT,
+      target: null,
+      showName: false,
+    })
     setInviting(false)
     setTab('custom')
-    toast(t('agents.toast.invited', { email: details.email }))
+    // No invite email (e.g. SMTP not set up) – decisions GAP-A15 / GAP-B07
+    if (emailed) toast(t('agents.toast.invited', { email: details.email }))
+    else toast(t('agents.toast.invitedNoEmail', { name: details.name }), { tone: 'neutral' })
   }
 
   // ---------- account actions ----------

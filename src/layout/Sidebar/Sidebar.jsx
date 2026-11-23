@@ -3,7 +3,8 @@
 // -------------------------------------------------------------
 // Builds the sidebar from:
 //   sidebarMenu.js   → which items exist (structure)
-//   sidebar.mock.js  → workspace, user, counts (temporary data)
+//   useSession()     → workspace + signed-in user (API)
+//   sidebar.mock.js  → counts (temporary data)
 // State:
 //   collapsed → saved in localStorage (remembered after reload)
 //   activeId  → the item whose `path` matches the current route; items
@@ -17,8 +18,9 @@ import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { STORAGE_KEYS } from '@/config/app.config'
 import { usePersistentState } from '@/shared/hooks/usePersistentState'
+import { useSession } from '@/shared/session/sessionStore'
 import { ALL_MENU_ITEMS, SIDEBAR_MENU, getParentId } from './sidebarMenu'
-import { MOCK_COUNTS, MOCK_USER, MOCK_WORKSPACE } from './sidebar.mock'
+import { MOCK_COUNTS } from './sidebar.mock'
 import { filterSidebarMenu, getFirstMenuId } from './filterSidebarMenu'
 import SidebarHeader from './SidebarHeader'
 import SidebarSearch from './SidebarSearch'
@@ -31,6 +33,8 @@ const ROUTE_ITEMS = ALL_MENU_ITEMS.filter((item) => item.path)
 
 function Sidebar() {
   const { t } = useTranslation()
+  // null while loading / if loading failed – the header and user block then stay empty
+  const { user, workspace } = useSession()
   const [collapsed, setCollapsed] = usePersistentState(STORAGE_KEYS.sidebarCollapsed, false)
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -98,7 +102,7 @@ function Sidebar() {
       <SidebarHeader
         collapsed={collapsed}
         onToggle={() => setCollapsed((value) => !value)}
-        workspace={MOCK_WORKSPACE}
+        workspace={workspace}
       />
 
       <SidebarSearch
@@ -137,7 +141,7 @@ function Sidebar() {
         {menu.length === 0 && <p className="omni-sidebar__empty">{t('sidebar.noResults')}</p>}
       </nav>
 
-      {!collapsed && <SidebarUser user={MOCK_USER} />}
+      {!collapsed && user && <SidebarUser user={user} />}
     </aside>
   )
 }

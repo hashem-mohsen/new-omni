@@ -10,6 +10,13 @@ export function isValidPhone(value) {
   return /^\d{7,15}$/.test(digits)
 }
 
+// The API stores mobiles as digits with the country code ("201001234567")
+export const toApiMobile = (phone) => phone.replace(/\D/g, '')
+export const formatMobile = (digits) => (digits ? `+${digits}` : '')
+
+// User-facing text for a failed API call (ApiError). Status 0 = no response.
+export const apiErrorText = (error, t) => (error?.status === 0 || !error?.message ? t('agents.errors.network') : error.message)
+
 // Does an agent belong to a left-column tab?
 export function matchesAgentTab(agent, tab, accountCount) {
   if (tab === 'custom') return agent.custom

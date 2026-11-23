@@ -1,0 +1,44 @@
+// =============================================================
+// Session API – who is signed in + their workspace + plan
+// -------------------------------------------------------------
+// Owner only for now (the token comes from API_TOKEN, no login screen yet).
+// get_me also returns private fields (password hash, api_key…), so only
+// the fields the UI needs are kept.
+// =============================================================
+import { api } from '@/shared/api/apiClient'
+
+// Plan flag that enables each channel (WhatsApp is in every plan)
+const PLAN_CHANNELS = { telegram: 'telegram_inbox', instagram: 'instagram_inbox', messenger: 'messenger_inbox' }
+
+// get_me returns the plan as a JSON *string* (or null without a subscription)
+function parsePlan(raw) {
+  if (!raw) return null
+  try {
+    const plan = typeof raw === 'string' ? JSON.parse(raw) : raw
+    return {
+      id: plan.id,
+      title: plan.title,
+      // Channels this plan includes, e.g. ['whatsapp', 'telegram', 'instagram']
+      channels: ['whatsapp', ...Object.keys(PLAN_CHANNELS).filter((id) => Number(plan[PLAN_CHANNELS[id]]) === 1)],
+    }
+  } catch {
+    return null
+  }
+}
+
+export async function getSession(_params, { signal } = {}) {
+  const [me, settings] = await Promise.all([
+    api.get('/api/user/get_me', null, { signal }),
+    api.get('/api/omni_settings/me', null, { signal }),
+  ])
+
+  const { uid, name, email, plan } = me.data
+  const { workspace, is_agent: isAgent } = settings.data
+
+  return {
+    // role → "roles.<role>" translation key
+    user: { uid, name, email, role: isAgent ? 'agent' : 'owner' },
+    workspace: { name: workspace?.name ?? '' },
+    plan: parsePlan(plan),
+  }
+}

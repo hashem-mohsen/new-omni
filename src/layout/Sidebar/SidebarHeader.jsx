@@ -37,7 +37,8 @@ function SidebarHeader({ collapsed, onToggle, workspace }) {
         <BrandLogo size={26} />
         <span className="omni-sidebar__workspace-text">
           <span className="omni-sidebar__app-name">{t('app.name')}</span>
-          <span className="omni-sidebar__workspace-name">{workspace.name}</span>
+          {/* Hidden while loading or when the workspace has no name yet */}
+          {workspace?.name && <span className="omni-sidebar__workspace-name">{workspace.name}</span>}
         </span>
         <Icon name="chevrons-up-down" size={14} />
       </button>
