@@ -6,17 +6,15 @@
 //   draft  – what the user is editing (checkboxes write here)
 // "Discard changes" copies saved → draft, "Save" copies draft → saved.
 // Agent details, channels and customer picks save immediately (own modals).
+// `initial` = what getAgents() loaded: { agents, accounts, assignments }.
 // =============================================================
 import { useMemo, useState } from 'react'
-import { ACCOUNTS, AGENTS } from './agents.mock'
 
-// { agentId: [accountIds] }
-const toMap = (agents) => Object.fromEntries(agents.map((agent) => [agent.id, agent.accountIds]))
-
-export function useAgentManagement() {
-  const [agents, setAgents] = useState(() => AGENTS.map(({ id, name, email, phone, custom }) => ({ id, name, email, phone, custom })))
-  const [accounts, setAccounts] = useState(ACCOUNTS)
-  const [saved, setSaved] = useState(() => toMap(AGENTS))
+export function useAgentManagement(initial) {
+  const [agents, setAgents] = useState(initial.agents)
+  const [accounts, setAccounts] = useState(initial.accounts)
+  // { agentId: [accountIds] }
+  const [saved, setSaved] = useState(initial.assignments)
   const [draft, setDraft] = useState(saved)
   // { accountId: { agentIds, customerIds } } – "specific customers" picks
   const [customerPicks, setCustomerPicks] = useState({})

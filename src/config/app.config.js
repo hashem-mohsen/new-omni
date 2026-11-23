@@ -21,3 +21,9 @@ export const LANGUAGES = {
   ar: { label: 'العربية', dir: 'rtl' },
 }
 export const DEFAULT_LANGUAGE = 'en'
+
+// Backend API (values come from .env.local – see .env.example).
+// Empty base URL = same origin; in dev Vite proxies /api to the backend.
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
+// DEV ONLY – temporary Owner token until the login screen exists
+export const API_TOKEN = import.meta.env.VITE_API_TOKEN ?? ''

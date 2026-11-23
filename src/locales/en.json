@@ -52,7 +52,8 @@
     }
   },
   "roles": {
-    "admin": "Admin"
+    "owner": "Owner",
+    "agent": "Agent"
   },
   "language": {
     "label": "Language"
@@ -536,6 +537,12 @@
     "heading": "Agent & Channel Management",
     "subtitle": "Assign connected communication accounts to the agents who manage them.",
     "stepsLabel": "Assignment steps",
+    "loading": "Loading agents…",
+    "loadError": "Couldn’t load agents",
+    "retry": "Try again",
+    "errors": {
+      "network": "Couldn’t reach the server. Check your connection and try again."
+    },
     "steps": {
       "select": "Select agents",
       "assign": "Assign channels",
@@ -699,6 +706,7 @@
       "removed": "{{name}} was removed",
       "updated": "{{name}}’s details were updated",
       "invited": "Invite sent to {{email}}",
+      "invitedNoEmail": "{{name}} was added, but no invite email was sent. Check your email (SMTP) settings.",
       "paused": "{{name}} is paused",
       "resumed": "{{name}} is active again",
       "deleted": "{{name}} was deleted",

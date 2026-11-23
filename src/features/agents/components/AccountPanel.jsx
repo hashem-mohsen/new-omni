@@ -22,6 +22,7 @@ import EmptyState from '@/shared/components/EmptyState/EmptyState'
 import IconTile from '@/shared/components/IconTile/IconTile'
 import Pagination from '@/shared/components/Pagination/Pagination'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
+import { useSession } from '@/shared/session/sessionStore'
 import { ACCOUNTS_PER_PAGE, PLATFORMS } from '../agents.mock'
 
 const FILTERS = ['all', 'assigned', 'unassigned']
@@ -51,6 +52,9 @@ function AccountPanel({
   onChooseAgents,
 }) {
   const { t } = useTranslation()
+  // Channels outside the plan are hidden (decision GAP-S06); all of them until the plan is known
+  const { plan } = useSession()
+  const platforms = plan ? PLATFORMS.filter((id) => plan.channels.includes(id)) : PLATFORMS
   const [platform, setPlatform] = useState(PLATFORMS[0])
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
@@ -105,7 +109,7 @@ function AccountPanel({
           value={platform}
           onChange={changePlatform}
           panelId="agent-accounts"
-          items={PLATFORMS.map((id) => ({
+          items={platforms.map((id) => ({
             value: id,
             label: t(`agents.platforms.${id}`),
             description: t('agents.assign.connected', { count: accounts.filter((account) => account.platform === id).length }),

@@ -1,11 +1,25 @@
 import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import postcssRTLCSS from 'postcss-rtlcss'
+
+// Dev server env (.env / .env.local, all keys – not only VITE_*).
+// The proxy below only exists on `npm run dev`, so the development mode is enough.
+const devEnv = loadEnv('development', fileURLToPath(new URL('.', import.meta.url)), '')
+const apiTarget = devEnv.API_PROXY_TARGET
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+
+  server: {
+    // The backend only accepts requests from its own origin (CORS), so in dev
+    // the browser calls /api on localhost and Vite forwards it to the backend,
+    // presenting the backend's own origin.
+    proxy: apiTarget
+      ? { '/api': { target: apiTarget, changeOrigin: true, headers: { origin: apiTarget } } }
+      : undefined,
+  },
 
   resolve: {
     // "@" points to /src so imports stay short:

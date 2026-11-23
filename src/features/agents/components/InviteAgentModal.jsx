@@ -3,24 +3,35 @@
 //   Full name* · Work email* (must be unique – it's their login)
 //   Phone number* (country code + number) · Account limit (optional, ≤ plan max)
 // Errors show after a field is left (blur); "Send invite" stays disabled
-// until everything is valid. A valid, free email gets a ✓.
+// until everything is valid (and while sending). A valid, free email gets a ✓.
+// `onInvite` returns a promise; when the API rejects, its message shows under
+// the field it names (`field`) or in a notice above the button.
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Modal from '@/shared/components/Modal/Modal'
 import Button from '@/shared/components/Button/Button'
 import Icon from '@/shared/components/Icon/Icon'
+import Notice from '@/shared/components/Notice/Notice'
 import Select from '@/shared/components/Select/Select'
 import FormField, { TextInput } from '@/shared/components/FormField/FormField'
 import { COUNTRY_CODES, MAX_ACCOUNTS_PER_AGENT } from '../agents.mock'
-import { isValidEmail, isValidPhone } from '../agents.utils'
+import { apiErrorText, isValidEmail, isValidPhone } from '../agents.utils'
+
+// API field name → form field
+const FIELD_FROM_API = { name: 'name', email: 'email', mobile: 'phone', limit: 'limit' }
 
 function InviteAgentModal({ agents, onClose, onInvite }) {
   const { t } = useTranslation()
   const [values, setValues] = useState({ name: '', email: '', code: COUNTRY_CODES[0].code, phone: '', limit: '' })
   const [touched, setTouched] = useState({})
+  const [submitting, setSubmitting] = useState(false)
+  const [serverError, setServerError] = useState(null)
 
-  const set = (field) => (event) => setValues((current) => ({ ...current, [field]: event.target.value }))
+  const set = (field) => (event) => {
+    setValues((current) => ({ ...current, [field]: event.target.value }))
+    setServerError(null)
+  }
   const blur = (field) => () => setTouched((current) => ({ ...current, [field]: true }))
 
   const email = values.email.trim().toLowerCase()
@@ -39,15 +50,28 @@ function InviteAgentModal({ agents, onClose, onInvite }) {
       t('agents.invite.errors.limit', { max: MAX_ACCOUNTS_PER_AGENT }),
   }
   const valid = !Object.values(errors).some(Boolean)
+  const serverField = serverError ? FIELD_FROM_API[serverError.field] : null
   // Duplicate email is shown right away (no need to leave the field)
-  const shown = (field) => (touched[field] || (field === 'email' && owner) ? errors[field] : false)
+  const shown = (field) => {
+    if ((touched[field] || (field === 'email' && owner)) && errors[field]) return errors[field]
+    return serverField === field ? apiErrorText(serverError, t) : false
+  }
 
-  const submit = () => {
+  const submit = async () => {
     if (!valid) {
       setTouched({ name: true, email: true, phone: true, limit: true })
       return
     }
-    onInvite({ name: values.name.trim(), email, phone: `${values.code} ${values.phone.trim()}`, limit })
+    if (submitting) return
+    setSubmitting(true)
+    setServerError(null)
+    try {
+      // On success the page closes this modal
+      await onInvite({ name: values.name.trim(), email, phone: `${values.code} ${values.phone.trim()}`, limit })
+    } catch (error) {
+      setServerError(error)
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -58,7 +82,7 @@ function InviteAgentModal({ agents, onClose, onInvite }) {
       onClose={onClose}
       onSubmit={submit}
       footer={
-        <Button type="submit" variant="primary" disabled={!valid}>
+        <Button type="submit" variant="primary" disabled={!valid || submitting}>
           {t('agents.invite.send')}
         </Button>
       }
@@ -153,6 +177,9 @@ function InviteAgentModal({ agents, onClose, onInvite }) {
           />
         )}
       </FormField>
+
+      {/* API error that isn't about one field – decision GAP-B03 */}
+      {serverError && !serverField && <Notice tone="danger">{apiErrorText(serverError, t)}</Notice>}
     </Modal>
   )
 }
