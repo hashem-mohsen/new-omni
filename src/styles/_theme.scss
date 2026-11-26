@@ -155,6 +155,20 @@
   --omni-platform-messenger: #{$omni-platform-messenger};
   --omni-platform-tiktok: #{$omni-platform-tiktok};
   --omni-platform-telegram: #{$omni-platform-telegram};
+
+  // Auth screens – always light (AuthLayout forces data-bs-theme="light"),
+  // so the dark block below does NOT override these.
+  --omni-auth-navy: #{$omni-navy-800}; // headings, primary buttons, links
+  --omni-auth-gold: #{$omni-amber}; // headline highlight
+  --omni-auth-ink: #{$omni-auth-ink};
+  --omni-auth-placeholder: #{$omni-auth-placeholder};
+  --omni-auth-border: #{$omni-auth-border};
+  --omni-auth-divider: #{$omni-auth-divider};
+  --omni-auth-chip: #{$omni-auth-chip};
+  --omni-auth-notice-bg: #{$omni-auth-notice-bg};
+  --omni-auth-notice-border: #{$omni-auth-notice-border};
+  --omni-auth-error: #{$omni-auth-error};
+  --omni-auth-card-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
 }
 
 // ---------- Dark ----------

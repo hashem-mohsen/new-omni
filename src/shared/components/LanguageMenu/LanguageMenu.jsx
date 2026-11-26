@@ -3,6 +3,8 @@
 //   <LanguageMenu />            🌐⌄
 //   <LanguageMenu compact />    🌐 only (icon toolbars)
 //   iconSize={18}               globe size in px (default 17)
+//   <LanguageMenu showLabel />  "English ⌄" text link, no box (auth footer)
+//   placement="top"             menu opens above the button (page footers)
 // Lists every language in app.config (LANGUAGES); the current one gets a ✓.
 // Changing language also flips the layout direction (RTL for Arabic).
 // =============================================================
@@ -14,7 +16,7 @@ import { useLanguage } from '@/shared/hooks/useLanguage'
 import { handleListKeys, usePopover } from '@/shared/hooks/usePopover'
 import './LanguageMenu.scss'
 
-function LanguageMenu({ compact = false, iconSize = 17, className = '' }) {
+function LanguageMenu({ compact = false, showLabel = false, placement = 'bottom', iconSize = 17, className = '' }) {
   const { t } = useTranslation()
   const { language, setLanguage } = useLanguage()
   const { open, toggle, close, rootRef, triggerRef } = usePopover({ focusSelector: '[aria-checked="true"]' })
@@ -27,7 +29,7 @@ function LanguageMenu({ compact = false, iconSize = 17, className = '' }) {
   }
 
   return (
-    <div className={`omni-lang ${className}`} ref={rootRef}>
+    <div className={`omni-lang ${showLabel ? 'omni-lang--text' : ''} omni-lang--${placement} ${className}`} ref={rootRef}>
       <button
         ref={triggerRef}
         type="button"
@@ -39,7 +41,7 @@ function LanguageMenu({ compact = false, iconSize = 17, className = '' }) {
         title={label}
         onClick={toggle}
       >
-        <Icon name="globe" size={iconSize} />
+        {showLabel ? <span>{LANGUAGES[language].label}</span> : <Icon name="globe" size={iconSize} />}
         {!compact && <Icon name="chevron-down" size={14} className={`omni-lang__chevron ${open ? 'is-open' : ''}`} />}
       </button>
 

@@ -1,13 +1,24 @@
 // =============================================================
-// Sidebar footer: current user (avatar, name, role) + "…" menu button
-// The "…" button has no action yet.
+// Sidebar footer: current user (avatar, name, role) + "…" account menu
+//   L1 menu: user header · My profile · Settings · Log out
+//   L2 "Log out" asks for confirmation (LogoutModal)
+// My profile and Settings have no page yet – they only close the menu (GAP-021/023).
 // =============================================================
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Avatar from '@/shared/components/Avatar/Avatar'
-import IconButton from '@/shared/components/IconButton/IconButton'
+import Menu from '@/shared/components/Menu/Menu'
+import LogoutModal from './LogoutModal'
 
-function SidebarUser({ user }) {
+function SidebarUser({ user, workspace }) {
   const { t } = useTranslation()
+  const [confirming, setConfirming] = useState(false)
+
+  const items = [
+    { id: 'profile', label: t('sidebar.account.profile'), icon: 'user-round' },
+    { id: 'settings', label: t('sidebar.account.settings'), icon: 'settings' },
+    { id: 'logout', label: t('sidebar.account.logout'), icon: 'log-out', danger: true, onSelect: () => setConfirming(true) },
+  ]
 
   return (
     <div className="omni-sidebar__user">
@@ -16,7 +27,22 @@ function SidebarUser({ user }) {
         <span className="omni-sidebar__user-name">{user.name}</span>
         <span className="omni-sidebar__user-role">{t(`roles.${user.role}`)}</span>
       </span>
-      <IconButton icon="more" label={t('sidebar.userMenu')} />
+      <Menu
+        label={t('sidebar.userMenu')}
+        items={items}
+        placement="top"
+        className="omni-sidebar__account"
+        header={
+          <div className="omni-sidebar__account-user">
+            <Avatar name={user.name} />
+            <span className="omni-sidebar__user-text">
+              <span className="omni-sidebar__user-name">{user.name}</span>
+              {user.email && <span className="omni-sidebar__account-email">{user.email}</span>}
+            </span>
+          </div>
+        }
+      />
+      {confirming && <LogoutModal workspace={workspace} onClose={() => setConfirming(false)} />}
     </div>
   )
 }

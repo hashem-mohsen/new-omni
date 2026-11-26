@@ -1,0 +1,368 @@
+// =============================================================
+// Auth screens (Figma "N · Entry", "S · Sign in", "J · Create account",
+// "R · Reset password" – desktop frame 1440px). Always light.
+// Shared components (Button, FloatingInput, Checkbox, Notice, LanguageMenu)
+// are re-pointed to the auth palette by overriding THEIR tokens here,
+// so no component needs an auth-specific variant.
+// Below 576px: no Figma (GAP-013) – full-width card, smaller headline.
+// =============================================================
+
+.omni-auth {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--omni-input-bg);
+  color: var(--omni-auth-ink);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+
+  :where(h1, p) {
+    margin: 0;
+  }
+}
+
+// Same element carries data-bs-theme="light" (which also sets these tokens),
+// so the attribute is part of the selector to win regardless of CSS order.
+.omni-auth[data-bs-theme] {
+  // Shared-component tokens → auth palette (_theme.scss --omni-auth-*)
+  --omni-primary: var(--omni-auth-navy);
+  --omni-text-strong: var(--omni-auth-navy);
+  --omni-text: var(--omni-auth-ink);
+  --omni-text-muted: var(--omni-auth-ink);
+  --omni-text-subtle: var(--omni-auth-placeholder);
+  --omni-input-border: var(--omni-auth-border);
+  --omni-negative: var(--omni-auth-error);
+  --omni-tone-amber-bg: var(--omni-auth-notice-bg);
+  --omni-tone-amber-border: var(--omni-auth-notice-border);
+  --omni-tone-amber-fg: var(--omni-auth-ink);
+}
+
+// ---------- Top: "← Back to website" + wordmark (logo top 40px) ----------
+.omni-auth__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 70px 0;
+}
+
+.omni-auth__back {
+  position: absolute;
+  inset-inline-start: 70px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--omni-auth-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 18px;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--omni-auth-navy);
+  }
+}
+
+.omni-auth__logo img {
+  display: block;
+  width: 168px;
+  height: auto;
+}
+
+// ---------- Card (radius 12, padding 24, gap 30, shadow 0 0 12 8%) ----------
+.omni-auth__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 16px 40px;
+}
+
+.omni-auth__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--omni-input-bg);
+  box-shadow: var(--omni-auth-card-shadow);
+}
+
+// ---------- Footer: English ⌄ · Privacy Policy · Terms & Conditions ----------
+.omni-auth__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 0 16px 40px;
+  font-size: 12px;
+  line-height: 16px;
+
+  a {
+    color: var(--omni-auth-ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--omni-auth-navy);
+      text-decoration: underline;
+    }
+  }
+}
+
+.omni-auth__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--omni-auth-border);
+}
+
+// ---------- Headline: navy line + gold block (54/60 bold, -2%) ----------
+.omni-auth-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.omni-auth-heading__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 60px;
+  letter-spacing: -0.02em;
+}
+
+.omni-auth-heading__top {
+  color: var(--omni-auth-navy);
+}
+
+.omni-auth-heading__highlight {
+  padding: 1px 16px;
+  border-radius: 6px;
+  background: var(--omni-auth-gold);
+  color: var(--omni-input-bg);
+}
+
+.omni-auth-heading__subtitle {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+// ---------- Form column (400px, gap 16) ----------
+.omni-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 400px;
+  max-width: 100%;
+}
+
+// Field + the link right under it ("Forgot password?")
+.omni-auth-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// Underlined navy text link (sign in, Edit, Forgot password?, Back to sign in)
+.omni-auth-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--omni-auth-navy);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+
+  &--start,
+  &--back {
+    align-self: flex-start;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &--back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+// Email chip (56px, #F4F6FB, radius 12, padding-x 18, space-between)
+.omni-auth-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 56px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--omni-auth-chip);
+
+  .omni-auth-link {
+    font-size: 14px;
+  }
+}
+
+.omni-auth-chip__email {
+  overflow: hidden;
+  color: var(--omni-auth-navy);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// "—— or ——" (18px tall, gap 14)
+.omni-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 18px;
+  color: var(--omni-auth-placeholder);
+  font-size: 12px;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--omni-auth-divider);
+  }
+}
+
+// Social buttons: logo + label
+.omni-auth-form .omni-btn img {
+  flex-shrink: 0;
+}
+
+// Warning banner (N3): radius 12, padding 12/16, gap 10
+.omni-auth-notice {
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+// Legal line (12/19, links semibold underlined)
+.omni-auth-legal {
+  font-size: 12px;
+  line-height: 19px;
+  text-align: center;
+
+  a {
+    color: var(--omni-auth-navy);
+    font-weight: 600;
+  }
+}
+
+// "New to Omni? Create an account"
+.omni-auth-switch {
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+
+  a {
+    color: var(--omni-auth-navy);
+    font-weight: 600;
+    text-underline-offset: 2px;
+  }
+}
+
+// R2 small print
+.omni-auth-note {
+  color: var(--omni-auth-placeholder);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+// Terms checkbox (20px box) + its error
+.omni-auth-agree {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .omni-checkbox {
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .omni-checkbox__box {
+    width: 20px;
+    height: 20px;
+    border-width: 1px;
+  }
+
+  a {
+    color: var(--omni-auth-navy);
+    font-weight: 600;
+  }
+
+  .omni-field__error {
+    padding-inline-start: 32px;
+    font-size: 12px;
+  }
+
+  &.has-error .omni-checkbox__box {
+    border-color: var(--omni-negative);
+    box-shadow: inset 0 0 0 1px var(--omni-negative);
+  }
+}
+
+// ---------- Small screens (no Figma – GAP-013) ----------
+@media (max-width: 767.98px) {
+  .omni-auth__top {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 16px 0;
+  }
+
+  .omni-auth__back {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .omni-auth__main {
+    padding-top: 32px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .omni-auth__card {
+    width: 100%;
+    padding: 24px 16px;
+  }
+
+  // Longest line ("EVERY CONVERSATION.") ≈ 11.5 × font-size wide → fit the screen
+  .omni-auth-heading__title {
+    font-size: min(34px, calc((100vw - 84px) / 11.5));
+    line-height: 1.18;
+  }
+
+  .omni-auth-heading__highlight {
+    padding: 1px 10px;
+  }
+
+  .omni-auth-form {
+    width: 100%;
+  }
+}

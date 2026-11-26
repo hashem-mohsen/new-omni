@@ -124,3 +124,154 @@
   color: var(--omni-negative);
   font-size: 11px;
 }
+
+// ---------- <FloatingInput /> (Figma auth screens) ----------
+// 56px (lg 60px), radius 12, border 1px, padding-x 18. Label is the
+// placeholder while empty and moves above the value once filled.
+.omni-float {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+
+  .omni-field__error {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+.omni-float__box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 18px;
+  border: 1px solid var(--omni-input-border);
+  border-radius: 12px;
+  background: var(--omni-input-bg);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  .omni-float--lg & {
+    height: 60px;
+  }
+
+  &:focus-within {
+    border-color: var(--omni-primary);
+    box-shadow: inset 0 0 0 1px var(--omni-primary);
+  }
+
+  .has-error & {
+    border-color: var(--omni-negative);
+    box-shadow: inset 0 0 0 1px var(--omni-negative);
+  }
+}
+
+.omni-float__control {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    padding-top: 18px; // room for the small label
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--omni-text-strong);
+    font: inherit;
+    font-size: 15px;
+    line-height: 20px;
+  }
+}
+
+// Empty → label reads as the placeholder (vertically centred)
+.omni-float__label {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--omni-text-subtle);
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateY(-50%);
+  transition:
+    top 0.15s ease,
+    font-size 0.15s ease,
+    transform 0.15s ease;
+  pointer-events: none;
+}
+
+// Filled → small label above the value
+.has-value .omni-float__label {
+  top: 9px;
+  font-size: 12px;
+  line-height: 16px;
+  transform: none;
+
+  .has-error & {
+    color: var(--omni-negative);
+  }
+}
+
+// Without a value there is no top label → keep the text centred
+.omni-float__box:not(.has-value) .omni-float__control input {
+  padding-top: 0;
+}
+
+.omni-float__icon-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--omni-text-subtle);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--omni-text-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-float__hint {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+// Browser autofill fills the input before React sees a value → same "filled" look
+.omni-float__box:has(input:-webkit-autofill) {
+  .omni-float__label {
+    top: 9px;
+    font-size: 12px;
+    line-height: 16px;
+    transform: none;
+  }
+
+  .omni-float__control input {
+    padding-top: 18px;
+  }
+}
+
+// Chrome paints autofilled inputs light blue (can't be unset with `background`):
+// cover it with the field color and keep our text color.
+.omni-float__control input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--omni-input-bg) inset;
+  -webkit-text-fill-color: var(--omni-text-strong);
+  caret-color: var(--omni-text-strong);
+}

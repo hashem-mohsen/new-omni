@@ -11,7 +11,11 @@
       "page": "Page {{page}}",
       "goTo": "Go to page",
       "perPage": "/ page"
-    }
+    },
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "country": "Country",
+    "cancel": "Cancel"
   },
   "sidebar": {
     "navigation": "Main navigation",
@@ -49,6 +53,17 @@
       "messageTemplates": "Message templates",
       "templateLibrary": "Template library",
       "integrations": "Integrations"
+    },
+    "account": {
+      "profile": "My profile",
+      "settings": "Settings",
+      "logout": "Log out"
+    },
+    "logout": {
+      "title": "Log out of OMNI?",
+      "text": "You’ll need to sign in again to get back to {{workspace}}.",
+      "textNoWorkspace": "You’ll need to sign in again to get back to your workspace.",
+      "confirm": "Log out"
     }
   },
   "roles": {
@@ -718,5 +733,104 @@
     },
     "confirmRemove": "Remove {{name}}? Their account assignments will be cleared.",
     "confirmDelete": "Delete the channel “{{name}}”? Agents will lose access to it."
+  },
+  "auth": {
+    "backToWebsite": "Back to website",
+    "backToSignIn": "Back to sign in",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "or": "or",
+    "edit": "Edit",
+    "editEmailLabel": "Edit email address",
+    "fields": {
+      "email": "Email address",
+      "password": "Password",
+      "fullName": "Full name",
+      "mobile": "Mobile number",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password"
+    },
+    "errors": {
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter your password.",
+      "wrongPassword": "That password isn’t right. Try again, or reset it.",
+      "nameRequired": "Enter your full name.",
+      "mobileRequired": "Enter your mobile number with the country code.",
+      "mobileInvalid": "Enter a valid mobile number for this country.",
+      "passwordCreate": "Create a password to continue.",
+      "passwordTooShort": "Use at least 6 characters.",
+      "passwordMismatch": "The passwords don’t match. Try again.",
+      "acceptPolicy": "Accept the Privacy Policy and Terms to continue.",
+      "network": "Can’t reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "entry": {
+      "titleTop": "YOUR ACCOUNT FOR",
+      "titleHighlight": "EVERY CONVERSATION.",
+      "subtitle": "Enter your email to join us or <action>sign in</action>.",
+      "continue": "Continue",
+      "google": "Google",
+      "facebook": "Facebook",
+      "googleButton": "Continue with Google",
+      "facebookButton": "Continue with Facebook",
+      "socialUnavailable": "{{provider}} sign-in isn’t available yet. Continue with your email.",
+      "googleCancelled": "Google sign-in was cancelled. Try again, or continue with your email.",
+      "legal": "By continuing, I agree to OMNI’s <privacy>Privacy Policy</privacy> and <terms>Terms & Conditions</terms>.",
+      "loggedOut": "You’ve been logged out. Sign in again to continue."
+    },
+    "signIn": {
+      "titleTop": "WELCOME",
+      "titleHighlight": "BACK.",
+      "subtitle": "Enter your password to continue.",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "newAccount": "New to Omni? <action>Create an account</action>"
+    },
+    "createAccount": {
+      "titleTop": "Let's get your",
+      "titleHighlight": "Account Ready.",
+      "subtitle": "Tell us a little about you to get started.",
+      "mobileHint": "Don’t forget your country code.",
+      "agree": "I agree to the <privacy>Privacy Policy</privacy> and <terms>Terms & Conditions</terms>.",
+      "submit": "Create account",
+      "submitting": "Creating your account…"
+    },
+    "forgot": {
+      "titleTop": "FORGOT YOUR",
+      "titleHighlight": "PASSWORD?",
+      "subtitle": "Enter your email and we’ll send you a link to reset it.",
+      "submit": "Send reset link",
+      "submitting": "Sending…"
+    },
+    "checkEmail": {
+      "titleTop": "CHECK",
+      "titleHighlight": "YOUR EMAIL.",
+      "subtitle": "We sent a reset link to {{email}}.",
+      "resend": "Resend email",
+      "resendIn": "Resend email ({{seconds}}s)",
+      "resent": "We sent another reset link to {{email}}.",
+      "note": "Didn’t get it? Check your spam folder, or make sure you used the email you signed up with."
+    },
+    "reset": {
+      "titleTop": "CHOOSE A",
+      "titleHighlight": "NEW PASSWORD.",
+      "subtitle": "Choose a new password for {{email}}.",
+      "subtitleNoEmail": "Choose a new password for your account.",
+      "submit": "Update password",
+      "submitting": "Updating…"
+    },
+    "expired": {
+      "titleTop": "THIS LINK",
+      "titleHighlight": "HAS EXPIRED.",
+      "subtitle": "For your security, reset links only work for a limited time.",
+      "request": "Request a new link"
+    },
+    "updated": {
+      "titleTop": "PASSWORD",
+      "titleHighlight": "UPDATED.",
+      "subtitle": "Your password was changed. Sign in with your new password."
+    }
   }
 }

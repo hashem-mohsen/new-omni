@@ -7,6 +7,10 @@
 //       { id: 'delete', label: 'Delete', icon: 'trash', danger: true, onSelect: … },
 //     ]}
 //   />
+// Optional:
+//   header={<…/>}      non-interactive block above the items (e.g. the signed-in user)
+//   placement="top"    opens above the button (default "bottom")
+//   item.onSelect      may be omitted – the item then only closes the menu
 // Empty `items` → the button is rendered disabled (keeps rows aligned).
 // Keyboard: opens focused on the first item, ↑/↓/Home/End, Esc closes.
 // =============================================================
@@ -16,13 +20,13 @@ import Button from '@/shared/components/Button/Button'
 import { handleListKeys, usePopover } from '@/shared/hooks/usePopover'
 import './Menu.scss'
 
-function Menu({ label, items, icon = 'more', align = 'end', className = '' }) {
+function Menu({ label, items, icon = 'more', align = 'end', placement = 'bottom', header, className = '' }) {
   const { open, toggle, close, rootRef, triggerRef } = usePopover({ focusSelector: '[role="menuitem"]' })
   const menuId = useId()
 
   const run = (item) => {
     close()
-    item.onSelect()
+    item.onSelect?.()
   }
 
   return (
@@ -44,11 +48,12 @@ function Menu({ label, items, icon = 'more', align = 'end', className = '' }) {
       {open && (
         <div
           id={menuId}
-          className={`omni-menu__list omni-menu__list--${align}`}
+          className={`omni-menu__list omni-menu__list--${align} omni-menu__list--${placement}`}
           role="menu"
           aria-label={label}
           onKeyDown={(event) => handleListKeys(event, '[role="menuitem"]')}
         >
+          {header && <div className="omni-menu__header">{header}</div>}
           {items.map((item) => (
             <button
               key={item.id}

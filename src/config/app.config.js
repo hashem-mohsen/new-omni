@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
   theme: 'omni-theme',
   language: 'omni-language',
   sidebarCollapsed: 'omni-sidebar-collapsed',
+  authToken: 'omni-auth-token',
 }
 
 // Theme options the user can pick.
@@ -25,5 +26,4 @@ export const DEFAULT_LANGUAGE = 'en'
 // Backend API (values come from .env.local – see .env.example).
 // Empty base URL = same origin; in dev Vite proxies /api to the backend.
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
-// DEV ONLY – temporary Owner token until the login screen exists
-export const API_TOKEN = import.meta.env.VITE_API_TOKEN ?? ''
+// The API token comes from the sign-in screen (shared/session/authToken.js)

@@ -6,6 +6,7 @@
 // in each feature.
 //   storage.get('omni-theme', 'system')   → saved value or the fallback
 //   storage.set('omni-theme', 'dark')
+//   storage.remove('omni-auth-token')
 // =============================================================
 export const storage = {
   get(key, fallback = null) {
@@ -22,6 +23,14 @@ export const storage = {
       localStorage.setItem(key, JSON.stringify(value))
     } catch {
       /* storage unavailable – the value just won't persist */
+    }
+  },
+
+  remove(key) {
+    try {
+      localStorage.removeItem(key)
+    } catch {
+      /* storage unavailable – nothing was saved */
     }
   },
 }

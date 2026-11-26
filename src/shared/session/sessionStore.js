@@ -2,6 +2,8 @@
 // Session store – the signed-in user and their workspace
 // -------------------------------------------------------------
 //   const { user, workspace, plan, loading, error, reload } = useSession()
+//   const { isAuthenticated, signIn, signOut } = useSession()
+//     signIn(token) after login / signup, signOut() clears the token
 // `user` / `workspace` / `plan` are null until loaded (or when loading failed).
 // `plan` is also null without a subscription; plan.channels lists the
 // channels it includes (e.g. ['whatsapp', 'telegram', 'instagram']).

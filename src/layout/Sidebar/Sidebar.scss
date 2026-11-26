@@ -248,7 +248,7 @@
   // Gold marker on the start edge of the active row (sub-items move it
   // onto the submenu guide line – see .omni-sidebar__sublink)
   &.is-active::before {
-    content: '';
+    content: "";
     position: absolute;
     inset-block: 7px;
     inset-inline-start: 0;
@@ -324,7 +324,7 @@ $omni-sidebar-guide: 18px;
   list-style: none;
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     inset-block: 0;
     inset-inline-start: $omni-sidebar-guide;
@@ -373,7 +373,7 @@ $omni-sidebar-guide: 18px;
   // Invisible bridge over the 12px gap, so the mouse can travel
   // from the icon into the flyout without it closing
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     inset-block: 0;
     inset-inline-end: 100%;
@@ -436,6 +436,7 @@ $omni-sidebar-guide: 18px;
 // ---------- User footer ----------
 // Figma: border-top 0.8px #2A303A, padding 10/8, gap 10
 .omni-sidebar__user {
+  position: relative; // anchors the account menu
   display: flex;
   align-items: center;
   gap: 10px;
@@ -453,9 +454,51 @@ $omni-sidebar-guide: 18px;
 
 .omni-sidebar__user-name {
   font-weight: 600;
+  font-size: 12.5px;
 }
 
 .omni-sidebar__user-role {
   color: var(--omni-sidebar-muted);
   font-size: 11px;
+}
+
+// "…" account menu (L1) – opens upward from the user row, as wide as the row
+.omni-sidebar__account {
+  position: static; // the list is positioned against .omni-sidebar__user
+
+  > .omni-btn {
+    color: inherit;
+
+    &:hover:not(:disabled) {
+      color: inherit;
+    }
+  }
+
+  .omni-menu__list {
+    inset-inline: 8px;
+    color: var(--omni-text);
+  }
+}
+
+.omni-sidebar__account-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--omni-text-strong);
+}
+
+.omni-sidebar__account-email {
+  overflow: hidden;
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// L2 logout confirmation text
+.omni-sidebar__logout-text {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
 }

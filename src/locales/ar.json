@@ -11,7 +11,11 @@
       "page": "صفحة {{page}}",
       "goTo": "اذهب إلى صفحة",
       "perPage": "/ صفحة"
-    }
+    },
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "country": "الدولة",
+    "cancel": "إلغاء"
   },
   "sidebar": {
     "navigation": "القائمة الرئيسية",
@@ -49,6 +53,17 @@
       "messageTemplates": "قوالب الرسائل",
       "templateLibrary": "مكتبة القوالب",
       "integrations": "التكاملات"
+    },
+    "account": {
+      "profile": "ملفي الشخصي",
+      "settings": "الإعدادات",
+      "logout": "تسجيل الخروج"
+    },
+    "logout": {
+      "title": "تسجيل الخروج من OMNI؟",
+      "text": "ستحتاج إلى تسجيل الدخول مرة أخرى للعودة إلى {{workspace}}.",
+      "textNoWorkspace": "ستحتاج إلى تسجيل الدخول مرة أخرى للعودة إلى مساحة العمل.",
+      "confirm": "تسجيل الخروج"
     }
   },
   "roles": {
@@ -831,5 +846,104 @@
     },
     "confirmRemove": "إزالة {{name}}؟ سيتم مسح تعيينات حساباته.",
     "confirmDelete": "حذف القناة «{{name}}»؟ سيفقد الوكلاء الوصول إليها."
+  },
+  "auth": {
+    "backToWebsite": "العودة إلى الموقع",
+    "backToSignIn": "العودة لتسجيل الدخول",
+    "privacyPolicy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام",
+    "or": "أو",
+    "edit": "تعديل",
+    "editEmailLabel": "تعديل البريد الإلكتروني",
+    "fields": {
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "fullName": "الاسم بالكامل",
+      "mobile": "رقم الموبايل",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور الجديدة"
+    },
+    "errors": {
+      "emailRequired": "أدخل بريدك الإلكتروني.",
+      "emailInvalid": "أدخل بريدًا إلكترونيًا صحيحًا.",
+      "passwordRequired": "أدخل كلمة المرور.",
+      "wrongPassword": "كلمة المرور غير صحيحة. حاول مرة أخرى، أو أعد تعيينها.",
+      "nameRequired": "أدخل اسمك بالكامل.",
+      "mobileRequired": "أدخل رقم الموبايل مع كود الدولة.",
+      "mobileInvalid": "أدخل رقم موبايل صحيحًا لهذه الدولة.",
+      "passwordCreate": "أنشئ كلمة مرور للمتابعة.",
+      "passwordTooShort": "استخدم 6 أحرف على الأقل.",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين. حاول مرة أخرى.",
+      "acceptPolicy": "وافق على سياسة الخصوصية والشروط للمتابعة.",
+      "network": "تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.",
+      "generic": "حدث خطأ ما. حاول مرة أخرى."
+    },
+    "entry": {
+      "titleTop": "حسابك لكل",
+      "titleHighlight": "محادثاتك.",
+      "subtitle": "أدخل بريدك الإلكتروني للانضمام إلينا أو <action>تسجيل الدخول</action>.",
+      "continue": "متابعة",
+      "google": "Google",
+      "facebook": "Facebook",
+      "googleButton": "المتابعة باستخدام Google",
+      "facebookButton": "المتابعة باستخدام Facebook",
+      "socialUnavailable": "تسجيل الدخول عبر {{provider}} غير متاح بعد. تابع باستخدام بريدك الإلكتروني.",
+      "googleCancelled": "تم إلغاء تسجيل الدخول عبر Google. حاول مرة أخرى، أو تابع باستخدام بريدك الإلكتروني.",
+      "legal": "بالمتابعة، أوافق على <privacy>سياسة الخصوصية</privacy> و<terms>الشروط والأحكام</terms> الخاصة بـ OMNI.",
+      "loggedOut": "تم تسجيل خروجك. سجّل الدخول مرة أخرى للمتابعة."
+    },
+    "signIn": {
+      "titleTop": "أهلًا",
+      "titleHighlight": "بعودتك.",
+      "subtitle": "أدخل كلمة المرور للمتابعة.",
+      "forgot": "نسيت كلمة المرور؟",
+      "submit": "تسجيل الدخول",
+      "submitting": "جارٍ تسجيل الدخول…",
+      "newAccount": "جديد على Omni؟ <action>أنشئ حسابًا</action>"
+    },
+    "createAccount": {
+      "titleTop": "لنجهّز",
+      "titleHighlight": "حسابك.",
+      "subtitle": "أخبرنا قليلًا عنك لنبدأ.",
+      "mobileHint": "لا تنسَ كود الدولة.",
+      "agree": "أوافق على <privacy>سياسة الخصوصية</privacy> و<terms>الشروط والأحكام</terms>.",
+      "submit": "إنشاء الحساب",
+      "submitting": "جارٍ إنشاء حسابك…"
+    },
+    "forgot": {
+      "titleTop": "نسيت",
+      "titleHighlight": "كلمة المرور؟",
+      "subtitle": "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيينها.",
+      "submit": "إرسال رابط إعادة التعيين",
+      "submitting": "جارٍ الإرسال…"
+    },
+    "checkEmail": {
+      "titleTop": "تحقق من",
+      "titleHighlight": "بريدك.",
+      "subtitle": "أرسلنا رابط إعادة التعيين إلى {{email}}.",
+      "resend": "إعادة إرسال البريد",
+      "resendIn": "إعادة إرسال البريد ({{seconds}} ث)",
+      "resent": "أرسلنا رابطًا جديدًا إلى {{email}}.",
+      "note": "لم يصلك؟ تحقق من مجلد الرسائل غير المرغوب فيها، أو تأكد أنك استخدمت البريد الذي سجّلت به."
+    },
+    "reset": {
+      "titleTop": "اختر",
+      "titleHighlight": "كلمة مرور جديدة.",
+      "subtitle": "اختر كلمة مرور جديدة للحساب {{email}}.",
+      "subtitleNoEmail": "اختر كلمة مرور جديدة لحسابك.",
+      "submit": "تحديث كلمة المرور",
+      "submitting": "جارٍ التحديث…"
+    },
+    "expired": {
+      "titleTop": "انتهت صلاحية",
+      "titleHighlight": "هذا الرابط.",
+      "subtitle": "لحمايتك، روابط إعادة التعيين صالحة لفترة محدودة فقط.",
+      "request": "طلب رابط جديد"
+    },
+    "updated": {
+      "titleTop": "تم تحديث",
+      "titleHighlight": "كلمة المرور.",
+      "subtitle": "تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة."
+    }
   }
 }

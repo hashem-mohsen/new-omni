@@ -7,14 +7,18 @@
 // Every call:
 //   - is relative to API_BASE_URL (empty = same origin; in dev, Vite
 //     proxies /api to API_PROXY_TARGET – see vite.config.js)
-//   - sends the Bearer token (API_TOKEN)
+//   - sends the Bearer token of the signed-in user (see session/authToken.js);
+//     a 401 on a signed-in request signs the user out
 //   - resolves with the WHOLE JSON body, not only `data` – some endpoints
 //     put fields next to it (login → `token`, get_me → `addon`)
 //   - rejects with ApiError when the HTTP status fails OR `success` is
 //     false (the backend also reports errors as HTTP 200 + success:false)
 // Pass { signal } to cancel a request (AbortController).
+// Pass { token } to send another Bearer token for this one call
+// (e.g. the password-recovery token from the email link).
 // =============================================================
-import { API_BASE_URL, API_TOKEN } from '@/config/app.config'
+import { API_BASE_URL } from '@/config/app.config'
+import { clearAuthToken, getAuthToken } from '@/shared/session/authToken'
 
 export class ApiError extends Error {
   constructor(message, { status = 0, field = null } = {}) {
@@ -25,14 +29,16 @@ export class ApiError extends Error {
   }
 }
 
-async function request(method, path, { query, body, signal } = {}) {
+async function request(method, path, { query, body, signal, token: customToken } = {}) {
   const url = new URL(`${API_BASE_URL}${path}`, window.location.origin)
   Object.entries(query ?? {}).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value)
   })
 
+  const sessionToken = customToken ? null : getAuthToken()
+  const token = customToken ?? sessionToken
   const headers = { Accept: 'application/json' }
-  if (API_TOKEN) headers.Authorization = `Bearer ${API_TOKEN}`
+  if (token) headers.Authorization = `Bearer ${token}`
   if (body !== undefined) headers['Content-Type'] = 'application/json'
 
   let response
@@ -47,6 +53,9 @@ async function request(method, path, { query, body, signal } = {}) {
     if (error.name === 'AbortError') throw error
     throw new ApiError(error.message, { status: 0 })
   }
+
+  // Expired / revoked session → back to the sign-in screens
+  if (response.status === 401 && sessionToken) clearAuthToken()
 
   const json = await response.json().catch(() => null)
   if (!response.ok || !json || json.success === false) {

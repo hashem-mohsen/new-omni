@@ -1,7 +1,7 @@
 // =============================================================
 // Session API – who is signed in + their workspace + plan
 // -------------------------------------------------------------
-// Owner only for now (the token comes from API_TOKEN, no login screen yet).
+// Loaded by <SessionProvider> with the current auth token; signed out → null.
 // get_me also returns private fields (password hash, api_key…), so only
 // the fields the UI needs are kept.
 // =============================================================
@@ -26,7 +26,9 @@ function parsePlan(raw) {
   }
 }
 
-export async function getSession(_params, { signal } = {}) {
+export async function getSession({ token } = {}, { signal } = {}) {
+  if (!token) return null
+
   const [me, settings] = await Promise.all([
     api.get('/api/user/get_me', null, { signal }),
     api.get('/api/omni_settings/me', null, { signal }),

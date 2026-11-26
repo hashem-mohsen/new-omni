@@ -5,8 +5,10 @@
 //   "All your conversations. One place." + 2 CTAs
 // =============================================================
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Icon from '@/shared/components/Icon/Icon'
 import wordmark from '@/assets/icons/Official OMNI wordmark.svg'
+import { AUTH_ROUTES } from '@/features/auth/auth.routes'
 import { CtaButton } from './LandingParts'
 import { NAV_LINKS, ORBIT_ICONS, TRUSTED_LOGOS } from '../landing.data'
 
@@ -105,9 +107,9 @@ export function Hero() {
             </a>
           ))}
         </div>
-        <button type="button" className="landing-btn landing-btn--primary landing-nav__login">
+        <Link to={AUTH_ROUTES.entry} className="landing-btn landing-btn--primary landing-nav__login">
           Log in
-        </button>
+        </Link>
       </nav>
 
       <div className="landing-hero__stage">

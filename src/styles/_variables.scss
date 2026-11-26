@@ -104,6 +104,16 @@ $omni-inbox-d-panel: #1c2029; // conversation list, chat header, customer detail
 $omni-inbox-d-chat: #10141b; // chat messages area
 $omni-inbox-d-border: #353a46; // borders & dividers
 
+// ---------- Auth screens (Figma "N / S / J / R" – always light) ----------
+$omni-auth-ink: #4b5476; // body copy, footer links
+$omni-auth-placeholder: #8a93a2; // empty input labels
+$omni-auth-border: #c9cee0; // inputs + outlined buttons
+$omni-auth-divider: #e4e7f0; // "or" divider lines
+$omni-auth-chip: #f4f6fb; // email chip
+$omni-auth-notice-bg: #fbf3d6; // warning banner
+$omni-auth-notice-border: #ebd58a;
+$omni-auth-error: #b42318; // field errors (red outline + message)
+
 // ---------- Fonts ----------
 // Inter -> brand / headings, IBM Plex Sans -> body & navigation.
 // "IBM Plex Sans Arabic" comes second: the browser uses it only for

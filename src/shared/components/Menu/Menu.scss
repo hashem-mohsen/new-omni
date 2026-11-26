@@ -23,6 +23,16 @@
   &--end {
     inset-inline-end: 0;
   }
+  &--top {
+    top: auto;
+    bottom: calc(100% + 4px);
+  }
+}
+
+.omni-menu__header {
+  margin: -5px -5px 3px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--omni-border);
 }
 
 .omni-menu__item {

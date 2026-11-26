@@ -81,3 +81,23 @@
     }
   }
 }
+
+// ---------- showLabel: plain "English ⌄" text (Figma auth footer, 12px) ----------
+.omni-lang--text .omni-lang__button {
+  height: auto;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+
+  .omni-lang__chevron {
+    color: inherit;
+  }
+}
+
+// ---------- placement="top": menu opens upwards ----------
+.omni-lang--top .omni-lang__menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+}

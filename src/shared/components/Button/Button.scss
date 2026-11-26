@@ -53,6 +53,27 @@
     --omni-btn-px: 20px;
     --omni-btn-fs: 13px;
   }
+  // Figma auth screens: 54px, padding-x 24, gap 12 ("Continue", "Sign in")
+  &--2xl {
+    --omni-btn-h: 54px;
+    --omni-btn-px: 24px;
+    --omni-btn-fs: 15px;
+    gap: 12px;
+  }
+
+  // Fully rounded ends (Figma radius 999)
+  &--pill {
+    border-radius: 999px;
+  }
+
+  // Busy: spinner + label, not clickable (see `loading` prop)
+  &.is-loading {
+    cursor: progress;
+
+    &:disabled {
+      opacity: 0.9;
+    }
+  }
 
   &--icon-only {
     width: var(--omni-btn-h);
@@ -116,4 +137,26 @@
 
 [data-bs-theme='dark'] .omni-btn--link {
   color: var(--omni-link);
+}
+
+// Spinner shown by <Button loading>
+.omni-btn__spinner {
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: omni-btn-spin 0.7s linear infinite;
+}
+
+@keyframes omni-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omni-btn__spinner {
+    animation-duration: 2s;
+  }
 }

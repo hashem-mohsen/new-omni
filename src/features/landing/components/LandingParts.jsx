@@ -4,7 +4,7 @@
 //   <Mark initials="LO" tone="navy" size={40} />  initials avatar
 //   <ChannelCode code="WA" />                     "WA" channel chip
 //   <CtaButton variant="primary">Book a demo</CtaButton>
-// Buttons / links do nothing yet (decision L06 – no routes before auth).
+// Buttons / links do nothing yet (decision L06), except navbar "Log in" → auth (GAP-015).
 // =============================================================
 import Icon from '@/shared/components/Icon/Icon'
 

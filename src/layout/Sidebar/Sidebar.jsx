@@ -141,7 +141,7 @@ function Sidebar() {
         {menu.length === 0 && <p className="omni-sidebar__empty">{t('sidebar.noResults')}</p>}
       </nav>
 
-      {!collapsed && user && <SidebarUser user={user} />}
+      {!collapsed && user && <SidebarUser user={user} workspace={workspace} />}
     </aside>
   )
 }
