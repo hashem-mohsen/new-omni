@@ -1,7 +1,7 @@
 // =============================================================
 // Sidebar header
 //   expanded : [logo  Omni / workspace  ⇅]  [toggle]
-//   collapsed: [toggle] then [logo] stacked
+//   collapsed: [logo] only – the toggle moves to the footer (Sidebar.jsx)
 // The workspace switcher is a button with no action yet.
 // =============================================================
 import { useTranslation } from 'react-i18next'
@@ -9,10 +9,11 @@ import Icon from '@/shared/components/Icon/Icon'
 import IconButton from '@/shared/components/IconButton/IconButton'
 import BrandLogo from '@/shared/components/BrandLogo/BrandLogo'
 
-function SidebarHeader({ collapsed, onToggle, workspace }) {
+// Expand / collapse button – used here (expanded) and in the footer (collapsed)
+export function SidebarToggle({ collapsed, onToggle }) {
   const { t } = useTranslation()
 
-  const toggleButton = (
+  return (
     <IconButton
       icon="sidebar-toggle"
       iconSize={collapsed ? 18 : 16}
@@ -21,11 +22,14 @@ function SidebarHeader({ collapsed, onToggle, workspace }) {
       className="omni-sidebar__toggle"
     />
   )
+}
+
+function SidebarHeader({ collapsed, onToggle, workspace }) {
+  const { t } = useTranslation()
 
   if (collapsed) {
     return (
       <div className="omni-sidebar__header">
-        {toggleButton}
         <BrandLogo />
       </div>
     )
@@ -42,7 +46,7 @@ function SidebarHeader({ collapsed, onToggle, workspace }) {
         </span>
         <Icon name="chevrons-up-down" size={14} />
       </button>
-      {toggleButton}
+      <SidebarToggle collapsed={collapsed} onToggle={onToggle} />
     </div>
   )
 }

@@ -3,6 +3,21 @@
   display: inline-flex;
 }
 
+// Custom trigger (e.g. an avatar) – no button look of its own
+.omni-menu__trigger {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
 .omni-menu__list {
   position: absolute;
   top: calc(100% + 4px);

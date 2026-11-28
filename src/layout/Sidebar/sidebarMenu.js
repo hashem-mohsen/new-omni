@@ -4,9 +4,10 @@
 // To add / reorder / remove an item, edit this file only.
 //   id        → translation key "sidebar.nav.<id>" (label)
 //   icon      → file name in src/assets/icons
-//   dot       → dot color when the sidebar is collapsed and the item has a count
+//   badge     → count badge tone: 'neutral' (gray), default is gold
 //   shortcut  → keyboard hint shown in the collapsed tooltip
 //   children  → sub-items { id, path? }, shown as a submenu / hover flyout.
+//               Collapsed, a group shows a small dot next to its icon.
 //               Only one submenu is open at a time (accordion).
 //   path      → route the item opens (items without one only highlight for now)
 // Section `title` → translation key "sidebar.sections.<title>"
@@ -16,7 +17,7 @@ export const SIDEBAR_MENU = [
     id: 'main',
     items: [
       { id: 'home', icon: 'home', path: '/dashboard' },
-      { id: 'inbox', icon: 'inbox', path: '/inbox', dot: 'brand', shortcut: 'C+H' },
+      { id: 'inbox', icon: 'inbox', path: '/inbox', shortcut: 'C+H' },
       { id: 'agent', icon: 'headset', path: '/agents' },
       { id: 'contacts', icon: 'contacts' },
       { id: 'tasks', icon: 'tasks' },
@@ -53,7 +54,7 @@ export const SIDEBAR_MENU = [
     id: 'configure',
     title: 'configure',
     items: [
-      { id: 'channels', icon: 'channels', dot: 'warning' },
+      { id: 'channels', icon: 'channels', badge: 'neutral' },
       { id: 'integrations', icon: 'integrations' },
       { id: 'settings', icon: 'settings' },
     ],

@@ -1,7 +1,8 @@
 // =============================================================
 // Sidebar styles – sizes from Figma
-//   expanded : 216px wide, padding 14/12/12, gap 16, items 192×34
-//   collapsed: 60px wide (40px column), gap 2
+//   expanded : 264px wide, padding 16, gap 16, items 36px high
+//   collapsed: 72px wide, padding 16/12, gap 4, icon buttons 44×40
+//   border   : 1px white 6% on the content side
 // Colors come only from --omni-sidebar-* tokens (_theme.scss).
 // The sidebar is always navy – the same in light and dark mode.
 // Logical properties (inline-start/end) are used so Arabic RTL works.
@@ -15,12 +16,15 @@
   flex-direction: column;
   flex-shrink: 0;
   gap: 16px;
-  width: 216px;
+  width: 264px;
   height: 100vh;
-  padding: 14px 12px 12px;
+  padding: 16px;
   overflow: hidden; // only the nav scrolls (see .omni-sidebar__nav)
-  border-inline-end: 0.8px solid var(--omni-sidebar-edge);
+  border-inline-end: 1px solid var(--omni-sidebar-edge);
   background: var(--omni-sidebar-bg);
+  // sticky makes its own stacking layer – lift it above the page content
+  // so collapsed tooltips / flyouts / the account menu are not hidden
+  z-index: 1020;
   // Logo, count badges and the user avatar use shared components whose
   // colours change with the theme elsewhere – keep them fixed in here.
   --omni-brand: var(--omni-sidebar-brand);
@@ -57,9 +61,9 @@
   // Collapsed: narrow icon column, centered
   &.is-collapsed {
     align-items: center;
-    gap: 2px;
-    width: 60px;
-    padding-inline: 10px;
+    gap: 4px;
+    width: 72px;
+    padding: 16px 12px;
     overflow: visible; // let tooltips / flyouts stick out to the side
   }
 }
@@ -118,8 +122,8 @@
 // Collapsed-mode icon buttons (toggle, search) match the item size
 .is-collapsed .omni-sidebar__toggle,
 .omni-sidebar__icon-btn {
-  width: 40px;
-  height: 36px;
+  width: 44px;
+  height: 40px;
   border-radius: 8px;
 }
 
@@ -163,7 +167,7 @@
   }
 }
 
-// "⌘K" hint – Figma: padding 1/5, radius 4, border 0.8px #B4BAD0
+// "/" shortcut hint – Figma: padding 1/5, radius 4, border 0.8px #B4BAD0
 .omni-sidebar__kbd {
   padding: 1px 5px;
   border: 0.8px solid var(--omni-sidebar-kbd-border);
@@ -186,19 +190,32 @@
   scrollbar-width: thin;
   scrollbar-color: var(--omni-sidebar-line) transparent;
 
+  // Collapsed: scrolls too, so a short screen never pushes items over the
+  // footer. Popovers are position: fixed, so the scroll doesn't clip them.
+  // Full rail width (negative margin) keeps the active marker inside the box.
   .is-collapsed & {
+    align-self: stretch;
+    align-items: center;
     gap: 2px;
-    overflow: visible; // let tooltips / flyouts stick out to the side
+    margin-inline: -12px;
+    padding-inline: 12px;
+    overflow-x: hidden;
+    scrollbar-width: none; // no scrollbar in the narrow rail (wheel / touch still scroll)
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 }
 
-// Figma: IBM Plex Sans 500, 13px / 20px, #5D6B98
+// Figma: IBM Plex Sans 600, 11px / 14px, letter-spacing 10%, #5F6890
 .omni-sidebar__section-title {
-  padding: 14px 10px 6px;
+  padding: 14px 12px 6px;
   color: var(--omni-sidebar-section-title);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -225,13 +242,13 @@
   position: relative; // anchor for the collapsed popover
 }
 
-// Shared look for main items + sub-items (Figma: 13px / 400 / #C2C8D2).
+// Shared look for main items + sub-items (Figma: 14px / 20px / #A3ABCB).
 // Hover & active turn the text (and the icon, via currentColor) white.
 .omni-sidebar__link,
 .omni-sidebar__sublink {
   color: var(--omni-sidebar-item-color);
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
   text-align: start;
 
   &:hover {
@@ -258,28 +275,42 @@
   }
 }
 
-// Main item row: 34px high, radius 8, padding-x 10, gap 10
+// Main item row (Figma "Nav" component): 36px high, radius 8,
+// padding 12 (start) / 10 (end), gap 10, label weight 500
 .omni-sidebar__link {
-  position: relative; // anchor for the active marker
+  position: relative; // anchor for the active marker + group dot
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 34px;
-  padding: 0 10px;
+  height: 36px;
+  padding-inline: 12px 10px;
   border-radius: 8px;
+  font-weight: 500;
 
+  // Figma "Rail" button: 44×40, radius 8, active bg white 10%
   .is-collapsed & {
     justify-content: center;
-    width: 40px;
-    height: 36px;
+    width: 44px;
+    height: 40px;
     padding: 0;
+
+    &.is-active {
+      background: var(--omni-sidebar-rail-active-bg);
+    }
+
+    // Marker (3×18) sits on the sidebar's start edge, outside the button
+    &.is-active::before {
+      inset-block: 11px;
+      inset-inline-start: -12px;
+      width: 3px;
+    }
   }
 
-  // Open group / group holding the active page (e.g. "Calls" ⌄)
+  // Open group / group holding the active page (e.g. "Automation" ⌄)
   &.is-current {
+    background: var(--omni-sidebar-hover-bg);
     color: var(--omni-sidebar-text);
-    font-weight: 500;
   }
 }
 
@@ -288,11 +319,37 @@
   display: inline-flex;
 }
 
-// Status dot on the icon's top corner (collapsed mode)
-.omni-sidebar__dot {
+// Count badge on the icon's top corner (collapsed mode).
+// Figma: 18px high, radius 999, padding-x 4, 2px ring in the sidebar color,
+// IBM Plex Sans 600 11.5px
+.omni-sidebar__link-icon .omni-sidebar__icon-badge {
   position: absolute;
-  top: -2px;
-  inset-inline-end: -3px;
+  top: -9px;
+  inset-inline-start: calc(100% - 6px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid var(--omni-sidebar-badge-ring);
+  border-radius: 999px;
+  font-size: 11.5px;
+}
+
+// Gray count badge (e.g. Channels) – expanded, collapsed and tooltip
+.omni-badge.omni-sidebar__badge--neutral {
+  --omni-badge-bg: var(--omni-sidebar-badge-neutral-bg);
+  --omni-badge-fg: var(--omni-sidebar-badge-neutral-fg);
+}
+
+// Small dot next to a group's icon (collapsed) – "has a submenu"
+.omni-sidebar__group-dot {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--omni-sidebar-item-color);
+  transform: translateY(-50%);
 }
 
 .omni-sidebar__label {
@@ -310,9 +367,9 @@
 // ---------- Inline submenu (expanded) ----------
 // Rows are full width (like main items). A guide line runs under the
 // parent icon's center; sub-item text lines up with the parent label.
-//   link padding 10 + icon 17 + gap 10 = 37px  → label start
-//   10 + 17 / 2 ≈ 18px                         → guide line
-$omni-sidebar-guide: 18px;
+//   link padding 12 + icon 17 + gap 10 = 39px  → label start
+//   12 + 17 / 2 ≈ 20px                         → guide line
+$omni-sidebar-guide: 20px;
 
 .omni-sidebar__submenu {
   position: relative;
@@ -342,10 +399,11 @@ $omni-sidebar-guide: 18px;
   height: 30px;
   padding: 0 10px;
   border-radius: 8px;
+  font-weight: 400;
   white-space: nowrap;
 
   .omni-sidebar__submenu & {
-    padding-inline-start: 37px;
+    padding-inline-start: 39px;
 
     // Marker sits on the guide line, covering it for this row
     &.is-active::before {
@@ -358,9 +416,11 @@ $omni-sidebar-guide: 18px;
 
 // ---------- Collapsed popovers (tooltip + flyout) ----------
 // Hidden by default; shown while the item is hovered or focused (keyboard).
+// position: fixed so the scrolling nav can't clip it; SidebarItem sets
+// --omni-popover-x/top/center from the item's position on hover / focus.
 .omni-sidebar__popover {
-  position: absolute;
-  inset-inline-start: calc(100% + 12px);
+  position: fixed;
+  inset-inline-start: calc(var(--omni-popover-x, 0px) + 12px);
   z-index: 1050;
   visibility: hidden;
   opacity: 0;
@@ -390,7 +450,7 @@ $omni-sidebar-guide: 18px;
 
 // Tooltip: "Inbox [24] C+H", vertically centered on the icon
 .omni-sidebar__tooltip {
-  top: 50%;
+  top: var(--omni-popover-center, 0px);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -408,7 +468,7 @@ $omni-sidebar-guide: 18px;
 
 // Flyout: 220px, radius 10, border 0.5, padding 6, gap 2 (Figma)
 .omni-sidebar__flyout {
-  top: 0;
+  top: var(--omni-popover-top, 0px);
   width: 220px;
   padding: 6px;
   border: 0.5px solid var(--omni-sidebar-line);
@@ -431,6 +491,16 @@ $omni-sidebar-guide: 18px;
   font-size: 10px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+// ---------- Collapsed footer (avatar + expand toggle) ----------
+// Pinned to the bottom of the collapsed sidebar
+.omni-sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
 }
 
 // ---------- User footer ----------
@@ -460,6 +530,28 @@ $omni-sidebar-guide: 18px;
 .omni-sidebar__user-role {
   color: var(--omni-sidebar-muted);
   font-size: 11px;
+}
+
+// Collapsed: the avatar is the menu button, centered in the icon column
+.omni-sidebar__user.is-collapsed {
+  justify-content: center;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  border-top: 0;
+
+  .omni-menu__trigger {
+    border-radius: 50%;
+  }
+
+  // Menu opens to the side, aligned with the avatar's bottom,
+  // above any hover flyout
+  .omni-menu__list {
+    inset-inline: calc(100% + 12px) auto;
+    bottom: 0;
+    z-index: 1060;
+    min-width: 220px;
+  }
 }
 
 // "…" account menu (L1) – opens upward from the user row, as wide as the row

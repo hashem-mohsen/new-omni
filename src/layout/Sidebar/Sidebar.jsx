@@ -22,7 +22,7 @@ import { useSession } from '@/shared/session/sessionStore'
 import { ALL_MENU_ITEMS, SIDEBAR_MENU, getParentId } from './sidebarMenu'
 import { MOCK_COUNTS } from './sidebar.mock'
 import { filterSidebarMenu, getFirstMenuId } from './filterSidebarMenu'
-import SidebarHeader from './SidebarHeader'
+import SidebarHeader, { SidebarToggle } from './SidebarHeader'
 import SidebarSearch from './SidebarSearch'
 import SidebarItem from './SidebarItem'
 import SidebarUser from './SidebarUser'
@@ -61,6 +61,7 @@ function Sidebar() {
       setPicked({ id, pathname })
     }
   }
+  const toggleCollapsed = () => setCollapsed((value) => !value)
   const [query, setQuery] = useState('')
   const searchRef = useRef(null)
 
@@ -85,13 +86,14 @@ function Sidebar() {
     searchRef.current?.blur()
   }
 
-  // Global shortcut: Ctrl+K (Windows) / ⌘K (Mac) focuses the search
+  // Global shortcut: "/" focuses the search – ignored while typing in a field
   useEffect(() => {
     const handleShortcut = (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault() // stop the browser's own Ctrl+K
-        openSearch()
-      }
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return
+      const { target } = event
+      if (target instanceof Element && (target.isContentEditable || target.closest('input, textarea, select'))) return
+      event.preventDefault() // don't type the "/" into the search box
+      openSearch()
     }
     window.addEventListener('keydown', handleShortcut)
     return () => window.removeEventListener('keydown', handleShortcut)
@@ -99,11 +101,7 @@ function Sidebar() {
 
   return (
     <aside className={`omni-sidebar ${collapsed ? 'is-collapsed' : ''}`}>
-      <SidebarHeader
-        collapsed={collapsed}
-        onToggle={() => setCollapsed((value) => !value)}
-        workspace={workspace}
-      />
+      <SidebarHeader collapsed={collapsed} onToggle={toggleCollapsed} workspace={workspace} />
 
       <SidebarSearch
         collapsed={collapsed}
@@ -141,7 +139,15 @@ function Sidebar() {
         {menu.length === 0 && <p className="omni-sidebar__empty">{t('sidebar.noResults')}</p>}
       </nav>
 
-      {!collapsed && user && <SidebarUser user={user} workspace={workspace} />}
+      {/* Collapsed: avatar + expand toggle pinned to the bottom */}
+      {collapsed ? (
+        <div className="omni-sidebar__footer">
+          {user && <SidebarUser user={user} workspace={workspace} collapsed />}
+          <SidebarToggle collapsed onToggle={toggleCollapsed} />
+        </div>
+      ) : (
+        user && <SidebarUser user={user} workspace={workspace} />
+      )}
     </aside>
   )
 }

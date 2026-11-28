@@ -10,6 +10,8 @@
 // Optional:
 //   header={<…/>}      non-interactive block above the items (e.g. the signed-in user)
 //   placement="top"    opens above the button (default "bottom")
+//   trigger={<Avatar …/>}  custom button content instead of the "⋯" icon
+//                      (`label` stays the accessible name)
 //   item.onSelect      may be omitted – the item then only closes the menu
 // Empty `items` → the button is rendered disabled (keeps rows aligned).
 // Keyboard: opens focused on the first item, ↑/↓/Home/End, Esc closes.
@@ -20,7 +22,7 @@ import Button from '@/shared/components/Button/Button'
 import { handleListKeys, usePopover } from '@/shared/hooks/usePopover'
 import './Menu.scss'
 
-function Menu({ label, items, icon = 'more', align = 'end', placement = 'bottom', header, className = '' }) {
+function Menu({ label, items, icon = 'more', align = 'end', placement = 'bottom', header, trigger, className = '' }) {
   const { open, toggle, close, rootRef, triggerRef } = usePopover({ focusSelector: '[role="menuitem"]' })
   const menuId = useId()
 
@@ -29,21 +31,24 @@ function Menu({ label, items, icon = 'more', align = 'end', placement = 'bottom'
     item.onSelect?.()
   }
 
+  const triggerProps = {
+    ref: triggerRef,
+    'aria-haspopup': 'menu',
+    'aria-expanded': open,
+    'aria-controls': open ? menuId : undefined,
+    disabled: items.length === 0,
+    onClick: toggle,
+  }
+
   return (
     <div className={`omni-menu ${className}`} ref={rootRef}>
-      <Button
-        ref={triggerRef}
-        variant="ghost"
-        size="sm"
-        icon={icon}
-        iconOnly
-        label={label}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? menuId : undefined}
-        disabled={items.length === 0}
-        onClick={toggle}
-      />
+      {trigger ? (
+        <button type="button" className="omni-menu__trigger" aria-label={label} title={label} {...triggerProps}>
+          {trigger}
+        </button>
+      ) : (
+        <Button variant="ghost" size="sm" icon={icon} iconOnly label={label} {...triggerProps} />
+      )}
 
       {open && (
         <div

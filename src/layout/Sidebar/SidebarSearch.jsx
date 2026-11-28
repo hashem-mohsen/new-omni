@@ -1,10 +1,10 @@
 // =============================================================
-// Sidebar search ("Search or jump to…  ⌘K")
+// Sidebar search ("Search or jump to…  /")
 // -------------------------------------------------------------
 // Typing filters the menu below (logic in Sidebar.jsx).
 // Keys:  Enter → jump to the first result
 //        Esc   → clear and leave the box
-//        Ctrl+K / ⌘K anywhere → focus the box (handled in Sidebar.jsx)
+//        "/" anywhere (outside a field) → focus the box (handled in Sidebar.jsx)
 // Collapsed mode shows only the icon; clicking it expands + focuses.
 // =============================================================
 import { useTranslation } from 'react-i18next'
@@ -51,7 +51,7 @@ function SidebarSearch({ collapsed, value, onChange, onSubmit, onOpen, inputRef 
         onKeyDown={handleKeyDown}
       />
       {/* Hint hidden while typing to give the text more room */}
-      {!value && <kbd className="omni-sidebar__kbd">⌘K</kbd>}
+      {!value && <kbd className="omni-sidebar__kbd">/</kbd>}
     </label>
   )
 }

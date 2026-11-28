@@ -23,16 +23,17 @@
   // Sidebar – always dark navy (Figma), the same in light and dark mode.
   // Defined once here; the dark block below does NOT override these.
   --omni-sidebar-bg: linear-gradient(#{$omni-sidebar-bg});
-  --omni-sidebar-edge: transparent;
+  --omni-sidebar-edge: rgba(255, 255, 255, 0.06);
   --omni-sidebar-text: #{$omni-white};
-  --omni-sidebar-item-color: #{$omni-gray-300};
+  --omni-sidebar-item-color: #{$omni-slate-blue-400};
   --omni-sidebar-muted: #{$omni-gray-400};
-  --omni-sidebar-section-title: #{$omni-slate-blue-500};
+  --omni-sidebar-section-title: #{$omni-slate-blue-600};
   --omni-sidebar-search-text: #{$omni-gray-100};
   --omni-sidebar-search-border: rgba(255, 255, 255, 0.5);
   --omni-sidebar-kbd-border: #{$omni-slate-blue-300};
   --omni-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
   --omni-sidebar-active-bg: #{$omni-indigo};
+  --omni-sidebar-rail-active-bg: rgba(255, 255, 255, 0.1); // active icon (collapsed)
   --omni-sidebar-active-text: #{$omni-white};
   --omni-sidebar-indicator: #{$omni-amber}; // gold marker on the active row
   --omni-sidebar-line: rgba(255, 255, 255, 0.2);
@@ -42,6 +43,9 @@
   --omni-sidebar-brand: #{$omni-amber}; // logo square
   --omni-sidebar-badge-bg: #{$omni-amber}; // count badges (24, 3)
   --omni-sidebar-badge-fg: #{$omni-white};
+  --omni-sidebar-badge-neutral-bg: #{$omni-slate-blue-700}; // neutral count badge (Channels)
+  --omni-sidebar-badge-neutral-fg: #{$omni-slate-blue-200};
+  --omni-sidebar-badge-ring: #{$omni-sidebar-bg}; // ring around collapsed icon badges
   --omni-sidebar-avatar-bg: #{$omni-slate-700}; // user avatar
   --omni-sidebar-avatar-fg: #{$omni-white};
   --omni-avatar-bg: #{$omni-l-indigo-100};

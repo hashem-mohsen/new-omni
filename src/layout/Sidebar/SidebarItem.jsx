@@ -4,11 +4,13 @@
 // Expanded  : icon + label + badge/chevron. Groups (items with children)
 //             open/close an inline submenu – only one at a time,
 //             the open state lives in Sidebar.jsx.
-// Collapsed : icon only (+ status dot). Hovering / focusing shows
+// Collapsed : icon only + count badge on its corner; groups get a small
+//             dot next to the icon. Hovering / focusing shows
 //             a popover on the side – done in pure CSS (Sidebar.scss):
 //               • tooltip  → label + badge + shortcut
 //               • flyout   → the sub-items (e.g. Automation)
 // =============================================================
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import Icon from '@/shared/components/Icon/Icon'
 import Badge from '@/shared/components/Badge/Badge'
@@ -31,8 +33,20 @@ function SubItems({ items, activeId, onSelect }) {
   ))
 }
 
+// Collapsed popovers are position: fixed (the nav scrolls), so they need the
+// item's place on screen: x = the item's end edge, measured from the start side.
+function placePopover(element) {
+  const rect = element.getBoundingClientRect()
+  const isRtl = getComputedStyle(element).direction === 'rtl'
+  element.style.setProperty('--omni-popover-x', `${isRtl ? window.innerWidth - rect.left : rect.right}px`)
+  element.style.setProperty('--omni-popover-top', `${rect.top}px`)
+  element.style.setProperty('--omni-popover-center', `${rect.top + rect.height / 2}px`)
+}
+
 function SidebarItem({ item, count, collapsed, open = false, activeId, onSelect, onToggle }) {
   const { t } = useTranslation()
+  const itemRef = useRef(null)
+  const handleEnter = () => collapsed && placePopover(itemRef.current)
 
   const label = t(`sidebar.nav.${item.id}`)
   const hasChildren = Boolean(item.children)
@@ -41,6 +55,7 @@ function SidebarItem({ item, count, collapsed, open = false, activeId, onSelect,
   const isActive = activeId === item.id || (collapsed && hasActiveChild)
   // Expanded: an open group (or one holding the active page) gets white, bolder text
   const isCurrentGroup = !collapsed && hasChildren && (open || hasActiveChild)
+  const badgeClass = item.badge === 'neutral' ? 'omni-sidebar__badge--neutral' : ''
 
   // Groups toggle their submenu; normal items become active
   const handleClick = () => (hasChildren ? onToggle(item.id) : onSelect(item.id))
@@ -50,7 +65,7 @@ function SidebarItem({ item, count, collapsed, open = false, activeId, onSelect,
     .join(' ')
 
   return (
-    <li className="omni-sidebar__item">
+    <li className="omni-sidebar__item" ref={itemRef} onMouseEnter={handleEnter} onFocus={handleEnter}>
       <button
         type="button"
         className={linkClass}
@@ -61,13 +76,15 @@ function SidebarItem({ item, count, collapsed, open = false, activeId, onSelect,
       >
         <span className="omni-sidebar__link-icon">
           <Icon name={item.icon} size={collapsed ? 18 : 17} />
-          {collapsed && item.dot && count > 0 && <Badge dot color={item.dot} className="omni-sidebar__dot" />}
+          {collapsed && <Badge count={count} className={`omni-sidebar__icon-badge ${badgeClass}`} />}
         </span>
+
+        {collapsed && hasChildren && <span className="omni-sidebar__group-dot" aria-hidden="true" />}
 
         {!collapsed && (
           <>
             <span className="omni-sidebar__label">{label}</span>
-            <Badge count={count} />
+            <Badge count={count} className={badgeClass} />
             {hasChildren && (
               <Icon
                 name={open ? 'chevron-down' : 'chevron-right'}
@@ -99,7 +116,7 @@ function SidebarItem({ item, count, collapsed, open = false, activeId, onSelect,
         ) : (
           <div className="omni-sidebar__popover omni-sidebar__tooltip" aria-hidden="true">
             {label}
-            <Badge count={count} />
+            <Badge count={count} className={badgeClass} />
             {item.shortcut && <span className="omni-sidebar__shortcut">{item.shortcut}</span>}
           </div>
         ))}
