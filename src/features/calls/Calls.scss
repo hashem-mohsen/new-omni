@@ -1,0 +1,830 @@
+// =============================================================
+// Calls – Call logs, Call flows (+ editor), Call settings (Figma "Calls")
+// Compact empty states come from Contacts.scss; buttons, tables, pills,
+// dialogs… from src/shared/components. Theme tokens only; logical
+// properties for RTL.
+// =============================================================
+
+// =============================================================
+// Page frame (same as Contacts / Tasks)
+// =============================================================
+.omni-calls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  @media (max-width: 767.98px) {
+    padding: 12px 16px 24px;
+  }
+}
+
+.omni-calls__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface);
+
+  &.is-empty {
+    justify-content: center;
+    min-height: 275px;
+  }
+}
+
+// Figma panels (editor / settings): radius 16, padding 24 (18 in the editor)
+.omni-calls__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+
+  @media (max-width: 575.98px) {
+    padding: 16px;
+  }
+}
+
+.omni-calls__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.omni-calls__search {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) 132px;
+  gap: 8px;
+
+  .omni-search-input,
+  .omni-select--field .omni-select__button {
+    height: 36px;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr) 132px;
+    width: 100%;
+  }
+}
+
+.omni-calls__footer {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// ---------- Tables ----------
+@media (min-width: 1280px) {
+  .omni-calls-table,
+  .omni-calls-table .omni-table__scroll {
+    overflow: visible;
+  }
+
+  .omni-calls-table thead th:first-child {
+    border-start-start-radius: 12px;
+  }
+
+  .omni-calls-table thead th:last-child {
+    border-start-end-radius: 12px;
+  }
+}
+
+.omni-call-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover .omni-call-cell__name {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-call-cell__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.omni-call-cell__name {
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-call-cell__sub {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.omni-call-cell__value {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.omni-call-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  > .omni-btn {
+    border-color: var(--omni-border);
+  }
+}
+
+// Unknown caller – navy circle with "?"
+.omni-call-unknown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--omni-avatar-navy);
+  color: var(--omni-on-color);
+  font-size: calc(var(--size) * 0.4);
+  font-weight: 600;
+}
+
+// Flow icon – soft grey-blue tile, navy glyph (same as the task icon)
+.omni-call-flow-icon.omni-icon-tile {
+  border-color: var(--omni-border);
+  background: var(--omni-label-neutral-bg);
+  color: var(--omni-text-strong);
+}
+
+// =============================================================
+// Call details drawer
+// =============================================================
+.omni-call-drawer {
+  gap: 16px;
+  padding: 24px;
+}
+
+.omni-call-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  > .omni-btn {
+    margin-inline-end: -6px;
+  }
+}
+
+.omni-call-drawer__caller {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.omni-call-drawer__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 23px;
+  }
+}
+
+.omni-call-drawer__meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+}
+
+.omni-call-drawer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--omni-border);
+
+  .omni-btn {
+    --omni-btn-h: 36px;
+    --omni-btn-px: 16px;
+    --omni-btn-fs: 13px;
+    border-radius: 10px;
+  }
+
+  .omni-btn--secondary {
+    border-color: var(--omni-border);
+  }
+}
+
+.omni-call-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+// Duration | Call flow | Number – three soft boxes
+.omni-call-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+
+  > div {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--omni-page-bg);
+  }
+
+  dt {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    overflow: hidden;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.omni-call-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.omni-call-section__empty {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+}
+
+// Collected – bordered rows, label | value
+.omni-call-collected {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+
+  > div {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 12px;
+    border: 1px solid var(--omni-border);
+    border-radius: 8px;
+  }
+
+  dt {
+    color: var(--omni-text-muted);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+// Call steps – navy dot · text · time on the end side
+.omni-call-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline-start: 16px;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 500;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      inset-inline-start: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--omni-primary);
+    }
+
+    > span:last-child {
+      flex-shrink: 0;
+      color: var(--omni-text-subtle);
+      font-size: 11px;
+      font-weight: 400;
+    }
+  }
+}
+
+// =============================================================
+// Forms (editor + settings) – Figma inputs 40px, radius 10
+// =============================================================
+.omni-call-editor,
+.omni-call-settings {
+  .omni-input,
+  .omni-textarea,
+  .omni-select--field .omni-select__button {
+    border-color: var(--omni-border);
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .omni-select--field .omni-select__button {
+    padding-inline: 12px;
+  }
+
+  .omni-field__label {
+    font-weight: 500;
+  }
+
+  .has-error .omni-input,
+  .has-error .omni-select__button {
+    border-color: var(--omni-negative);
+  }
+
+  // Read-only (not activated): soft fill
+  .omni-input:has(input:disabled),
+  .omni-textarea:disabled {
+    background: var(--omni-subtle-bg);
+    color: var(--omni-text-subtle);
+    cursor: not-allowed;
+  }
+}
+
+.omni-call-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-call-editor__heading {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+// =============================================================
+// Call flow editor – steps | selected step (Figma 772 | 340)
+// =============================================================
+.omni-call-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 20px;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-call-editor__main {
+  gap: 10px;
+  padding: 18px;
+
+  > .omni-call-form__row {
+    margin-bottom: 4px;
+  }
+}
+
+.omni-call-editor__side {
+  gap: 14px;
+  padding: 18px;
+
+  @media (min-width: 992px) {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+.omni-call-editor__label {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// Steps – cards joined by a short line
+.omni-call-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omni-call-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface-solid);
+
+  // Connector to the next card
+  & + &::before {
+    content: '';
+    position: absolute;
+    top: -13px;
+    inset-inline-start: 25px;
+    width: 1px;
+    height: 12px;
+    background: var(--omni-border);
+  }
+
+  &.is-selected {
+    border: 1.5px solid var(--omni-primary);
+    background: var(--omni-subtle-bg);
+
+    .omni-call-step__no {
+      background: var(--omni-primary);
+      color: var(--omni-primary-fg);
+    }
+  }
+
+  &.has-error {
+    border-color: var(--omni-negative);
+
+    .omni-call-step__desc {
+      color: var(--omni-negative);
+    }
+  }
+}
+
+.omni-call-step__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  padding-inline-end: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: -2px;
+  }
+}
+
+// Number tile – 26px, radius 8
+.omni-call-step__no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--omni-subtle-bg);
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.omni-call-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.omni-call-step__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// "Say" / "Ask" / "End" tag – #E7EBF6, radius 5
+.omni-call-step__type {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--omni-label-neutral-bg);
+  color: var(--omni-label-neutral-fg);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.omni-call-step__desc {
+  overflow: hidden;
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-call-step__menu {
+  margin-inline-end: 6px;
+}
+
+// "+ Add step" – dashed, radius 10
+.omni-call-add-step {
+  padding: 10px 12px;
+  border: 1px dashed var(--omni-input-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--omni-primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--omni-row-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+[data-bs-theme='dark'] .omni-call-add-step,
+[data-bs-theme='dark'] .omni-call-add-field {
+  color: var(--omni-link);
+}
+
+.omni-call-editor__delete {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--omni-danger-solid);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// =============================================================
+// Call settings – form | side cards (Figma 772 | 340)
+// =============================================================
+.omni-call-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 20px;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-call-settings__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .omni-calls__panel {
+    gap: 12px;
+    padding: 20px;
+  }
+}
+
+// Not activated: the form reads as disabled
+.omni-call-settings.is-inactive {
+  .omni-call-settings__main {
+    opacity: 0.6;
+  }
+}
+
+// Information to collect – chips 30px, radius 999, #F5F7FC
+.omni-call-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.omni-chip.omni-call-field {
+  height: 30px;
+  border-radius: 999px;
+  background: var(--omni-subtle-bg);
+  font-size: 12px;
+}
+
+.omni-call-add-field,
+.omni-call-field-input {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px dashed var(--omni-input-border);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+}
+
+.omni-call-add-field {
+  color: var(--omni-primary);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.omni-call-field-input {
+  width: 150px;
+  border-style: solid;
+  border-color: var(--omni-link);
+  color: var(--omni-text-strong);
+  outline: 0;
+  box-shadow: var(--omni-focus-ring);
+}
+
+.omni-call-status {
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: var(--omni-text-muted);
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
+.omni-call-related {
+  gap: 10px !important;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+    font-weight: 500;
+  }
+}
+
+.omni-call-related__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  color: var(--omni-primary);
+  text-decoration: none;
+
+  > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  strong {
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  span span {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+
+  &:hover strong {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+[data-bs-theme='dark'] .omni-call-related__link {
+  color: var(--omni-link);
+}
+
+// "Not activated" banner – #FBF3D6, amber 40% border, radius 12
+.omni-call-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--omni-warning) 40%, transparent);
+  border-radius: 12px;
+  background: var(--omni-label-amber-bg);
+}
+
+.omni-call-banner__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-strong);
+}
+
+.omni-call-banner__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+
+  strong {
+    color: var(--omni-label-amber-fg);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  span {
+    color: var(--omni-label-amber-fg);
+    font-size: 12px;
+  }
+}

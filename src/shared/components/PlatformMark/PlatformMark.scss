@@ -24,3 +24,33 @@
     height: 100%;
   }
 }
+
+// Figma "Social Icons" – flat logos; monochrome glyphs follow the text colour
+.omni-platform-mark--social {
+  border-radius: 0;
+  color: var(--omni-text-strong);
+}
+
+// Figma "PlatformIcon" – rounded square (radius 25%), white glyph
+.omni-platform-mark--tile {
+  border-radius: 25%;
+  font-family: inherit;
+  font-size: calc(var(--omni-mark-size) * 0.7);
+  font-weight: 700;
+
+  &-instagram {
+    background: var(--omni-platform-tile-instagram);
+  }
+  &-facebook {
+    background: var(--omni-platform-tile-facebook);
+  }
+  &-tiktok {
+    background: var(--omni-platform-tile-tiktok);
+  }
+  &-whatsapp {
+    background: var(--omni-platform-tile-whatsapp);
+  }
+  &-other {
+    background: var(--omni-platform-tile-other);
+  }
+}

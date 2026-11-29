@@ -1,0 +1,46 @@
+// Figma "Delete contact (confirm)" – 420 × hug, padding 24 24 20, gap 14
+.omni-modal__dialog.omni-confirm {
+  --omni-modal-w: 420px;
+
+  .omni-modal__header {
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 24px 0;
+  }
+
+  // Red "!" circle – 40px, #FDECEC
+  .omni-modal__badge {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--omni-tone-red-bg);
+    color: var(--omni-danger-solid);
+  }
+
+  // Amber "!" (warning tone)
+  &.omni-confirm--warning .omni-modal__badge {
+    background: var(--omni-tone-amber-bg);
+    color: var(--omni-tone-amber-fg);
+  }
+
+  .omni-modal__heading h2 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .omni-modal__body {
+    padding: 8px 24px 6px;
+  }
+
+  .omni-modal__footer {
+    padding: 14px 24px 20px;
+  }
+}
+
+.omni-confirm__text {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  line-height: 19px;
+}

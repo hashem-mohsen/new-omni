@@ -1,0 +1,17 @@
+// Field with chips inside – grows past 40px when the chips wrap
+.omni-multiselect .omni-multiselect__button {
+  min-height: 40px;
+  padding-block: 6px;
+}
+
+.omni-multiselect__chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.omni-multiselect__placeholder {
+  color: var(--omni-text-subtle);
+}

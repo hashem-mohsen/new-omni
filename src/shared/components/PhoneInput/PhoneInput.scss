@@ -45,3 +45,26 @@
   opacity: 0;
   cursor: pointer;
 }
+
+// ---------- variant="field" – Figma "Phone number" (Add contact) ----------
+// Same box as <TextInput /> (border, focus, error); "+20 ⌄" then a divider
+.omni-phone--field {
+  gap: 10px;
+
+  .omni-phone__country {
+    gap: 4px;
+    margin-block: 10px;
+    padding-inline-end: 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &.is-invalid {
+    border-color: var(--omni-negative);
+  }
+}
+
+.omni-phone__alert {
+  flex-shrink: 0;
+  color: var(--omni-negative);
+}

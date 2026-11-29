@@ -124,3 +124,50 @@
 .omni-select__check {
   color: var(--omni-link);
 }
+
+.omni-select__meta {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-select__divider {
+  flex-shrink: 0;
+  height: 1px;
+  margin: 3px 4px;
+  background: var(--omni-border);
+}
+
+// menuSize="lg" – Figma "Channel filter" (200 wide, radius 12, padding 6)
+.omni-select__menu--lg {
+  min-width: max(100%, 200px);
+  max-height: 360px; // room for ~9 options (e.g. agent filter) before scrolling
+  padding: 6px;
+  border-radius: 12px;
+
+  .omni-select__option {
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+  }
+
+  .omni-select__check {
+    color: var(--omni-text-strong);
+  }
+}
+
+.omni-select__value.is-placeholder {
+  color: var(--omni-text-subtle);
+}
+
+// Read-only (disabled)
+.omni-select--field .omni-select__button:disabled {
+  background: var(--omni-subtle-bg);
+  cursor: not-allowed;
+
+  .omni-select__chevron {
+    opacity: 0.5;
+  }
+}

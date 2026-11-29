@@ -41,15 +41,17 @@ function Sidebar() {
   // Local pick for items without a page; only valid on the route where it was made
   const [picked, setPicked] = useState(null)
   // "/campaigns/new" still highlights "Campaigns" ("/" only matches exactly)
-  const routeId = ROUTE_ITEMS.find(
+  // Longest matching path wins ("/campaigns/ads" → Ads, not All campaigns)
+  const routeId = ROUTE_ITEMS.filter(
     (item) => item.path === pathname || (item.path !== '/' && pathname.startsWith(`${item.path}/`)),
-  )?.id
+  ).sort((a, b) => b.path.length - a.path.length)[0]?.id
   const activeId = picked?.pathname === pathname ? picked.id : routeId
 
   // Accordion: by default the group holding the active item is open.
   // A manual toggle is remembered only until the active item changes.
   const [toggled, setToggled] = useState(null)
-  const openId = toggled?.activeId === activeId ? toggled.openId : getParentId(activeId)
+  // (`toggled &&` – on a path with no menu item activeId is undefined, like an unset toggle)
+  const openId = toggled && toggled.activeId === activeId ? toggled.openId : getParentId(activeId)
   const toggleGroup = (id) => setToggled({ activeId, openId: openId === id ? null : id })
 
   const selectItem = (id) => {

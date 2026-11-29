@@ -123,6 +123,16 @@
   }
 }
 
+// Solid red – the confirm button of a delete dialog (Figma "Button / Danger")
+.omni-btn--destructive {
+  background: var(--omni-danger-solid);
+  color: var(--omni-on-color);
+
+  &:hover:not(:disabled) {
+    background: var(--omni-danger-solid-hover);
+  }
+}
+
 // Text-only action ("Select all WhatsApp", "Clear all") – sits inline
 .omni-btn--link {
   height: auto;

@@ -19,12 +19,16 @@ export const SIDEBAR_MENU = [
       { id: 'home', icon: 'home', path: '/dashboard' },
       { id: 'inbox', icon: 'inbox', path: '/inbox', shortcut: 'C+H' },
       { id: 'agent', icon: 'headset', path: '/agents' },
-      { id: 'contacts', icon: 'contacts' },
-      { id: 'tasks', icon: 'tasks' },
+      { id: 'contacts', icon: 'contacts', path: '/contacts' },
+      { id: 'tasks', icon: 'tasks', path: '/tasks' },
       {
         id: 'calls',
         icon: 'calls',
-        children: [{ id: 'callLogs' }, { id: 'callFlows' }, { id: 'callSettings' }],
+        children: [
+          { id: 'callLogs', path: '/calls/logs' },
+          { id: 'callFlows', path: '/calls/flows' },
+          { id: 'callSettings', path: '/calls/settings' },
+        ],
       },
     ],
   },
@@ -37,9 +41,9 @@ export const SIDEBAR_MENU = [
         icon: 'campaigns',
         children: [
           { id: 'allCampaigns', path: '/campaigns' },
-          { id: 'ads' },
-          { id: 'messageTemplates' },
-          { id: 'whatsappForms' },
+          { id: 'ads', path: '/campaigns/ads' },
+          { id: 'messageTemplates', path: '/campaigns/templates' },
+          { id: 'whatsappForms', path: '/campaigns/forms' },
         ],
       },
       {

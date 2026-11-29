@@ -1,0 +1,766 @@
+// =============================================================
+// Message templates (Figma "Campaigns · Message templates")
+// The "omni-assets" part (page frame, list card, table cells, drawer) is
+// shared with WhatsApp forms (Forms.scss builds on it).
+// Compact empty states come from Contacts.scss. Theme tokens only;
+// logical properties for RTL.
+// =============================================================
+
+// =============================================================
+// Page frame + list card (same as Contacts / Calls)
+// =============================================================
+.omni-assets {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  @media (max-width: 767.98px) {
+    padding: 12px 16px 24px;
+  }
+}
+
+.omni-assets__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface);
+
+  &.is-empty {
+    justify-content: center;
+    min-height: 240px;
+  }
+}
+
+// Editor panels – Figma radius 16, padding 20 22, gap 16
+.omni-assets__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+
+  @media (max-width: 575.98px) {
+    padding: 16px;
+  }
+}
+
+.omni-assets__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-assets__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.omni-assets__search {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) 140px;
+  gap: 8px;
+
+  .omni-search-input,
+  .omni-select--field .omni-select__button {
+    height: 36px;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr) 140px;
+    width: 100%;
+  }
+}
+
+.omni-assets__footer {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// ---------- Table ----------
+@media (min-width: 1280px) {
+  .omni-assets-table,
+  .omni-assets-table .omni-table__scroll {
+    overflow: visible;
+  }
+
+  .omni-assets-table thead th:first-child {
+    border-start-start-radius: 12px;
+  }
+
+  .omni-assets-table thead th:last-child {
+    border-start-end-radius: 12px;
+  }
+}
+
+.omni-assets-table {
+  tbody tr {
+    transition: background-color 0.4s ease;
+  }
+
+  // Just submitted / synced (S-07)
+  tbody tr.is-highlighted {
+    background: var(--omni-row-highlight);
+  }
+
+  // "Edit" shows on row hover / keyboard focus (S-05); always on touch screens
+  @media (hover: hover) {
+    .omni-asset-actions__edit {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    tbody tr:hover .omni-asset-actions__edit,
+    tbody tr:focus-within .omni-asset-actions__edit,
+    tbody tr.is-highlighted .omni-asset-actions__edit {
+      opacity: 1;
+    }
+  }
+}
+
+.omni-asset-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover .omni-asset-cell__name {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-asset-cell__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.omni-asset-cell__name {
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-asset-cell__sub {
+  overflow: hidden;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 15px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-asset-cell__value {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+// Megaphone tile – soft grey-blue, navy glyph (same as the task / flow icon)
+.omni-asset-icon.omni-icon-tile {
+  flex-shrink: 0;
+  border-color: var(--omni-border);
+  background: var(--omni-label-neutral-bg);
+  color: var(--omni-text-strong);
+}
+
+.omni-asset-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  > .omni-btn {
+    border-color: var(--omni-border);
+  }
+}
+
+// =============================================================
+// Preview drawer (templates + forms)
+// =============================================================
+.omni-asset-drawer {
+  gap: 14px;
+  padding: 22px 24px;
+}
+
+.omni-asset-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  > .omni-btn {
+    margin-inline-end: -6px;
+  }
+}
+
+.omni-asset-drawer__title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 23px;
+    text-align: start;
+  }
+
+  p {
+    margin: 0;
+    color: var(--omni-text-subtle);
+    font-size: 12px;
+  }
+}
+
+.omni-asset-drawer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--omni-border);
+
+  .omni-btn {
+    --omni-btn-h: 36px;
+    --omni-btn-px: 16px;
+    --omni-btn-fs: 13px;
+    border-radius: 10px;
+  }
+
+  .omni-btn--secondary {
+    border-color: var(--omni-border);
+  }
+}
+
+.omni-asset-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.omni-asset-drawer__phone {
+  align-self: center;
+}
+
+// Category · Language · … – label | value
+.omni-asset-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+
+  > div {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  dt {
+    color: var(--omni-text-muted);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+// "Rejected by Meta · Oct 22" – #FDECEC, radius 10, padding 12 14, gap 4
+.omni-template-rejection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--omni-tone-red-bg);
+
+  p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
+.omni-template-rejection__title {
+  color: var(--omni-tone-red-fg);
+  font-weight: 600;
+}
+
+.omni-template-rejection__text {
+  color: var(--omni-tone-red-fg);
+}
+
+// =============================================================
+// WhatsApp preview (Figma "WhatsApp preview")
+// =============================================================
+.omni-wa-phone {
+  width: 290px;
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--omni-wa-frame);
+}
+
+.omni-wa-phone__screen {
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--omni-wa-chat);
+}
+
+.omni-wa-phone__business {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--omni-wa-screen);
+}
+
+// 30 × 30, #D5A815
+.omni-wa-phone__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--omni-wa-logo);
+  color: var(--omni-wa-logo-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.omni-wa-phone__identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.omni-wa-phone__name {
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.omni-wa-phone__type {
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.omni-wa-phone__chat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 17px 14px;
+}
+
+// 240 wide, radius 10, padding 10 12 8, gap 6
+.omni-wa-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 240px;
+  padding: 10px 12px 8px;
+  border-radius: 10px;
+  background: var(--omni-wa-bubble);
+
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+}
+
+.omni-wa-bubble__header {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.omni-wa-bubble__body {
+  color: var(--omni-text-strong);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.omni-wa-bubble__media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 88px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--omni-wa-chat);
+  color: var(--omni-text-subtle);
+}
+
+.omni-wa-bubble__file {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-wa-bubble__footer,
+.omni-wa-bubble__time {
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+  line-height: 13px;
+}
+
+.omni-wa-bubble__time {
+  align-self: flex-start;
+  opacity: 0.8;
+}
+
+// 240 × 35, radius 10, padding 9 12, blue text
+.omni-wa-bubble__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 240px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--omni-wa-bubble);
+  color: var(--omni-wa-link);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// =============================================================
+// Editor (Figma "Create template (editor)")
+// form card (fill) + preview card (340)
+// =============================================================
+.omni-template-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 16px;
+
+  @media (max-width: 1099.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-template-form {
+  .omni-input {
+    height: 38px;
+  }
+
+  .omni-input.is-invalid {
+    border-color: var(--omni-negative);
+  }
+}
+
+.omni-template-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.omni-template-form__hint {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+// None / Text / Image / Document – 28px, radius 8, padding 6 12, #F5F7FC; navy when on
+.omni-option-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.omni-option-chip {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--omni-wa-option-bg);
+  color: var(--omni-text-strong);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--omni-row-hover);
+  }
+
+  &.is-active {
+    background: var(--omni-primary);
+    color: var(--omni-primary-fg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-template-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--omni-input-border);
+  border-radius: 8px;
+
+  .has-error & {
+    border-color: var(--omni-negative);
+  }
+
+  .omni-btn--secondary {
+    border-color: var(--omni-border);
+  }
+}
+
+.omni-template-upload__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ---------- Body (text + coloured variables) ----------
+.omni-body-editor {
+  border: 1px solid var(--omni-input-border);
+  border-radius: 8px;
+  background: var(--omni-input-bg);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:focus-within {
+    border-color: var(--omni-link);
+    box-shadow: var(--omni-focus-ring);
+  }
+
+  &.is-invalid {
+    border-color: var(--omni-negative);
+  }
+}
+
+.omni-body-editor__area {
+  position: relative;
+}
+
+// Same box for both layers so the text lines up exactly
+.omni-body-editor__mirror,
+.omni-body-editor__input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px 4px;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: normal;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.omni-body-editor__mirror {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  pointer-events: none;
+}
+
+.omni-body-editor__variable {
+  color: var(--omni-link);
+  // "bold" without changing glyph widths – a real bold would move the
+  // caret away from the (invisible) textarea text
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+.omni-body-editor__input {
+  position: relative;
+  height: 46px;
+  outline: 0;
+  resize: vertical;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--omni-text-strong);
+
+  &::placeholder {
+    color: var(--omni-text-subtle);
+  }
+
+  &::selection {
+    background: color-mix(in srgb, var(--omni-link) 25%, transparent);
+    color: transparent;
+  }
+}
+
+.omni-body-editor__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 12px 8px;
+}
+
+.omni-body-editor__add {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--omni-primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-body-editor__count {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- Sample values – #F7F8FA, radius 10, padding 12 14, gap 10 ----------
+.omni-template-samples {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--omni-wa-sample-bg);
+
+  .omni-input {
+    height: 33px;
+    padding: 0 10px;
+    border-color: var(--omni-border);
+    background: var(--omni-surface);
+  }
+}
+
+.omni-template-samples__title {
+  float: inline-start; // legend inside a flex fieldset
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--omni-text-strong);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.omni-template-samples__row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.omni-template-samples__token {
+  color: var(--omni-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+[data-bs-theme='dark'] .omni-template-samples__token,
+[data-bs-theme='dark'] .omni-body-editor__add {
+  color: var(--omni-link);
+}
+
+.omni-template-samples__error {
+  color: var(--omni-negative);
+}
+
+// ---------- Preview card ----------
+.omni-template-preview {
+  position: sticky;
+  top: 16px;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+
+  @media (max-width: 1099.98px) {
+    position: static;
+  }
+}
+
+.omni-template-preview__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}

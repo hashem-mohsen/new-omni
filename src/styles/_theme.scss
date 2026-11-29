@@ -160,6 +160,48 @@
   --omni-platform-tiktok: #{$omni-platform-tiktok};
   --omni-platform-telegram: #{$omni-platform-telegram};
 
+  // Contacts – labels, dark toast, solid danger button, overlays (Figma)
+  --omni-label-amber-bg: #{$omni-label-amber-bg};
+  --omni-label-amber-fg: #{$omni-label-amber-fg};
+  --omni-label-neutral-bg: #{$omni-label-neutral-bg};
+  --omni-label-neutral-fg: #{$omni-label-neutral-fg};
+  --omni-avatar-navy: var(--omni-primary); // contact avatars (#0D2266)
+  --omni-toast-dark-bg: #{$omni-sidebar-bg};
+  --omni-toast-check: #{$omni-toast-check};
+  --omni-toast-muted: rgba(255, 255, 255, 0.65);
+  --omni-danger-solid: #{$omni-danger-solid};
+  --omni-danger-solid-hover: #{$omni-danger-solid-hover};
+  --omni-overlay-shadow: 0 24px 60px #{rgba($omni-shadow-ink, 0.3)}; // modals
+  --omni-drawer-shadow: 0 0 40px #{rgba($omni-shadow-ink, 0.25)};
+
+  // Lead sources – platform tiles (same in both themes) + bar colours
+  --omni-platform-tile-instagram: linear-gradient(135deg, #{$omni-lead-instagram-from}, #{$omni-lead-instagram-to});
+  --omni-platform-tile-facebook: #{$omni-lead-facebook};
+  --omni-platform-tile-tiktok: #{$omni-lead-tiktok};
+  --omni-platform-tile-whatsapp: #{$omni-lead-whatsapp};
+  --omni-platform-tile-other: #{$omni-lead-other};
+  --omni-lead-bar-instagram: #{$omni-lead-instagram-bar};
+  --omni-lead-bar-facebook: #{$omni-lead-facebook-bar};
+  --omni-lead-bar-tiktok: #{$omni-lead-tiktok-bar};
+  --omni-lead-bar-whatsapp: #{$omni-lead-whatsapp};
+  --omni-lead-bar-other: #{$omni-lead-other-bar};
+  --omni-lead-bar-track: #{$omni-lead-bar-track};
+
+  // WhatsApp previews – templates / forms
+  --omni-wa-frame: linear-gradient(180deg, #{rgba($omni-wa-frame-from, 0.5)}, #{rgba($omni-wa-frame-to, 0.5)});
+  --omni-wa-phone: #{$omni-wa-frame-from}; // form preview phone body
+  --omni-wa-screen: #{$omni-white};
+  --omni-wa-chat: #{$omni-wa-chat};
+  --omni-wa-bubble: #{$omni-white};
+  --omni-wa-logo: #{$omni-wa-logo};
+  --omni-wa-logo-text: #{$omni-wa-frame-from};
+  --omni-wa-link: #{$omni-wa-link};
+  --omni-wa-send: #{$omni-wa-send};
+  --omni-wa-field-border: #{$omni-wa-field-border};
+  --omni-wa-sample-bg: #{$omni-wa-sample-bg};
+  --omni-wa-option-bg: #{$omni-wa-option-bg};
+  --omni-row-highlight: #{$omni-wa-highlight};
+
   // Auth screens – always light (AuthLayout forces data-bs-theme="light"),
   // so the dark block below does NOT override these.
   --omni-auth-navy: #{$omni-navy-800}; // headings, primary buttons, links
@@ -259,6 +301,36 @@
   --omni-inbox-panel: #{$omni-inbox-d-panel};
   --omni-inbox-chat: #{$omni-inbox-d-chat};
   --omni-inbox-border: #{$omni-inbox-d-border};
+
+  // Contacts – same roles, dark palette (tone tokens like the rest of the app)
+  --omni-label-amber-bg: var(--omni-tone-amber-bg);
+  --omni-label-amber-fg: var(--omni-tone-amber-fg);
+  --omni-label-neutral-bg: var(--omni-tone-neutral-bg);
+  --omni-label-neutral-fg: var(--omni-tone-neutral-fg);
+  --omni-toast-dark-bg: #{$omni-d-border};
+  --omni-toast-check: #{$omni-d-green};
+  --omni-danger-solid: #{$omni-d-red};
+  --omni-danger-solid-hover: #{$omni-l-red-600};
+  --omni-overlay-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --omni-drawer-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+
+  // Source bar track follows the dark track colour
+  --omni-lead-bar-track: var(--omni-track);
+
+  // WhatsApp previews – WhatsApp dark look
+  --omni-wa-frame: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+  --omni-wa-phone: #000;
+  --omni-wa-screen: #111b21;
+  --omni-wa-chat: #0b141a;
+  --omni-wa-bubble: #202c33;
+  --omni-wa-logo-text: #{$omni-wa-frame-from};
+  --omni-wa-link: #53bdeb;
+  --omni-wa-field-border: #{$omni-d-border};
+  --omni-wa-sample-bg: rgba(255, 255, 255, 0.03);
+  --omni-wa-option-bg: rgba(255, 255, 255, 0.05);
+  --omni-row-highlight: rgba(255, 255, 255, 0.06);
+  // TikTok tile on dark cards needs a lighter navy to stay visible
+  --omni-platform-tile-tiktok: #{$omni-slate-700};
 
   @each $tone in green, blue, pink, indigo, amber, red {
     --omni-tone-#{$tone}-bg: color-mix(

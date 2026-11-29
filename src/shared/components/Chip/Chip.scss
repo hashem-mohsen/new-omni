@@ -68,3 +68,29 @@
     color: var(--omni-text-strong);
   }
 }
+
+// Filled label – Figma "Label / VIP" (#FBF3D6) and "Label / …" (#F1F2F6):
+// hug × 20, radius 6, padding 2 8, no border
+.omni-chip--tone {
+  height: 20px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 500;
+
+  &.omni-chip--lg {
+    height: 22px;
+    font-size: 11px;
+  }
+}
+
+.omni-chip--amber {
+  background: var(--omni-label-amber-bg);
+  color: var(--omni-label-amber-fg);
+}
+
+.omni-chip--neutral {
+  background: var(--omni-label-neutral-bg);
+  color: var(--omni-label-neutral-fg);
+}

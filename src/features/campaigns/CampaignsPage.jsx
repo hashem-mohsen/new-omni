@@ -15,6 +15,8 @@ import SegmentedTabs from '@/shared/components/SegmentedTabs/SegmentedTabs'
 import SearchInput from '@/shared/components/SearchInput/SearchInput'
 import Select from '@/shared/components/Select/Select'
 import Icon from '@/shared/components/Icon/Icon'
+import Pagination from '@/shared/components/Pagination/Pagination'
+import { usePagination } from '@/shared/hooks/usePagination'
 import CampaignTable from './components/CampaignTable'
 import CampaignsEmpty from './components/CampaignsEmpty'
 import { useCampaigns } from './campaignsStore'
@@ -46,6 +48,9 @@ function CampaignsPage() {
       (type === 'all' || campaign.type === type) &&
       campaign.name.toLowerCase().includes(query.trim().toLowerCase()),
   )
+
+  // 10 per page (decision P-02) – the controls show once there are 2+ pages
+  const pager = usePagination(rows, 10, [status, query, type])
 
   const handleDelete = (campaign) => {
     if (window.confirm(t('campaigns.confirmDelete', { name: campaign.name }))) removeCampaign(campaign.id)
@@ -108,10 +113,11 @@ function CampaignsPage() {
               </div>
             </div>
 
-            <CampaignTable rows={rows} onDelete={handleDelete} onDuplicate={handleDuplicate} />
+            <CampaignTable rows={pager.rows} onDelete={handleDelete} onDuplicate={handleDuplicate} />
+            <Pagination page={pager.page} pageCount={pager.pageCount} onChange={pager.setPage} label={t('campaigns.pages')} />
 
             <footer className="omni-campaigns__footer">
-              <span>{t('campaigns.showing', { shown: rows.length, total: campaigns.length })}</span>
+              <span>{t('campaigns.showing', { shown: pager.rows.length, total: campaigns.length })}</span>
               <span className="omni-campaigns__auto">
                 <Icon name="info" size={13} />
                 {t('campaigns.autoStatus')}

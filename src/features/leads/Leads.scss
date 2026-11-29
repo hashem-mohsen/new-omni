@@ -1,0 +1,439 @@
+// =============================================================
+// Lead Sources (Figma "Lead Sources") – KPIs, advertising sources, ads table
+// Theme tokens only; logical properties for RTL.
+// =============================================================
+.omni-leads {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  @media (max-width: 767.98px) {
+    padding: 12px 16px 24px;
+  }
+
+  // Cards: radius 10, soft shadow (Figma 0 0 12 #000 12%)
+  .omni-panel {
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.06);
+  }
+}
+
+// ---------- Header actions ----------
+.omni-leads__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+
+  .omni-topbar__btn,
+  .omni-select--sm .omni-select__button,
+  .omni-btn {
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .omni-select {
+    width: 120px;
+  }
+}
+
+.omni-leads__live {
+  margin-inline-end: 6px;
+}
+
+// Export CSV – blue CTA (Figma #2563EB; amber in dark like other CTAs)
+.omni-btn--primary.omni-leads__export {
+  background: var(--omni-cta-bg);
+  color: var(--omni-cta-text);
+
+  &:hover:not(:disabled) {
+    background: var(--omni-cta-bg);
+    filter: brightness(0.92);
+  }
+}
+
+.omni-leads__refresh.is-spinning .omni-icon {
+  animation: omni-btn-spin 0.8s linear infinite;
+}
+
+.omni-leads__state {
+  padding: 16px;
+}
+
+// ---------- KPI cards (4 → 2 → 1) ----------
+.omni-lead-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-lead-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+
+  // Icon tile: soft blue (#EEF4FF), radius 6
+  .omni-icon-tile {
+    border: 0;
+    border-radius: 6px;
+  }
+}
+
+.omni-lead-kpi__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.omni-lead-kpi__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 500;
+
+  &.is-up {
+    color: var(--omni-positive);
+  }
+
+  &.is-down {
+    color: var(--omni-negative);
+  }
+
+  // "+36" – grey pill
+  &.is-neutral {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--omni-tone-neutral-bg);
+    color: var(--omni-text-muted);
+  }
+}
+
+.omni-lead-kpi__label {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.omni-lead-kpi__value {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
+
+  // "Ramadan Essentials"
+  &.is-text {
+    overflow: hidden;
+    font-size: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.omni-lead-kpi__sub {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// ---------- Advertising sources ----------
+.omni-lead-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.omni-lead-sources__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+}
+
+.omni-lead-sources__total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+
+  strong {
+    color: var(--omni-text-strong);
+    font-size: 17px;
+    font-weight: 700;
+  }
+}
+
+.omni-lead-sources__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Source tile – #FAFBFC, radius 8, padding 10 11
+.omni-lead-source {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  border: 1px solid var(--omni-border);
+  border-radius: 8px;
+  background: var(--omni-subtle-bg);
+}
+
+.omni-lead-source__top,
+.omni-lead-source__numbers {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.omni-lead-source__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--omni-text);
+  font-size: 12px;
+}
+
+.omni-lead-source__delta {
+  color: var(--omni-positive);
+  font-size: 11px;
+
+  &.is-down {
+    color: var(--omni-negative);
+  }
+}
+
+.omni-lead-source__numbers {
+  strong {
+    color: var(--omni-text-strong);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  span {
+    color: var(--omni-text-muted);
+    font-size: 12px;
+  }
+}
+
+.omni-lead-source .omni-progress-bar {
+  height: 3px;
+  background: var(--omni-lead-bar-track);
+}
+
+.omni-lead-source__ads {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// ---------- Advertisement performance ----------
+.omni-lead-ads {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.omni-lead-ads__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 12px;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+}
+
+.omni-lead-ads__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  .omni-search-input {
+    width: 240px;
+  }
+
+  .omni-select {
+    width: 130px;
+  }
+
+  .omni-btn,
+  .omni-search-input,
+  .omni-select__button {
+    height: 34px;
+  }
+
+  @media (max-width: 575.98px) {
+    width: 100%;
+
+    .omni-search-input {
+      flex: 1;
+      width: auto;
+    }
+  }
+}
+
+// Table sits flush in the card; uppercase small headers (Figma)
+.omni-lead-table.omni-table {
+  border-width: 1px 0;
+  border-radius: 0;
+  background: transparent;
+
+  thead th {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  td,
+  th {
+    padding-block: 16px;
+  }
+}
+
+.omni-lead-ads__footer {
+  padding: 12px 16px;
+}
+
+.omni-lead-cell__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.omni-lead-cell__name {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.omni-lead-cell__sub {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-lead-cell__value {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+}
+
+.omni-lead-cell__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--omni-text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.omni-lead-cell__id {
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-lead-cell__customers {
+  color: var(--omni-text-strong);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-lead-cell__share {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 150px;
+
+  > span:first-child {
+    color: var(--omni-text-muted);
+    font-size: 11px;
+  }
+
+  .omni-progress-bar {
+    height: 3px;
+  }
+}
+
+// "Details  Customers" – small blue links (no action yet – L-09)
+.omni-lead-cell__links {
+  display: inline-flex;
+  gap: 10px;
+
+  button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--omni-link);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      border-radius: 4px;
+      outline: 2px solid var(--omni-link);
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Figma: the subtitle wraps to two lines so the actions stay beside the title
+.omni-leads .omni-topbar__heading {
+  flex: 1 1 320px;
+  max-width: 460px;
+}

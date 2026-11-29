@@ -1,0 +1,46 @@
+// Figma "Contact details (drawer)" – 540 × full height, end side
+.omni-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1050; // below <Modal /> (1060) – a modal can open on top
+  display: flex;
+  justify-content: flex-end;
+  background: var(--omni-backdrop);
+}
+
+.omni-drawer__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(var(--omni-drawer-w), 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--omni-surface-solid);
+  box-shadow: var(--omni-drawer-shadow);
+  color: var(--omni-text);
+  font-size: 13px;
+  animation: omni-drawer-in 0.2s ease-out;
+}
+
+@keyframes omni-drawer-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+[dir='rtl'] .omni-drawer__panel {
+  animation-name: omni-drawer-in-rtl;
+}
+
+@keyframes omni-drawer-in-rtl {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omni-drawer__panel {
+    animation: none;
+  }
+}

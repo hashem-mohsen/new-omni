@@ -1,79 +1,75 @@
-// Figma: 28px squares, radius 6, current page navy
+// Figma "Lead Sources" pagination: 28px buttons, radius 6, 1px border,
+// current page solid blue (#2563EB), Previous muted when disabled.
 .omni-pagination {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-
-  // Chevrons follow the reading direction
-  [dir='rtl'] & .omni-btn .omni-icon {
-    transform: scaleX(-1);
-  }
-
-  .omni-btn--sm {
-    --omni-btn-h: 28px;
-    min-width: 28px;
-    padding: 0 6px;
-    border-radius: 6px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  &--compact {
-    justify-content: flex-end;
-  }
+  justify-content: space-between;
+  gap: 8px 12px;
 }
 
 .omni-pagination__summary {
-  margin-inline-end: 4px;
   color: var(--omni-text-subtle);
   font-size: 11px;
   white-space: nowrap;
 }
 
-.omni-pagination__gap {
-  color: var(--omni-text-subtle);
-  font-size: 12px;
-}
-
-// "____ / page" go-to box
-.omni-pagination__jump {
+.omni-pagination__controls {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
+  margin-inline-start: auto;
+}
+
+.omni-pagination__step,
+.omni-pagination__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 28px;
   height: 28px;
-  margin-inline-start: 6px;
   padding: 0 8px;
-  border: 1px solid var(--omni-input-border);
+  border: 1px solid var(--omni-border);
   border-radius: 6px;
-  background: var(--omni-input-bg);
-  color: var(--omni-text-subtle);
-  font-size: 11px;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-muted);
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
 
-  &:focus-within {
-    border-color: var(--omni-link);
-    box-shadow: var(--omni-focus-ring);
-  }
-
-  input {
-    width: 34px;
-    padding: 0;
-    border: 0;
-    outline: 0;
-    background: transparent;
+  &:hover:not(:disabled):not([aria-current='page']) {
+    border-color: var(--omni-text-subtle);
     color: var(--omni-text-strong);
-    font: inherit;
-    text-align: center;
-    -moz-appearance: textfield;
-
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      margin: 0;
-      -webkit-appearance: none;
-    }
-
-    &::placeholder {
-      color: var(--omni-text-subtle);
-    }
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    color: var(--omni-text-subtle);
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.omni-pagination__step {
+  padding: 0 10px;
+}
+
+.omni-pagination__page[aria-current='page'] {
+  border-color: var(--omni-link);
+  background: var(--omni-link);
+  color: var(--omni-on-color);
+  font-weight: 600;
+}
+
+.omni-pagination__gap {
+  padding: 0 2px;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
 }

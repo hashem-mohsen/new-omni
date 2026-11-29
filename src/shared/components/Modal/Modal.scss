@@ -1,4 +1,4 @@
-// Dialog on a blurred backdrop (moved from the inbox's New Conversation modal)
+// Dialog on a dimmed backdrop (the page stays readable behind it – Figma) (moved from the inbox's New Conversation modal)
 .omni-modal {
   position: fixed;
   inset: 0;
@@ -8,7 +8,6 @@
   justify-content: center;
   padding: 16px;
   background: var(--omni-backdrop);
-  backdrop-filter: blur(3px);
 }
 
 .omni-modal__dialog {
@@ -85,4 +84,57 @@
   padding: 12px 16px;
   border-top: 1px solid var(--omni-border);
 
+}
+
+.omni-modal__dialog--lg {
+  --omni-modal-w: 520px;
+}
+
+// variant="plain" – Figma "Modal / Add contact": radius 16, padding 24, gap 16,
+// shadow 0 24 60 #0A1438 30%, no dividers
+.omni-modal__dialog--plain {
+  border-radius: 16px;
+  box-shadow: var(--omni-overlay-shadow);
+
+  .omni-modal__header {
+    padding: 24px 24px 0;
+    border-bottom: 0;
+  }
+
+  .omni-modal__heading {
+    h2 {
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    p {
+      margin-top: 2px;
+      color: var(--omni-text-muted);
+      font-size: 11px;
+      line-height: 16px;
+    }
+  }
+
+  .omni-modal__header > .omni-btn {
+    margin: -4px -6px 0 0;
+    margin-inline: 0 -6px;
+  }
+
+  .omni-modal__body {
+    gap: 14px;
+    padding: 16px 24px;
+  }
+
+  .omni-modal__footer {
+    padding: 4px 24px 24px;
+    border-top: 0;
+  }
+
+  // Figma "Button / Primary · Secondary" in dialogs: 36px, radius 10, padding-x 16
+  .omni-modal__footer .omni-btn {
+    --omni-btn-h: 36px;
+    --omni-btn-px: 16px;
+    --omni-btn-fs: 13px;
+    border-radius: 10px;
+  }
 }

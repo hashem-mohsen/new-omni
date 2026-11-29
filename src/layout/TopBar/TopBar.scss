@@ -49,6 +49,23 @@
   }
 }
 
+// Current plan ("💎 Growth plan") – gold pill, first item of the tools group
+.omni-topbar__plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  margin-inline: 2px 6px;
+  padding: 0 10px;
+  border: 1px solid var(--omni-tone-amber-border);
+  border-radius: 999px;
+  background: var(--omni-label-amber-bg);
+  color: var(--omni-label-amber-fg);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 // Thin vertical line between the buttons
 .omni-topbar__divider {
   flex-shrink: 0;

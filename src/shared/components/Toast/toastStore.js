@@ -3,6 +3,11 @@
 //   const toast = useToast()
 //   toast('Invite sent to mona.adel@gmail.com')            // success (green)
 //   toast('Channel deleted', { tone: 'neutral' })
+//   toast('Contact added', {                                // title + text + button
+//     tone: 'dark',                                         // navy card, green ✓
+//     description: 'Karim Adel was added and assigned to Amina Khalil.',
+//     action: { label: 'View contact', onClick: () => … },
+//   })
 // <ToastProvider> (ToastProvider.jsx) wraps the app once (App.jsx).
 // =============================================================
 import { createContext, useContext } from 'react'

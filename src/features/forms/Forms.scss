@@ -1,0 +1,602 @@
+// =============================================================
+// WhatsApp forms (Figma "Campaigns · WhatsApp forms")
+// Builds on the shared "omni-assets" styles in Templates.scss (page frame,
+// list card, table cells, drawer). Theme tokens only; logical properties.
+// =============================================================
+
+// =============================================================
+// Builder – "Add a field" · form · preview (300)
+// =============================================================
+.omni-form-builder {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 16px;
+
+  @media (max-width: 1299.98px) {
+    grid-template-columns: 170px minmax(0, 1fr);
+
+    .omni-form-builder__preview {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-form-builder__types {
+  gap: 10px;
+  padding: 14px;
+}
+
+.omni-form-builder__heading {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.omni-form-builder__type-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 767.98px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+// "+ Short text" – #F5F7FC, radius 8, 30px
+.omni-form-builder__type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--omni-wa-option-bg);
+  color: var(--omni-text-strong);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--omni-row-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-form-builder__main {
+  .omni-input {
+    height: 38px;
+  }
+}
+
+.omni-form-builder__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.omni-form-builder__field-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// "+ Add field" – dashed, full width
+.omni-form-builder__add {
+  display: block;
+  width: 100%;
+
+  > .omni-menu__trigger {
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 38px;
+    border: 1px dashed var(--omni-input-border);
+    border-radius: 10px;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+
+    &:hover {
+      background: var(--omni-row-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--omni-link);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.omni-form-builder__submit .omni-input {
+  width: min(100%, 180px);
+}
+
+.omni-form-builder__preview {
+  position: sticky;
+  top: 16px;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+
+  @media (max-width: 1299.98px) {
+    position: static;
+  }
+}
+
+.omni-form-builder__note {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+// =============================================================
+// Field card – radius 10, border; red when invalid
+// =============================================================
+.omni-field-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--omni-border);
+  border-radius: 10px;
+  background: var(--omni-surface);
+  transition:
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+
+  &.has-error {
+    border-color: var(--omni-negative);
+  }
+
+  &.is-dragging {
+    opacity: 0.5;
+  }
+
+  &.is-drop-target {
+    border-color: var(--omni-link);
+    box-shadow: var(--omni-focus-ring);
+  }
+}
+
+.omni-field-card__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 12px 8px 6px;
+}
+
+.omni-field-card__handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--omni-text-subtle);
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:hover {
+    background: var(--omni-row-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 1px;
+  }
+}
+
+.omni-field-card__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.omni-field-card__label {
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &.is-untitled {
+    color: var(--omni-text-subtle);
+  }
+}
+
+.omni-field-card__type {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-field-card__error {
+  color: var(--omni-negative);
+  font-size: 11px;
+}
+
+.omni-field-card__required {
+  flex-shrink: 0;
+
+  .omni-switch__label {
+    color: var(--omni-text-muted);
+    font-size: 11px;
+    font-weight: 400;
+  }
+}
+
+.omni-field-card__edit,
+.omni-field-card__link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--omni-primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+[data-bs-theme='dark'] .omni-field-card__edit,
+[data-bs-theme='dark'] .omni-field-card__link:not(.is-danger) {
+  color: var(--omni-link);
+}
+
+.omni-field-card__link.is-danger {
+  color: var(--omni-tone-red-fg);
+}
+
+.omni-field-card__settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--omni-border);
+
+  .omni-input {
+    height: 34px;
+  }
+}
+
+.omni-field-card__options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+
+  > .omni-field__label {
+    margin-bottom: 2px;
+  }
+
+  &.has-error .omni-input {
+    border-color: var(--omni-negative);
+  }
+}
+
+.omni-field-card__option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: min(100%, 320px);
+
+  .omni-input {
+    flex: 1;
+  }
+}
+
+.omni-field-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  .omni-btn--secondary {
+    border-color: var(--omni-border);
+  }
+}
+
+// =============================================================
+// "Preview in WhatsApp" phone – navy body, radius 26, padding 7
+// =============================================================
+.omni-form-phone {
+  width: 266px;
+  max-width: 100%;
+  padding: 7px;
+  border-radius: 26px;
+  background: var(--omni-wa-phone);
+}
+
+.omni-form-phone__screen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border-radius: 20px;
+  background: var(--omni-wa-screen);
+}
+
+.omni-form-phone__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--omni-text-muted);
+}
+
+.omni-form-phone__title {
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-form-phone__empty {
+  margin: 6px 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  text-align: center;
+}
+
+.omni-form-phone__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.omni-form-phone__label {
+  color: var(--omni-text);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+// 34px, radius 8, border #D7DBE8, padding 8 10
+.omni-form-phone__box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 34px;
+  padding: 8px 10px;
+  border: 1px solid var(--omni-wa-field-border);
+  border-radius: 8px;
+  color: var(--omni-text-subtle);
+
+  &.is-long {
+    align-items: flex-start;
+    min-height: 52px;
+  }
+}
+
+.omni-form-phone__placeholder {
+  overflow: hidden;
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-form-phone__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.omni-form-phone__choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--omni-text);
+  font-size: 11.5px;
+}
+
+.omni-form-phone__radio {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--omni-wa-field-border);
+  border-radius: 50%;
+}
+
+// "Send details" – #1DAA61, radius 999, 36px
+.omni-form-phone__send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin-top: 2px;
+  padding: 10px;
+  border-radius: 999px;
+  background: var(--omni-wa-send);
+  color: var(--omni-on-color);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// =============================================================
+// Syncing with Meta dialog
+// =============================================================
+.omni-modal__dialog.omni-sync-dialog {
+  --omni-modal-w: 400px;
+
+  .omni-modal__header {
+    padding: 22px 24px 0;
+  }
+
+  // Green WhatsApp mark instead of the tinted badge
+  .omni-modal__badge {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    background: transparent;
+    color: var(--omni-wa-send);
+
+    .omni-icon {
+      --omni-icon-size: 24px !important;
+    }
+  }
+
+  .omni-modal__heading h2 {
+    font-size: 15px;
+  }
+
+  .omni-modal__heading p {
+    font-size: 11px;
+  }
+
+  .omni-modal__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 24px 22px;
+  }
+}
+
+.omni-sync-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omni-sync-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+
+  &.is-pending {
+    color: var(--omni-text-subtle);
+    font-weight: 400;
+  }
+}
+
+.omni-sync-step__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--omni-subtle-bg);
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  line-height: 1;
+
+  .is-done & {
+    background: var(--omni-tone-green-bg);
+    color: var(--omni-tone-green-fg);
+  }
+
+  .is-active & {
+    background: var(--omni-tone-indigo-bg);
+    color: var(--omni-tone-indigo-fg);
+  }
+}
+
+.omni-sync-dialog__bar.omni-progress-bar {
+  height: 4px;
+  --omni-progress-fill: var(--omni-primary);
+
+  > span {
+    transition: width 0.8s ease;
+  }
+}
+
+.omni-sync-dialog__note {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  line-height: 17px;
+}
+
+// =============================================================
+// Submissions
+// =============================================================
+.omni-submission-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.omni-submission-value {
+  display: block;
+  max-width: 220px;
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+.omni-submission-chat {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--omni-primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+[data-bs-theme='dark'] .omni-submission-chat {
+  color: var(--omni-link);
+}

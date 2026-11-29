@@ -1,0 +1,413 @@
+// =============================================================
+// Tasks – list and task dialog (Figma "Tasks")
+// The agent cell, unassigned circle and compact empty states come from
+// Contacts.scss (imported by TasksPage); buttons, tables, pills, dialogs…
+// from src/shared/components. Theme tokens only; logical properties for RTL.
+// =============================================================
+
+// =============================================================
+// Page: <TopBar /> + one card holding the list
+// =============================================================
+.omni-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  @media (max-width: 767.98px) {
+    padding: 12px 16px 24px;
+  }
+}
+
+.omni-tasks__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface);
+
+  // "No tasks yet" – content centred in a tall card
+  &.is-empty {
+    justify-content: center;
+    min-height: 425px;
+  }
+}
+
+.omni-tasks__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.omni-tasks__search {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) 132px;
+  gap: 8px;
+
+  .omni-search-input,
+  .omni-select--field .omni-select__button {
+    height: 36px;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr) 132px;
+    width: 100%;
+  }
+}
+
+.omni-tasks__footer {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// ---------- Table ----------
+// Wide screens: row menus may overflow the table instead of being clipped
+@media (min-width: 1280px) {
+  .omni-tasks-table,
+  .omni-tasks-table .omni-table__scroll {
+    overflow: visible;
+  }
+
+  .omni-tasks-table thead th:first-child {
+    border-start-start-radius: 12px;
+  }
+
+  .omni-tasks-table thead th:last-child {
+    border-start-end-radius: 12px;
+  }
+}
+
+// Icon + title + source – opens the read-only view
+.omni-task-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  // Figma task icon: soft grey-blue tile, navy glyph
+  .omni-icon-tile {
+    border-color: var(--omni-border);
+    background: var(--omni-label-neutral-bg);
+    color: var(--omni-text-strong);
+  }
+
+  &:hover .omni-task-cell__title {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-task-cell__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.omni-task-cell__title {
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  // Completed – struck through and muted (Figma "Marked as completed")
+  &.is-done {
+    color: var(--omni-text-subtle);
+    text-decoration: line-through;
+  }
+}
+
+.omni-task-cell__sub {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.omni-task-cell__value {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+// =============================================================
+// Task dialog (Figma inputs: 40px, radius 10)
+// =============================================================
+.omni-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  .omni-input,
+  .omni-textarea,
+  .omni-select--field .omni-select__button {
+    border-color: var(--omni-border);
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .omni-textarea {
+    min-height: 60px;
+  }
+
+  .omni-select--field .omni-select__button {
+    padding-inline: 12px;
+  }
+
+  .omni-field__label {
+    font-weight: 500;
+  }
+
+  .has-error .omni-input,
+  .has-error .omni-select__button {
+    border-color: var(--omni-negative);
+  }
+}
+
+.omni-task-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  @media (max-width: 479.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Red "!" inside an invalid field (Figma)
+.omni-task-form__alert {
+  color: var(--omni-negative);
+}
+
+// =============================================================
+// Task details drawer (Figma "Task details (drawer)")
+// =============================================================
+.omni-task-drawer {
+  gap: 16px;
+  padding: 24px;
+}
+
+.omni-task-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  > .omni-btn {
+    margin-inline-end: -6px;
+  }
+}
+
+.omni-task-drawer__heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 23px;
+  }
+}
+
+// Figma buttons: 36px, radius 10, padding-x 16; ⋮ is a bordered 30px button
+.omni-task-drawer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--omni-border);
+
+  .omni-btn {
+    --omni-btn-h: 36px;
+    --omni-btn-px: 16px;
+    --omni-btn-fs: 13px;
+    border-radius: 10px;
+  }
+
+  .omni-btn--secondary {
+    border-color: var(--omni-border);
+  }
+
+  .omni-task-drawer__more > .omni-btn {
+    width: 30px;
+    border-color: var(--omni-border);
+    background: var(--omni-surface-solid);
+    color: var(--omni-text-strong);
+  }
+}
+
+.omni-task-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.omni-btn--link.omni-task-drawer__link {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+// Assigned to · Due · Created
+.omni-task-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+
+  > div {
+    display: grid;
+    grid-template-columns: 94px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  dt {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+// Contact card – soft fill, radius 10
+.omni-task-contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--omni-page-bg);
+}
+
+.omni-task-contact__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.omni-task-contact__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.omni-task-contact__sub {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// "Note · Internal" – soft yellow with an amber border
+.omni-task-note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--omni-tone-amber-border);
+  border-radius: 10px;
+  background: var(--omni-banner-bg);
+
+  p {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    line-height: 17px;
+  }
+}
+
+.omni-task-note__label {
+  color: var(--omni-label-amber-fg);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+// Activity – dot + text + time, oldest first
+.omni-task-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  h3 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-inline-start: 16px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      inset-inline-start: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--omni-primary);
+    }
+  }
+}
+
+.omni-task-activity__text {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.omni-task-activity__time {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}

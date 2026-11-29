@@ -192,7 +192,6 @@ function CustomerPickerModal({ account, agents, pick, vipIds, onClose, onSave })
           </div>
 
           <Pagination
-            variant="compact"
             page={current}
             pageCount={pageCount}
             onChange={setPage}

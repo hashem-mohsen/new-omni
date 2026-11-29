@@ -5,7 +5,8 @@
 //   <Button icon="eye" size="sm">View</Button>                 (secondary = outlined)
 //   <Button variant="ghost" icon="more" iconOnly label="More actions" />
 //   <Button iconEnd="arrow-right">Continue</Button>
-// variant: primary | secondary | ghost | danger | link (text only, no box)
+// variant: primary | secondary | ghost | danger (outlined, red on hover)
+//          | destructive (solid red – confirm a delete) | link (text only, no box)
 // size:    sm 30px | md 34px | lg 40px | xl 44px | 2xl 54px
 //          (Figma: 40 header, 44 empty state, 54 auth screens)
 //   <Button variant="primary" size="2xl" pill loading={saving}>Sign in</Button>

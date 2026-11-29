@@ -3,13 +3,25 @@
 //   <Chip>VIP</Chip>                                         static tag
 //   <Chip onRemove={…} removeLabel="Remove Orders">Orders</Chip>   with ✕
 //   <Chip variant="pill" icon="tag" onClick={…}>Black Friday</Chip> (button, 32px round)
+//   <Chip tone="amber">VIP</Chip>                           filled label, no border
 // variant: tag (22px, radius 6) | pill (32px, radius 16 – Figma template chips)
+// tone:    amber | neutral → Figma "Label/*": filled, borderless, 20px
+//          (size="lg" → 22px, contact details)
 // =============================================================
 import Icon from '@/shared/components/Icon/Icon'
 import './Chip.scss'
 
-function Chip({ variant = 'tag', icon, leading, onClick, onRemove, removeLabel, className = '', children }) {
-  const classes = `omni-chip omni-chip--${variant} ${onClick ? 'is-button' : ''} ${className}`
+function Chip({ variant = 'tag', tone, size, icon, leading, onClick, onRemove, removeLabel, className = '', children }) {
+  const classes = [
+    'omni-chip',
+    `omni-chip--${variant}`,
+    tone && `omni-chip--tone omni-chip--${tone}`,
+    size && `omni-chip--${size}`,
+    onClick && 'is-button',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
   const content = (
     <>
       {leading}

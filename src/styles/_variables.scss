@@ -76,6 +76,41 @@ $omni-d-green: #51ba8a;
 $omni-d-red: #d46c72;
 $omni-d-purple: #9b80e5;
 
+// ---------- Contacts (Figma) ----------
+$omni-label-amber-bg: #fbf3d6; // "VIP" label, plan pill
+$omni-label-amber-fg: #8a6a0a;
+$omni-label-neutral-bg: #f1f2f6; // other labels ("Interested Customer")
+$omni-label-neutral-fg: #4a5578;
+$omni-toast-check: #1f8f5a; // ✓ circle in the dark toast
+$omni-danger-solid: #b42318; // "Delete contact" button
+$omni-danger-solid-hover: #912018;
+$omni-shadow-ink: #0a1438; // modal / drawer shadow colour
+
+// ---------- Lead sources (Figma) – platform tiles + bars ----------
+$omni-lead-instagram-from: #8d45c5;
+$omni-lead-instagram-to: #e85c6f;
+$omni-lead-instagram-bar: #8b63d6;
+$omni-lead-facebook: #3b72e8;
+$omni-lead-tiktok: #1e2738;
+$omni-lead-tiktok-bar: #e85a7c;
+$omni-lead-whatsapp: #26a86a;
+$omni-lead-other: #58657b;
+$omni-lead-facebook-bar: #3975ea;
+$omni-lead-other-bar: #738199;
+$omni-lead-bar-track: #e9edf3; // empty part of the source bars
+
+// WhatsApp previews (Figma "Message templates" / "WhatsApp forms")
+$omni-wa-frame-from: #0b1538;
+$omni-wa-frame-to: #1f3b9e;
+$omni-wa-chat: #efeae2; // chat wallpaper
+$omni-wa-logo: #d5a815; // business logo circle
+$omni-wa-link: #1c6dd0; // "↗ Track order"
+$omni-wa-send: #1daa61; // form "Send details"
+$omni-wa-field-border: #d7dbe8;
+$omni-wa-sample-bg: #f7f8fa; // "Sample values" box
+$omni-wa-option-bg: #f5f7fc; // None / Text / Image / Document
+$omni-wa-highlight: #f2f5ff; // row that was just added
+
 // ---------- Avatar colors (team list – same in both themes) ----------
 $omni-avatar-purple: #7857d8;
 $omni-avatar-teal: #247b9d;

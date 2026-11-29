@@ -35,6 +35,75 @@
   &--danger {
     --omni-toast-bg: var(--omni-negative);
   }
+  &--dark {
+    --omni-toast-bg: var(--omni-toast-dark-bg);
+  }
+}
+
+// Title + description (+ action) – Figma "Toast / Contact added":
+// radius 12, padding 12 16 12 14, gap 10, ✓ 22px green circle
+.omni-toast--rich {
+  gap: 10px;
+  max-width: min(480px, calc(100vw - 32px));
+  padding-block: 12px;
+  padding-inline: 14px 16px;
+  border-radius: 12px;
+  font-weight: 400;
+
+  .omni-toast__icon {
+    width: 22px;
+    height: 22px;
+    background: var(--omni-toast-check);
+  }
+}
+
+.omni-toast--dark .omni-toast__icon {
+  background: var(--omni-toast-check);
+}
+
+.omni-toast__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.omni-toast__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.omni-toast__description {
+  color: var(--omni-toast-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+// "View contact" – 30px, radius 8, 1px white 20% border
+.omni-toast__action {
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--omni-on-color);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-on-color);
+    outline-offset: 2px;
+  }
 }
 
 .omni-toast__icon {

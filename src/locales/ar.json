@@ -5,12 +5,9 @@
   "common": {
     "close": "إغلاق",
     "pagination": {
-      "summary": "{{page}} من {{count}}",
-      "previous": "الصفحة السابقة",
-      "next": "الصفحة التالية",
-      "page": "صفحة {{page}}",
-      "goTo": "اذهب إلى صفحة",
-      "perPage": "/ صفحة"
+      "previous": "السابق",
+      "next": "التالي",
+      "page": "صفحة {{page}}"
     },
     "showPassword": "إظهار كلمة المرور",
     "hidePassword": "إخفاء كلمة المرور",
@@ -86,7 +83,8 @@
       "last_few": "آخر {{count}} أيام",
       "last_many": "آخر {{count}} يومًا",
       "last_other": "آخر {{count}} يوم"
-    }
+    },
+    "plan": "باقة {{name}}"
   },
   "dashboard": {
     "title": "نظرة عامة",
@@ -612,7 +610,8 @@
         "uncovered_other": "{{count}} حساب بدون موظف",
         "optional": "اختياري — يمكنك إصلاحه لاحقًا من صفحة الحملة."
       }
-    }
+    },
+    "pages": "صفحات الحملات"
   },
   "theme": {
     "switchTo": {
@@ -944,6 +943,1062 @@
       "titleTop": "تم تحديث",
       "titleHighlight": "كلمة المرور.",
       "subtitle": "تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة."
+    }
+  },
+  "contacts": {
+    "title": "جهات الاتصال",
+    "subtitle": "كل عملائك من كل القنوات — مع التصنيفات والمسؤول والسجل في مكان واحد.",
+    "loading": "جارٍ تحميل جهات الاتصال…",
+    "loadError": "تعذّر تحميل جهات الاتصال",
+    "retry": "إعادة المحاولة",
+    "filterBy": "تصفية جهات الاتصال",
+    "tabs": {
+      "all": "الكل",
+      "vip": "VIP",
+      "followup": "تحتاج متابعة",
+      "unassigned": "غير معيّنة"
+    },
+    "search": "ابحث بالاسم أو رقم الهاتف...",
+    "channelFilter": "القناة",
+    "allChannels": "كل القنوات",
+    "platforms": {
+      "whatsapp": "واتساب",
+      "instagram": "إنستجرام",
+      "messenger": "ماسنجر",
+      "telegram": "تيليجرام"
+    },
+    "platformUser": "مستخدم {{platform}}",
+    "unassigned": "غير معيّن",
+    "openCount_zero": "{{count}} مفتوحة",
+    "openCount_one": "{{count}} مفتوحة",
+    "openCount_two": "{{count}} مفتوحة",
+    "openCount_few": "{{count}} مفتوحة",
+    "openCount_many": "{{count}} مفتوحة",
+    "openCount_other": "{{count}} مفتوحة",
+    "table": {
+      "contact": "جهة الاتصال",
+      "channel": "القناة",
+      "labels": "التصنيفات",
+      "agent": "الموظف المسؤول",
+      "lastInteraction": "آخر تفاعل",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "view": "عرض جهة الاتصال",
+      "openConversation": "فتح المحادثة",
+      "edit": "تعديل جهة الاتصال",
+      "assign": "تعيين موظف",
+      "addLabel": "إضافة تصنيف",
+      "createTask": "إنشاء مهمة",
+      "delete": "حذف جهة الاتصال",
+      "more": "إجراءات أخرى لـ {{name}}"
+    },
+    "time": {
+      "now": "الآن",
+      "minutes_zero": "منذ {{count}} دقيقة",
+      "minutes_one": "منذ دقيقة",
+      "minutes_two": "منذ دقيقتين",
+      "minutes_few": "منذ {{count}} دقائق",
+      "minutes_many": "منذ {{count}} دقيقة",
+      "minutes_other": "منذ {{count}} دقيقة",
+      "hours_zero": "منذ {{count}} ساعة",
+      "hours_one": "منذ ساعة",
+      "hours_two": "منذ ساعتين",
+      "hours_few": "منذ {{count}} ساعات",
+      "hours_many": "منذ {{count}} ساعة",
+      "hours_other": "منذ {{count}} ساعة",
+      "today": "اليوم",
+      "yesterday": "أمس",
+      "todayAt": "اليوم، {{time}}"
+    },
+    "showing": "عرض {{from}}–{{to}} من {{total}} جهة اتصال",
+    "results_zero": "{{count}} نتيجة",
+    "results_one": "نتيجة واحدة",
+    "results_two": "نتيجتان",
+    "results_few": "{{count}} نتائج",
+    "results_many": "{{count}} نتيجة",
+    "results_other": "{{count}} نتيجة",
+    "emptyFiltered": "لا توجد جهات اتصال تطابق عوامل التصفية.",
+    "deleted": "تم حذف {{name}}",
+    "empty": {
+      "title": "لا توجد جهات اتصال بعد",
+      "description": "تُنشأ جهات الاتصال تلقائيًا عندما يراسلك العملاء على قناة متصلة. ويمكنك أيضًا إضافتها يدويًا.",
+      "connect": "ربط قناة"
+    },
+    "noResults": {
+      "title": "لا توجد جهات اتصال تطابق «{{query}}»",
+      "description": "تحقّق من الإملاء أو ابحث برقم الهاتف بدلًا من ذلك.",
+      "clear": "مسح البحث"
+    },
+    "add": {
+      "title": "إضافة جهة اتصال",
+      "subtitle": "أضف عميلًا يدويًا. جهات الاتصال من القنوات المتصلة تُضاف تلقائيًا.",
+      "submit": "إضافة جهة اتصال",
+      "toastTitle": "تمت إضافة جهة الاتصال",
+      "toastAssigned": "تمت إضافة {{name}} وتعيينه إلى {{agent}}.",
+      "toastAdded": "تمت إضافة {{name}}."
+    },
+    "edit": {
+      "title": "تعديل جهة الاتصال",
+      "subtitle": "التغييرات تظهر لكل أعضاء فريقك.",
+      "submit": "حفظ التغييرات",
+      "saved": "تم حفظ التغييرات"
+    },
+    "delete": {
+      "title": "حذف {{name}}؟",
+      "description": "سيؤدي هذا إلى حذف جهة الاتصال نهائيًا مع تصنيفاتها وملاحظاتها ومهامها. لا يمكن التراجع عن ذلك."
+    },
+    "form": {
+      "firstName": "الاسم الأول",
+      "lastName": "اسم العائلة",
+      "phone": "رقم الهاتف",
+      "phoneHint": "استخدم الرقم الذي يراسلك منه العميل.",
+      "email": "البريد الإلكتروني",
+      "optional": "(اختياري)",
+      "channel": "القناة",
+      "channelHint": "القناة التي ستبدأ منها المحادثات الجديدة مع جهة الاتصال.",
+      "labels": "التصنيفات",
+      "labelsPlaceholder": "اختر التصنيفات",
+      "agent": "الموظف المسؤول",
+      "vipHint": "جهات اتصال VIP تُوجَّه دائمًا إلى الموظف المسؤول عنها.",
+      "note": "ملاحظة داخلية",
+      "noteHint": "الملاحظات يراها فريقك فقط، ولا تُرسل إلى العميل أبدًا.",
+      "errors": {
+        "firstName": {
+          "required": "أدخل الاسم الأول."
+        },
+        "lastName": {
+          "required": "أدخل اسم العائلة."
+        },
+        "phone": {
+          "required": "أدخل رقم الهاتف.",
+          "invalid": "أدخل رقم هاتف صحيحًا."
+        },
+        "email": {
+          "invalid": "أدخل بريدًا إلكترونيًا صحيحًا."
+        },
+        "duplicate": "توجد جهة اتصال بهذا الرقم بالفعل — {{name}}."
+      }
+    },
+    "drawer": {
+      "edit": "تعديل",
+      "more": "إجراءات أخرى",
+      "tabs": {
+        "label": "تفاصيل جهة الاتصال",
+        "overview": "نظرة عامة",
+        "conversations": "المحادثات {{count}}",
+        "tasks": "المهام {{count}}",
+        "notes": "الملاحظات {{count}}"
+      },
+      "fields": {
+        "phone": "الهاتف",
+        "channel": "القناة",
+        "agent": "الموظف المسؤول",
+        "created": "تاريخ الإنشاء",
+        "last": "آخر تفاعل",
+        "labels": "التصنيفات"
+      },
+      "add": "إضافة",
+      "notes": "ملاحظات داخلية",
+      "addNote": "إضافة ملاحظة",
+      "notePlaceholder": "اكتب ملاحظة لفريقك…",
+      "saveNote": "حفظ الملاحظة",
+      "internal": "داخلية",
+      "openTasks": "المهام المفتوحة",
+      "recentConversations": "أحدث المحادثات",
+      "viewAll": "عرض الكل",
+      "dueToday": "مستحقة اليوم، {{time}}",
+      "due": "مستحقة {{date}}",
+      "routedTo": "موجّهة إلى {{name}}",
+      "noNotes": "لا توجد ملاحظات بعد.",
+      "noTasks": "لا توجد مهام مفتوحة.",
+      "noConversations": "لا توجد محادثات بعد."
+    },
+    "pages": "صفحات جهات الاتصال"
+  },
+  "tasks": {
+    "title": "المهام",
+    "subtitle": "متابعات مُسندة لفريقك، ومرتبطة بالعميل الذي تخصّه.",
+    "loading": "جارٍ تحميل المهام…",
+    "loadError": "تعذّر تحميل المهام",
+    "retry": "إعادة المحاولة",
+    "filterBy": "تصفية المهام",
+    "tabs": {
+      "all": "الكل",
+      "open": "مفتوحة",
+      "dueToday": "مستحقة اليوم",
+      "overdue": "متأخرة",
+      "completed": "مكتملة"
+    },
+    "search": "ابحث في المهام...",
+    "agentFilter": "الموظف",
+    "allAgents": "كل الموظفين",
+    "assignedToMe": "المُسندة إليّ",
+    "unassigned": "غير معيّنة",
+    "openCount_zero": "{{count}} مفتوحة",
+    "openCount_one": "{{count}} مفتوحة",
+    "openCount_two": "{{count}} مفتوحة",
+    "openCount_few": "{{count}} مفتوحة",
+    "openCount_many": "{{count}} مفتوحة",
+    "openCount_other": "{{count}} مفتوحة",
+    "table": {
+      "task": "المهمة",
+      "contact": "جهة الاتصال",
+      "agent": "مُسندة إلى",
+      "due": "الاستحقاق",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "view": "عرض المهمة",
+      "edit": "تعديل المهمة",
+      "markDone": "تحديد كمكتملة",
+      "markOpen": "تحديد كمفتوحة",
+      "reassign": "إعادة الإسناد",
+      "changeDate": "تغيير تاريخ الاستحقاق",
+      "openConversation": "فتح المحادثة",
+      "delete": "حذف المهمة",
+      "more": "إجراءات أخرى لـ {{title}}"
+    },
+    "source": {
+      "manual": "أُنشئت يدويًا",
+      "conversation": "من محادثة {{platform}}"
+    },
+    "status": {
+      "dueToday": "مستحقة اليوم",
+      "overdue": "متأخرة",
+      "open": "مفتوحة",
+      "completed": "مكتملة"
+    },
+    "showing": "عرض {{from}}–{{to}} من {{total}} مهمة",
+    "results_zero": "{{count}} نتيجة",
+    "results_one": "نتيجة واحدة",
+    "results_two": "نتيجتان",
+    "results_few": "{{count}} نتائج",
+    "results_many": "{{count}} نتيجة",
+    "results_other": "{{count}} نتيجة",
+    "emptyFiltered": "لا توجد مهام تطابق عوامل التصفية.",
+    "deleted": "تم حذف المهمة",
+    "empty": {
+      "title": "لا توجد مهام بعد",
+      "description": "أنشئ مهام متابعة من أي محادثة، أو أضف مهمة هنا وأسندها إلى موظف."
+    },
+    "noResults": {
+      "title": "لا توجد مهام تطابق «{{query}}»",
+      "description": "تحقّق من الإملاء أو ابحث باسم جهة الاتصال بدلًا من ذلك.",
+      "clear": "مسح البحث"
+    },
+    "create": {
+      "title": "إنشاء مهمة",
+      "subtitle": "أسند متابعة إلى موظف واربطها بالعميل.",
+      "submit": "إنشاء مهمة",
+      "toastTitle": "تم إنشاء المهمة",
+      "toastAssigned": "مُسندة إلى {{agent}} · مستحقة {{due}}",
+      "toastDue": "مستحقة {{due}}"
+    },
+    "edit": {
+      "title": "تعديل المهمة",
+      "subtitle": "سيتم إشعار الموظف المسؤول بالتغييرات.",
+      "submit": "حفظ التغييرات",
+      "saved": "تم حفظ التغييرات"
+    },
+    "done": {
+      "toastTitle": "اكتملت المهمة",
+      "undo": "تراجع"
+    },
+    "delete": {
+      "title": "حذف هذه المهمة؟",
+      "description": "سيتم حذف «{{title}}» لدى الجميع. لا يمكن التراجع عن ذلك."
+    },
+    "form": {
+      "title": "عنوان المهمة",
+      "contact": "جهة الاتصال",
+      "contactPlaceholder": "اختر جهة اتصال",
+      "conversation": "المحادثة المرتبطة",
+      "optional": "(اختياري)",
+      "conversationHint": "فتح المهمة ينقل الموظف مباشرة إلى هذه المحادثة.",
+      "noConversation": "بدون محادثة",
+      "agent": "إسناد إلى",
+      "date": "تاريخ الاستحقاق",
+      "time": "الوقت",
+      "note": "ملاحظة",
+      "noteHint": "تظهر لفريقك فقط.",
+      "errors": {
+        "title": {
+          "required": "أضف عنوانًا للمهمة."
+        },
+        "contactId": {
+          "required": "اختر جهة اتصال."
+        },
+        "date": {
+          "required": "اختر تاريخ الاستحقاق.",
+          "past": "لا يمكن أن يكون تاريخ الاستحقاق في الماضي."
+        }
+      }
+    },
+    "drawer": {
+      "edit": "تعديل",
+      "more": "إجراءات أخرى",
+      "fields": {
+        "agent": "مُسندة إلى",
+        "due": "الاستحقاق",
+        "created": "تاريخ الإنشاء"
+      },
+      "createdBy": "{{when}} · بواسطة {{name}}",
+      "viewContact": "عرض جهة الاتصال",
+      "note": "ملاحظة · داخلية",
+      "activityTitle": "النشاط",
+      "activity": {
+        "created": "أنشأ {{name}} المهمة",
+        "createdFrom": "أنشأ {{name}} المهمة من محادثة {{platform}}",
+        "assigned": "أُسندت إلى {{agent}}",
+        "unassigned": "أُلغي الإسناد",
+        "due": "تم تحديد تاريخ الاستحقاق: {{due}}",
+        "completed": "حدّد {{name}} المهمة كمكتملة",
+        "reopened": "أعاد {{name}} فتح المهمة"
+      }
+    },
+    "pages": "صفحات المهام"
+  },
+  "calls": {
+    "title": "المكالمات",
+    "loading": "جارٍ تحميل المكالمات…",
+    "loadError": "تعذّر تحميل المكالمات",
+    "retry": "إعادة المحاولة",
+    "clearSearch": "مسح البحث",
+    "results_zero": "{{count}} نتيجة",
+    "results_one": "نتيجة واحدة",
+    "results_two": "نتيجتان",
+    "results_few": "{{count}} نتائج",
+    "results_many": "{{count}} نتيجة",
+    "results_other": "{{count}} نتيجة",
+    "languages": {
+      "ar": "العربية",
+      "en": "الإنجليزية"
+    },
+    "logs": {
+      "title": "سجل المكالمات",
+      "subtitle": "مكالمات واتساب التي تعامل معها الوكيل الصوتي الذكي، مع البيانات التي جمعها.",
+      "export": "تصدير CSV",
+      "filterBy": "تصفية المكالمات",
+      "tabs": {
+        "all": "الكل",
+        "completed": "مكتملة",
+        "missed": "فائتة",
+        "failed": "فاشلة"
+      },
+      "status": {
+        "completed": "مكتملة",
+        "missed": "فائتة",
+        "failed": "فاشلة"
+      },
+      "search": "ابحث باسم المتصل أو الرقم...",
+      "flowFilter": "مسار المكالمة",
+      "allFlows": "كل مسارات المكالمات",
+      "unknownCaller": "متصل غير معروف",
+      "details": "التفاصيل",
+      "table": {
+        "caller": "المتصل",
+        "flow": "مسار المكالمة",
+        "duration": "المدة",
+        "status": "الحالة",
+        "date": "التاريخ",
+        "actions": "الإجراءات"
+      },
+      "actions": {
+        "view": "عرض تفاصيل المكالمة",
+        "openContact": "فتح جهة الاتصال",
+        "openConversation": "فتح المحادثة",
+        "createTask": "إنشاء مهمة",
+        "copyPhone": "نسخ رقم الهاتف",
+        "more": "إجراءات أخرى لـ {{name}}"
+      },
+      "showing": "عرض {{from}}–{{to}} من {{total}} مكالمة",
+      "emptyFiltered": "لا توجد مكالمات تطابق عوامل التصفية.",
+      "copied": "تم نسخ رقم الهاتف",
+      "copyFailed": "تعذّر نسخ رقم الهاتف",
+      "empty": {
+        "title": "لا توجد مكالمات بعد",
+        "description": "ستظهر المكالمات هنا بعد إعداد الوكيل الصوتي وبدء استقبال مكالمات واتساب.",
+        "action": "إعداد الوكيل الصوتي"
+      },
+      "noResults": {
+        "title": "لا توجد مكالمات تطابق «{{query}}»",
+        "description": "جرّب الرقم كاملًا مع رمز الدولة، أو امسح عوامل التصفية."
+      },
+      "drawer": {
+        "duration": "المدة",
+        "flow": "مسار المكالمة",
+        "number": "الرقم",
+        "collected": "ما جمعه الوكيل الصوتي",
+        "nothingCollected": "لم يتم جمع أي بيانات في هذه المكالمة.",
+        "steps": "خطوات المكالمة"
+      },
+      "csv": {
+        "caller": "المتصل",
+        "phone": "الهاتف",
+        "flow": "مسار المكالمة",
+        "duration": "المدة",
+        "status": "الحالة",
+        "date": "التاريخ"
+      },
+      "pages": "صفحات سجل المكالمات"
+    },
+    "flows": {
+      "title": "مسارات المكالمات",
+      "subtitle": "حدّد ما يقوله الوكيل الصوتي الذكي وما يجمعه من بيانات العميل.",
+      "create": "إنشاء مسار مكالمة",
+      "filterBy": "تصفية مسارات المكالمات",
+      "tabs": {
+        "all": "الكل",
+        "active": "نشطة",
+        "draft": "مسودة"
+      },
+      "status": {
+        "active": "نشط",
+        "draft": "مسودة"
+      },
+      "search": "ابحث في مسارات المكالمات...",
+      "numberFilter": "رقم واتساب",
+      "allNumbers": "كل الأرقام",
+      "noNumber": "بدون رقم",
+      "edit": "تعديل",
+      "table": {
+        "flow": "مسار المكالمة",
+        "steps": "الخطوات",
+        "number": "رقم واتساب",
+        "edited": "آخر تعديل",
+        "status": "الحالة",
+        "actions": "الإجراءات"
+      },
+      "stepCount_zero": "{{count}} خطوة",
+      "stepCount_one": "خطوة واحدة",
+      "stepCount_two": "خطوتان",
+      "stepCount_few": "{{count}} خطوات",
+      "stepCount_many": "{{count}} خطوة",
+      "stepCount_other": "{{count}} خطوة",
+      "by": "بواسطة {{name}}",
+      "collects": "يجمع {{list}}",
+      "collectsNothing": "يشارك معلومات فقط",
+      "and": "و",
+      "actions": {
+        "edit": "تعديل مسار المكالمة",
+        "duplicate": "تكرار",
+        "setDefault": "تعيين كمسار افتراضي",
+        "deactivate": "إيقاف التفعيل",
+        "activate": "تفعيل",
+        "delete": "حذف مسار المكالمة",
+        "more": "إجراءات أخرى لـ {{name}}"
+      },
+      "copySuffix": "(نسخة)",
+      "duplicated": "تم تكرار «{{name}}» كمسودة",
+      "activated": "«{{name}}» نشط الآن",
+      "deactivated": "تم نقل «{{name}}» إلى المسودات",
+      "defaultSet": "«{{name}}» هو مسار المكالمات الافتراضي الآن",
+      "deleted": "تم حذف «{{name}}»",
+      "showing": "عرض {{shown}} من {{total}} مسار",
+      "emptyFiltered": "لا توجد مسارات تطابق عوامل التصفية.",
+      "empty": {
+        "title": "لا توجد مسارات مكالمات بعد",
+        "description": "أنشئ مسارًا لتحديد ما يقوله الوكيل الصوتي الذكي وما يجمعه من بيانات العميل في مكالمة واتساب."
+      },
+      "noResults": {
+        "title": "لا توجد مسارات تطابق «{{query}}»",
+        "description": "تحقّق من الإملاء أو امسح عوامل التصفية."
+      },
+      "delete": {
+        "title": "حذف «{{name}}»؟",
+        "descriptionDraft": "سيتم حذف مسودة المسار. المكالمات التي تمت تحتفظ بسجلاتها في سجل المكالمات.",
+        "description": "سيتم حذف المسار وسيتوقف عن الرد على المكالمات. المكالمات التي تمت تحتفظ بسجلاتها في سجل المكالمات."
+      },
+      "pages": "صفحات مسارات المكالمات"
+    },
+    "editor": {
+      "subtitle": "ما يقوله الوكيل الصوتي الذكي ويجمعه في مكالمة واتساب.",
+      "newTitle": "مسار مكالمة جديد",
+      "untitled": "مسار بدون اسم",
+      "notFound": "مسار المكالمة هذا لم يعد موجودًا.",
+      "name": "اسم المسار",
+      "number": "رقم واتساب",
+      "chooseNumber": "اختر رقمًا",
+      "language": "اللغة",
+      "steps": "الخطوات",
+      "stepDetails": "تفاصيل الخطوة",
+      "addStep": "إضافة خطوة",
+      "types": {
+        "say": "قول",
+        "ask": "سؤال",
+        "end": "إنهاء"
+      },
+      "typesLong": {
+        "say": "قول عبارة",
+        "ask": "طرح سؤال",
+        "end": "إنهاء المكالمة"
+      },
+      "stepHeading": "الخطوة {{n}} · {{type}}",
+      "stepType": "نوع الخطوة",
+      "stepName": "اسم الخطوة",
+      "agentSays": "ما يقوله الوكيل",
+      "saveAs": "حفظ الإجابة باسم",
+      "chooseField": "اختر حقلًا",
+      "saveAsHint": "تُحفظ في سجل المكالمة وفي جهة الاتصال.",
+      "savedAs": "تُحفظ باسم {{field}}",
+      "required": "إجابة مطلوبة",
+      "deleteStep": "حذف الخطوة",
+      "duplicateStep": "تكرار الخطوة",
+      "moveUp": "نقل لأعلى",
+      "moveDown": "نقل لأسفل",
+      "stepMenu": "إجراءات الخطوة {{n}}",
+      "greeting": "الترحيب",
+      "goodbye": "شكرًا لاتصالك. مع السلامة!",
+      "message": "رسالة",
+      "newQuestion": "سؤال جديد",
+      "endCall": "إنهاء المكالمة",
+      "saveDraft": "حفظ كمسودة",
+      "saveChanges": "حفظ التغييرات",
+      "activate": "تفعيل",
+      "saved": "تم حفظ «{{name}}»",
+      "savedDraft": "تم حفظ «{{name}}» كمسودة",
+      "activated": "«{{name}}» نشط الآن",
+      "errors": {
+        "number": "اختر رقم واتساب قبل التفعيل.",
+        "text": "أضف ما يجب أن يقوله الوكيل.",
+        "field": "اختر مكان حفظ الإجابة."
+      },
+      "issues": {
+        "title_zero": "أصلح {{count}} مشكلة للتفعيل: {{list}}.",
+        "title_one": "أصلح مشكلة واحدة للتفعيل: {{list}}.",
+        "title_two": "أصلح مشكلتين للتفعيل: {{list}}.",
+        "title_few": "أصلح {{count}} مشكلات للتفعيل: {{list}}.",
+        "title_many": "أصلح {{count}} مشكلة للتفعيل: {{list}}.",
+        "title_other": "أصلح {{count}} مشكلة للتفعيل: {{list}}.",
+        "number": "اختر رقم واتساب",
+        "steps_zero": "أكمل الخطوات {{steps}}",
+        "steps_one": "أكمل الخطوة {{steps}}",
+        "steps_two": "أكمل الخطوتين {{steps}}",
+        "steps_few": "أكمل الخطوات {{steps}}",
+        "steps_many": "أكمل الخطوات {{steps}}",
+        "steps_other": "أكمل الخطوات {{steps}}"
+      }
+    },
+    "settings": {
+      "title": "إعدادات المكالمات",
+      "subtitle": "اضبط الوكيل الصوتي الذكي الذي يرد على مكالمات واتساب.",
+      "save": "حفظ التغييرات",
+      "voiceAgent": "الوكيل الصوتي",
+      "agentName": "اسم الوكيل",
+      "language": "اللغة",
+      "number": "رقم واتساب",
+      "defaultFlow": "مسار المكالمة الافتراضي",
+      "chooseFlow": "اختر مسار مكالمة",
+      "greeting": "رسالة الترحيب",
+      "collect": "البيانات المطلوب جمعها",
+      "addField": "إضافة حقل",
+      "fieldPlaceholder": "اسم الحقل",
+      "removeField": "إزالة {{name}}",
+      "active": "نشط",
+      "notActivated": "غير مفعّل",
+      "activeText": "يرد على مكالمات واتساب على رقم {{number}}. تظهر سجلات المكالمات في سجل المكالمات.",
+      "inactiveText": "سيبدأ الوكيل في الرد على المكالمات على الرقم المختار بعد التفعيل.",
+      "related": "ذو صلة",
+      "flowsCount": "{{count}} مسارات · {{active}} نشطة",
+      "logsCount_zero": "{{value}} مكالمة هذا الشهر",
+      "logsCount_one": "مكالمة واحدة هذا الشهر",
+      "logsCount_two": "مكالمتان هذا الشهر",
+      "logsCount_few": "{{value}} مكالمات هذا الشهر",
+      "logsCount_many": "{{value}} مكالمة هذا الشهر",
+      "logsCount_other": "{{value}} مكالمة هذا الشهر",
+      "afterActivation": "متاح بعد التفعيل",
+      "savedTitle": "تم حفظ إعدادات الوكيل الصوتي",
+      "savedText": "تُطبَّق التغييرات على مكالمة واتساب الواردة التالية.",
+      "requested": "تم إرسال طلب التفعيل",
+      "errors": {
+        "agentName": "أدخل اسم الوكيل.",
+        "greeting": "أضف رسالة ترحيب."
+      },
+      "inactive": {
+        "title": "مكالمات واتساب الصوتية الذكية غير مفعّلة لمساحة العمل هذه",
+        "text": "بعد التفعيل يمكنك ضبط الوكيل الصوتي من هنا. اللغات وخيارات الاتصال المتاحة تعتمد على التفعيل.",
+        "action": "طلب التفعيل"
+      }
+    }
+  },
+  "leads": {
+    "title": "مصادر العملاء",
+    "subtitle": "تتبّع العملاء الجدد وأداء الإعلانات ومصادر الاستقطاب عبر كل المنصات.",
+    "live": "تتبّع مباشر",
+    "platformFilter": "المنصة",
+    "allPlatforms": "كل المنصات",
+    "refresh": "تحديث",
+    "export": "تصدير CSV",
+    "loading": "جارٍ تحميل مصادر العملاء…",
+    "loadError": "تعذّر تحميل مصادر العملاء",
+    "retry": "إعادة المحاولة",
+    "platforms": {
+      "instagram": "إنستجرام",
+      "facebook": "فيسبوك",
+      "tiktok": "تيك توك",
+      "whatsapp": "واتساب",
+      "other": "أخرى"
+    },
+    "status": {
+      "active": "نشط",
+      "paused": "متوقف"
+    },
+    "kpis": {
+      "label": "ملخص العملاء",
+      "leads": "إجمالي عملاء الإعلانات",
+      "previous": "مقابل {{value}} في الفترة السابقة",
+      "ads": "إجمالي الإعلانات",
+      "adsSplit": "{{active}} نشط · {{paused}} متوقف",
+      "platforms": "المنصات النشطة",
+      "healthy": "كلها سليمة",
+      "platformsSub": "تجلب عملاء الآن",
+      "best": "أفضل إعلان أداءً",
+      "top": "الأعلى {{value}}",
+      "bestSub": "جلب {{value}} عميل"
+    },
+    "sources": {
+      "title": "مصادر الإعلانات",
+      "subtitle": "مساهمة كل منصة في العملاء",
+      "total": "إجمالي العملاء المتتبَّعين",
+      "shareOf": "{{platform}}: {{value}} من العملاء",
+      "ads_zero": "{{value}} إعلان",
+      "ads_one": "إعلان واحد",
+      "ads_two": "إعلانان",
+      "ads_few": "{{value}} إعلانات",
+      "ads_many": "{{value}} إعلانًا",
+      "ads_other": "{{value}} إعلان"
+    },
+    "table": {
+      "title": "أداء الإعلانات",
+      "subtitle_zero": "{{value}} إعلان متتبَّع عبر {{platforms}} منصات",
+      "subtitle_one": "{{value}} إعلان متتبَّع عبر {{platforms}} منصات",
+      "subtitle_two": "{{value}} إعلان متتبَّع عبر {{platforms}} منصات",
+      "subtitle_few": "{{value}} إعلان متتبَّع عبر {{platforms}} منصات",
+      "subtitle_many": "{{value}} إعلان متتبَّع عبر {{platforms}} منصات",
+      "subtitle_other": "{{value}} إعلان متتبَّع عبر {{platforms}} منصات",
+      "search": "ابحث في الإعلانات...",
+      "customers": "العملاء",
+      "sortAsc": "ترتيب حسب العملاء، الأقل أولًا",
+      "sortDesc": "ترتيب حسب العملاء، الأكثر أولًا",
+      "ad": "الإعلان",
+      "platform": "المنصة",
+      "id": "رقم الإعلان",
+      "share": "نسبة التحويل",
+      "last": "آخر عميل",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "details": "التفاصيل",
+      "customersLink": "العملاء",
+      "pages": "صفحات الإعلانات"
+    },
+    "showing": "عرض {{from}}–{{to}} من {{total}} نتيجة",
+    "results_zero": "{{count}} نتيجة",
+    "results_one": "نتيجة واحدة",
+    "results_two": "نتيجتان",
+    "results_few": "{{count}} نتائج",
+    "results_many": "{{count}} نتيجة",
+    "results_other": "{{count}} نتيجة",
+    "emptyFiltered": "لا توجد إعلانات تطابق عوامل التصفية.",
+    "noResults": {
+      "title": "لا توجد إعلانات تطابق «{{query}}»",
+      "description": "جرّب اسم الإعلان أو الحملة أو رقم الإعلان.",
+      "clear": "مسح البحث"
+    },
+    "csv": {
+      "ad": "الإعلان",
+      "campaign": "الحملة",
+      "platform": "المنصة",
+      "id": "رقم الإعلان",
+      "customers": "العملاء",
+      "share": "نسبة التحويل",
+      "last": "آخر عميل",
+      "status": "الحالة"
+    }
+  },
+  "templates": {
+    "title": "قوالب الرسائل",
+    "subtitle": "رسائل واتساب قابلة لإعادة الاستخدام للحملات والتذكيرات والإشعارات — معتمدة من Meta.",
+    "create": "إنشاء قالب",
+    "loading": "جارٍ تحميل قوالب الرسائل…",
+    "loadError": "تعذّر تحميل قوالب الرسائل",
+    "retry": "إعادة المحاولة",
+    "clearSearch": "مسح البحث",
+    "filterBy": "تصفية حسب حالة Meta",
+    "tabs": {
+      "all": "الكل",
+      "approved": "معتمد",
+      "pending": "قيد المراجعة",
+      "rejected": "مرفوض"
+    },
+    "search": "ابحث في القوالب...",
+    "categoryFilter": "الفئة",
+    "allCategories": "كل الفئات",
+    "categories": {
+      "marketing": "تسويق",
+      "utility": "خدمي",
+      "authentication": "مصادقة"
+    },
+    "languages": {
+      "en": "الإنجليزية",
+      "ar": "العربية"
+    },
+    "status": {
+      "approved": "معتمد",
+      "pending": "قيد المراجعة",
+      "rejected": "مرفوض",
+      "draft": "مسودة"
+    },
+    "table": {
+      "template": "القالب",
+      "category": "الفئة",
+      "language": "اللغة",
+      "status": "حالة Meta",
+      "updated": "آخر تحديث",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "preview": "معاينة",
+      "use": "استخدام في حملة",
+      "afterApproval": "بعد الاعتماد",
+      "duplicate": "تكرار",
+      "edit": "تعديل",
+      "editShort": "تعديل",
+      "reReview": "مراجعة جديدة",
+      "delete": "حذف القالب",
+      "more": "إجراءات أخرى لـ {{name}}",
+      "resubmit": "تعديل وإعادة الإرسال"
+    },
+    "results_zero": "لا توجد نتائج",
+    "results_one": "نتيجة واحدة",
+    "results_two": "نتيجتان",
+    "results_few": "{{count}} نتائج",
+    "results_many": "{{count}} نتيجة",
+    "results_other": "{{count}} نتيجة",
+    "showing": "عرض {{from}}–{{to}} من {{total}} قالب",
+    "pages": "صفحات القوالب",
+    "empty": {
+      "title": "لا توجد قوالب رسائل بعد",
+      "description": "أنشئ قالبًا وأرسله إلى Meta للاعتماد. يمكن استخدام القوالب المعتمدة في الحملات والمحادثات.",
+      "action": "إنشاء قالب"
+    },
+    "noResults": {
+      "title": "لا توجد قوالب تطابق «{{query}}»",
+      "description": "جرّب اسم القالب أو كلمات من نص الرسالة."
+    },
+    "emptyFiltered": "لا توجد قوالب تطابق عوامل التصفية.",
+    "deleted": "تم حذف {{name}}",
+    "editApproved": {
+      "title": "تعديل قالب معتمد؟",
+      "description": "سيعود {{name}} إلى حالة «قيد المراجعة» أثناء مراجعة Meta لتعديلاتك، ولن تتمكن الحملات والمسارات التي تستخدمه من إرساله حتى يُعتمد مرة أخرى. لتجنّب ذلك، كرّره وعدّل النسخة.",
+      "confirm": "تعديل على أي حال",
+      "duplicate": "التكرار بدلًا من ذلك"
+    },
+    "delete": {
+      "title": "حذف {{name}}؟",
+      "description": "سيُحذف القالب من OMNI ومن حساب واتساب للأعمال. لن تتمكن الحملات والمسارات التي تستخدمه من إرساله."
+    },
+    "preview": {
+      "title": "المعاينة",
+      "label": "معاينة رسالة واتساب",
+      "business": "حساب أعمال",
+      "emptyBody": "ستظهر رسالتك هنا."
+    },
+    "buttons": {
+      "none": {
+        "option": "بدون",
+        "label": ""
+      },
+      "website": {
+        "option": "زيارة الموقع · تتبّع الطلب",
+        "label": "تتبّع الطلب"
+      },
+      "quickReply": {
+        "option": "رد سريع · نعم، تأكيد",
+        "label": "نعم، تأكيد"
+      },
+      "call": {
+        "option": "الاتصال برقم · اتصل بنا",
+        "label": "اتصل بنا"
+      }
+    },
+    "headerTypes": {
+      "none": "بدون",
+      "text": "نص",
+      "image": "صورة",
+      "document": "مستند"
+    },
+    "drawer": {
+      "category": "الفئة",
+      "language": "اللغة",
+      "account": "حساب واتساب",
+      "usedIn": "مستخدم في",
+      "updated": "آخر تحديث",
+      "submitted": "تاريخ الإرسال",
+      "usedInValue": "{{campaigns}} · {{flows}}",
+      "campaigns_zero": "لا حملات",
+      "campaigns_one": "حملة واحدة",
+      "campaigns_two": "حملتان",
+      "campaigns_few": "{{count}} حملات",
+      "campaigns_many": "{{count}} حملة",
+      "campaigns_other": "{{count}} حملة",
+      "flows_zero": "لا مسارات",
+      "flows_one": "مسار واحد",
+      "flows_two": "مساران",
+      "flows_few": "{{count}} مسارات",
+      "flows_many": "{{count}} مسارًا",
+      "flows_other": "{{count}} مسار",
+      "submittedValue": "{{date}} · بواسطة {{name}}",
+      "rejectedOn": "رفضته Meta · {{date}}"
+    },
+    "editor": {
+      "notFound": "هذا القالب لم يعد موجودًا.",
+      "createTitle": "إنشاء قالب",
+      "editTitle": "تعديل القالب",
+      "subtitle": "أنشئ رسالة واتساب قابلة لإعادة الاستخدام وأرسلها إلى Meta للاعتماد.",
+      "saveDraft": "حفظ كمسودة",
+      "submit": "إرسال للمراجعة",
+      "draftSaved": "تم حفظ {{name}} كمسودة",
+      "submittedTitle": "تم الإرسال إلى Meta للمراجعة",
+      "submittedText": "{{name}} قيد المراجعة. سنُعلمك عندما تعتمده Meta أو ترفضه.",
+      "name": "اسم القالب",
+      "category": "الفئة",
+      "language": "اللغة",
+      "account": "حساب واتساب",
+      "chooseAccount": "اختر حسابًا",
+      "accountHint": "يمكن فقط للحسابات المتصلة عبر Meta Embedded Signup أو Cloud API استخدام القوالب المعتمدة من Meta.",
+      "header": "الترويسة",
+      "headerText": "نص الترويسة",
+      "imageSample": "صورة الترويسة",
+      "documentSample": "مستند الترويسة",
+      "uploadSample": "رفع نموذج",
+      "replaceFile": "استبدال الملف",
+      "imageHint": "JPG أو PNG – تستخدمه Meta لمراجعة القالب.",
+      "documentHint": "PDF – تستخدمه Meta لمراجعة القالب.",
+      "body": "نص الرسالة",
+      "bodyPlaceholder": "اكتب رسالتك. استخدم «+ إضافة متغير» للبيانات الشخصية.",
+      "addVariable": "+ إضافة متغير",
+      "samplesTitle": "قيم نموذجية · تستخدمها Meta لمراجعة القالب",
+      "samplePlaceholder": "أضف قيمة نموذجية",
+      "footer": "التذييل",
+      "button": "الزر",
+      "optional": "(اختياري)",
+      "errors": {
+        "nameRequired": "أضف اسمًا للقالب.",
+        "nameFormat": "استخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطة سفلية فقط — مثل order_shipped.",
+        "headerRequired": "أضف نص الترويسة، أو اختر «بدون».",
+        "fileRequired": "ارفع ملفًا نموذجيًا، أو اختر ترويسة أخرى.",
+        "bodyRequired": "اكتب نص الرسالة.",
+        "accountRequired": "اختر حساب واتساب.",
+        "samples": "كل متغير يحتاج إلى قيمة نموذجية قبل الإرسال."
+      }
+    }
+  },
+  "forms": {
+    "title": "نماذج واتساب",
+    "subtitle": "اجمع بيانات العملاء المنظّمة داخل واتساب. تتم مزامنة النماذج مع Meta قبل أن تتمكن من إرسالها.",
+    "create": "إنشاء نموذج",
+    "loading": "جارٍ تحميل نماذج واتساب…",
+    "loadError": "تعذّر تحميل نماذج واتساب",
+    "filterBy": "تصفية حسب المزامنة مع Meta",
+    "tabs": {
+      "all": "الكل",
+      "synced": "متزامن",
+      "notSynced": "غير متزامن"
+    },
+    "search": "ابحث في النماذج...",
+    "accountFilter": "حساب واتساب",
+    "allAccounts": "كل الحسابات",
+    "status": {
+      "synced": "متزامن",
+      "notSynced": "غير متزامن",
+      "draft": "مسودة"
+    },
+    "table": {
+      "form": "النموذج",
+      "fields": "الحقول",
+      "sync": "المزامنة مع Meta",
+      "submissions": "الردود",
+      "updated": "آخر تحديث",
+      "actions": "الإجراءات"
+    },
+    "fieldCount_zero": "بدون حقول",
+    "fieldCount_one": "حقل واحد",
+    "fieldCount_two": "حقلان",
+    "fieldCount_few": "{{count}} حقول",
+    "fieldCount_many": "{{count}} حقلًا",
+    "fieldCount_other": "{{count}} حقل",
+    "noFields": "لا توجد حقول بعد",
+    "andMore": "{{list}} والمزيد",
+    "actions": {
+      "edit": "تعديل النموذج",
+      "editShort": "تعديل",
+      "preview": "معاينة",
+      "sync": "مزامنة مع Meta",
+      "submissions": "عرض الردود",
+      "afterSync": "بعد المزامنة",
+      "duplicate": "تكرار",
+      "delete": "حذف النموذج",
+      "more": "إجراءات أخرى لـ {{name}}"
+    },
+    "results_zero": "لا توجد نتائج",
+    "results_one": "نتيجة واحدة",
+    "results_two": "نتيجتان",
+    "results_few": "{{count}} نتائج",
+    "results_many": "{{count}} نتيجة",
+    "results_other": "{{count}} نتيجة",
+    "showing": "عرض {{shown}} من {{total}} نموذج",
+    "pages": "صفحات النماذج",
+    "empty": {
+      "title": "لا توجد نماذج واتساب بعد",
+      "description": "أنشئ نموذجًا بالحقول التي تحتاجها، وزامنه مع Meta، ثم أرسله داخل أي محادثة واتساب.",
+      "action": "إنشاء نموذج"
+    },
+    "noResults": {
+      "title": "لا توجد نماذج تطابق «{{query}}»",
+      "description": "جرّب اسم النموذج أو أحد حقوله."
+    },
+    "emptyFiltered": "لا توجد نماذج تطابق عوامل التصفية.",
+    "copySuffix": "(نسخة)",
+    "duplicated": "تم إنشاء {{name}}",
+    "deleted": "تم حذف النموذج",
+    "delete": {
+      "title": "حذف «{{name}}»؟",
+      "description_zero": "سيُحذف النموذج من OMNI ومن Meta.",
+      "description_one": "سيُحذف النموذج من OMNI ومن Meta، وسيُحذف معه رده الوحيد — صدّره أولًا إن كنت تحتاجه.",
+      "description_two": "سيُحذف النموذج من OMNI ومن Meta، وسيُحذف معه رداه — صدّرهما أولًا إن كنت تحتاجهما.",
+      "description_few": "سيُحذف النموذج من OMNI ومن Meta، وستُحذف معه ردوده الـ {{value}} — صدّرها أولًا إن كنت تحتاجها.",
+      "description_many": "سيُحذف النموذج من OMNI ومن Meta، وستُحذف معه ردوده الـ {{value}} — صدّرها أولًا إن كنت تحتاجها.",
+      "description_other": "سيُحذف النموذج من OMNI ومن Meta، وستُحذف معه ردوده الـ {{value}} — صدّرها أولًا إن كنت تحتاجها.",
+      "descriptionEmpty": "سيُحذف النموذج من OMNI ومن Meta."
+    },
+    "types": {
+      "short": "نص قصير",
+      "long": "نص طويل",
+      "phone": "رقم الهاتف",
+      "email": "البريد الإلكتروني",
+      "dropdown": "قائمة منسدلة",
+      "choice": "اختيار واحد",
+      "date": "تاريخ"
+    },
+    "builder": {
+      "notFound": "هذا النموذج لم يعد موجودًا.",
+      "createTitle": "إنشاء نموذج",
+      "editTitle": "تعديل النموذج",
+      "subtitle": "اختر الحقول التي يملؤها العملاء داخل واتساب، ثم زامن النموذج مع Meta.",
+      "saveDraft": "حفظ كمسودة",
+      "saveSync": "حفظ ومزامنة مع Meta",
+      "draftSaved": "تم حفظ {{name}}",
+      "addField": "إضافة حقل",
+      "addFieldButton": "إضافة حقل",
+      "name": "اسم النموذج",
+      "namePlaceholder": "مثل: عنوان التوصيل",
+      "account": "حساب واتساب",
+      "chooseAccount": "اختر حسابًا",
+      "fields": "الحقول · {{count}}",
+      "submitText": "نص زر الإرسال",
+      "submitDefault": "إرسال البيانات",
+      "untitled": "حقل بدون عنوان",
+      "untitledForm": "نموذج بدون اسم",
+      "optionN": "الخيار {{n}}",
+      "move": "نقل {{name}}",
+      "moveHint": "اسحب لإعادة الترتيب، أو اضغط Alt + ↑ / ↓",
+      "required": "إلزامي",
+      "edit": "تعديل",
+      "label": "العنوان",
+      "placeholder": "النص التوضيحي",
+      "optional": "(اختياري)",
+      "options": "الخيارات",
+      "removeOption": "إزالة الخيار {{n}}",
+      "addOption": "+ إضافة خيار",
+      "removeField": "إزالة الحقل",
+      "done": "تم",
+      "errors": {
+        "nameRequired": "أضف اسمًا للنموذج.",
+        "accountRequired": "اختر حساب واتساب.",
+        "fieldsRequired": "أضف حقلًا واحدًا على الأقل.",
+        "submitRequired": "أضف نص زر الإرسال.",
+        "label": "أضف عنوانًا لهذا الحقل.",
+        "options": "أضف خيارين على الأقل."
+      }
+    },
+    "preview": {
+      "title": "المعاينة في واتساب",
+      "label": "معاينة نموذج واتساب",
+      "noFields": "أضف حقولًا لتظهر هنا.",
+      "note": "المعاينة تقريبية — واتساب يعرض النموذج النهائي على هاتف العميل.",
+      "placeholders": {
+        "short": "إجابتك",
+        "long": "إجابتك",
+        "phone": "+20",
+        "email": "name@example.com",
+        "dropdown": "اختر خيارًا",
+        "choice": "",
+        "date": "اختر تاريخًا"
+      }
+    },
+    "drawer": {
+      "fields": "الحقول",
+      "submissions": "الردود",
+      "account": "حساب واتساب",
+      "updated": "آخر تحديث"
+    },
+    "sync": {
+      "title": "جارٍ المزامنة مع Meta",
+      "steps": {
+        "check": "التحقق من الحقول",
+        "send": "إرسال النموذج إلى Meta",
+        "ready": "جاهز للإرسال في المحادثات"
+      },
+      "state": {
+        "done": "تم",
+        "active": "قيد التنفيذ",
+        "pending": "في الانتظار"
+      },
+      "note": "يستغرق هذا عادةً بضع ثوانٍ. يمكنك إغلاق هذه النافذة — تستمر المزامنة في الخلفية.",
+      "doneTitle": "تمت مزامنة النموذج مع Meta",
+      "doneText": "يمكن الآن إرسال {{name}} في محادثات واتساب.",
+      "sendInChat": "إرسال في محادثة"
+    },
+    "submissions": {
+      "title": "الردود",
+      "count_zero": "لا توجد ردود",
+      "count_one": "رد واحد",
+      "count_two": "ردّان",
+      "count_few": "{{value}} ردود",
+      "count_many": "{{value}} ردًا",
+      "count_other": "{{value}} رد",
+      "synced": "متزامن مع Meta",
+      "export": "تصدير CSV",
+      "filterBy": "تصفية الردود",
+      "tabs": {
+        "all": "الكل",
+        "today": "اليوم",
+        "week": "هذا الأسبوع"
+      },
+      "search": "ابحث بالاسم أو رقم الهاتف...",
+      "contact": "جهة الاتصال",
+      "submitted": "تاريخ الإرسال",
+      "actions": "الإجراءات",
+      "openChat": "فتح المحادثة",
+      "openChatFor": "فتح المحادثة مع {{name}}",
+      "results_zero": "لا توجد نتائج",
+      "results_one": "نتيجة واحدة",
+      "results_two": "نتيجتان",
+      "results_few": "{{count}} نتائج",
+      "results_many": "{{count}} نتيجة",
+      "results_other": "{{count}} نتيجة",
+      "showing": "عرض {{from}}–{{to}} من {{total}} رد",
+      "pages": "صفحات الردود",
+      "noResults": {
+        "title": "لا توجد ردود تطابق «{{query}}»",
+        "description": "جرّب اسم العميل أو رقم هاتفه."
+      },
+      "emptyFiltered": "لا توجد ردود تطابق عوامل التصفية.",
+      "empty": "لا توجد ردود بعد.",
+      "notSyncedTitle": "هذا النموذج غير متزامن بعد",
+      "notSyncedText": "زامنه مع Meta لترسله في المحادثات وتبدأ في جمع الردود."
     }
   }
 }

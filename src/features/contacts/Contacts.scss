@@ -1,0 +1,522 @@
+// =============================================================
+// Contacts – list, empty states, form and details drawer (Figma "Contacts")
+// Only layout + contact-specific bits live here; buttons, tables, tabs,
+// chips, dialogs… come from src/shared/components.
+// Colors come only from theme tokens; logical properties for RTL.
+// =============================================================
+
+// =============================================================
+// Page: <TopBar /> + one card holding the list
+// =============================================================
+.omni-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  @media (max-width: 767.98px) {
+    padding: 12px 16px 24px;
+  }
+}
+
+.omni-contacts__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface);
+
+  // "No contacts yet" – 425px card, content centred
+  &.is-empty {
+    justify-content: center;
+    min-height: 425px;
+  }
+}
+
+// Figma "Toolbar": fill × 38, space-between
+.omni-contacts__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+// Search + channel filter
+.omni-contacts__search {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) 132px;
+  gap: 8px;
+
+  .omni-search-input,
+  .omni-select--field .omni-select__button {
+    height: 36px;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr) 132px;
+    width: 100%;
+  }
+}
+
+.omni-contacts__footer {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// ---------- Table ----------
+// Wide screens: let the row menus (and their sub-menus) overflow the table
+// instead of being clipped by the horizontal-scroll container.
+@media (min-width: 1280px) {
+  .omni-contacts-table,
+  .omni-contacts-table .omni-table__scroll {
+    overflow: visible;
+  }
+
+  .omni-contacts-table thead th:first-child {
+    border-start-start-radius: 12px;
+  }
+
+  .omni-contacts-table thead th:last-child {
+    border-start-end-radius: 12px;
+  }
+}
+
+// Name + avatar – opens the details drawer
+.omni-contact-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover .omni-contact-cell__name {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-contact-cell__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.omni-contact-cell__name {
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-contact-cell__sub {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.omni-contact-cell__value {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.omni-contact-cell__none {
+  color: var(--omni-text-subtle);
+}
+
+.omni-contact-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.omni-contact-labels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.omni-contact-agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &.is-empty {
+    color: var(--omni-text-subtle);
+    font-weight: 400;
+  }
+}
+
+// "Unassigned" – dashed circle in place of the avatar
+.omni-contact-agent__placeholder {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px dashed var(--omni-input-border);
+  border-radius: 50%;
+}
+
+// =============================================================
+// Empty states
+// =============================================================
+.omni-contacts-empty {
+  padding: 40px 16px;
+
+  .omni-empty__title {
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .omni-empty__description {
+    max-width: 340px;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .omni-empty__content {
+    margin-top: 16px;
+  }
+
+  // Figma buttons: 30px, radius 8
+  .omni-btn {
+    --omni-btn-h: 30px;
+    --omni-btn-px: 14px;
+    --omni-btn-fs: 12px;
+  }
+}
+
+.omni-contacts-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--omni-border);
+  border-radius: 50%;
+  background: var(--omni-subtle-bg);
+  color: var(--omni-text-strong);
+}
+
+.omni-contacts-empty__search {
+  color: var(--omni-text-subtle);
+}
+
+.omni-contacts-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+// Inside the table cell: reset the DataTable "empty" text style
+.omni-table__empty .omni-contacts-empty--search {
+  padding: 36px 16px 44px;
+  white-space: normal;
+}
+
+// =============================================================
+// Add / Edit contact form (Figma inputs: 40px, radius 10, padding 10 12)
+// =============================================================
+.omni-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  .omni-input,
+  .omni-textarea,
+  .omni-select--field .omni-select__button {
+    border-color: var(--omni-border);
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .omni-textarea {
+    min-height: 60px;
+  }
+
+  .omni-select--field .omni-select__button {
+    padding-inline: 12px;
+  }
+
+  .omni-field__label {
+    font-weight: 500;
+  }
+
+  // Phone input inside the bordered box keeps the shared error colour
+  .has-error .omni-input {
+    border-color: var(--omni-negative);
+  }
+}
+
+.omni-contact-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  @media (max-width: 479.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// "View contact" inside the duplicate-number error
+.omni-btn--link.omni-contact-form__link {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+// =============================================================
+// Contact details drawer
+// =============================================================
+.omni-contact-drawer {
+  padding: 24px;
+  gap: 16px;
+}
+
+.omni-contact-drawer__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  > .omni-btn {
+    align-self: flex-start;
+    margin-inline-end: -6px;
+  }
+}
+
+.omni-contact-drawer__identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.omni-contact-drawer__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 25px;
+  }
+}
+
+.omni-contact-drawer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+}
+
+// Figma "Button / Primary · Secondary": 36–38px, radius 10, padding 9 16
+.omni-contact-drawer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .omni-btn {
+    --omni-btn-h: 36px;
+    --omni-btn-px: 16px;
+    --omni-btn-fs: 13px;
+    border-radius: 10px;
+  }
+
+  .omni-btn--secondary {
+    border-color: var(--omni-border);
+  }
+
+  .omni-contact-drawer__more {
+    width: 30px;
+  }
+}
+
+// Tabs hug their text (Figma "Tab / Overview": padding-bottom 10, 2px underline)
+.omni-contact-drawer__tabs {
+  gap: 22px;
+
+  .omni-tabs__tab {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 0 0 10px;
+  }
+
+  .omni-tabs__label {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  [aria-selected='true'] .omni-tabs__label {
+    font-weight: 600;
+  }
+}
+
+.omni-contact-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+// Details – label column + value (Figma "Details": gap 12)
+.omni-contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+
+  > div {
+    display: grid;
+    grid-template-columns: 94px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  dt {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.omni-contact-details__labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.omni-contact-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.omni-contact-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.omni-btn--link.omni-contact-section__link {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.omni-contact-section__empty {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// Notes / tasks / conversations – radius 10, padding 10 12, gap 3
+.omni-contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omni-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--omni-page-bg);
+
+  p {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 17px;
+  }
+
+  span {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+
+  // Internal note – soft yellow (#FFFBEA) with an amber border
+  &--note {
+    border-color: var(--omni-tone-amber-border);
+    background: var(--omni-banner-bg);
+  }
+}
+
+.omni-contact-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .omni-textarea {
+    min-height: 64px;
+    border-radius: 10px;
+  }
+}
+
+.omni-contact-note-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

@@ -5,12 +5,9 @@
   "common": {
     "close": "Close",
     "pagination": {
-      "summary": "{{page}} of {{count}}",
-      "previous": "Previous page",
-      "next": "Next page",
-      "page": "Page {{page}}",
-      "goTo": "Go to page",
-      "perPage": "/ page"
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{page}}"
     },
     "showPassword": "Show password",
     "hidePassword": "Hide password",
@@ -81,7 +78,8 @@
     "range": {
       "label": "Date range",
       "last": "Last {{count}} days"
-    }
+    },
+    "plan": "{{name}} plan"
   },
   "dashboard": {
     "title": "Overview",
@@ -539,7 +537,8 @@
         "uncovered_other": "{{count}} accounts without an agent",
         "optional": "Optional — you can fix it later from the campaign page."
       }
-    }
+    },
+    "pages": "Campaign pages"
   },
   "theme": {
     "switchTo": {
@@ -831,6 +830,974 @@
       "titleTop": "PASSWORD",
       "titleHighlight": "UPDATED.",
       "subtitle": "Your password was changed. Sign in with your new password."
+    }
+  },
+  "contacts": {
+    "title": "Contacts",
+    "subtitle": "Every customer from every channel — with labels, owner and history in one place.",
+    "loading": "Loading contacts…",
+    "loadError": "Couldn’t load contacts",
+    "retry": "Try again",
+    "filterBy": "Filter contacts",
+    "tabs": {
+      "all": "All",
+      "vip": "VIP",
+      "followup": "Needs follow-up",
+      "unassigned": "Unassigned"
+    },
+    "search": "Search name or phone...",
+    "channelFilter": "Channel",
+    "allChannels": "All channels",
+    "platforms": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "telegram": "Telegram"
+    },
+    "platformUser": "{{platform}} user",
+    "unassigned": "Unassigned",
+    "openCount_one": "{{count}} open",
+    "openCount_other": "{{count}} open",
+    "table": {
+      "contact": "Contact",
+      "channel": "Channel",
+      "labels": "Labels",
+      "agent": "Assigned agent",
+      "lastInteraction": "Last interaction",
+      "actions": "Actions"
+    },
+    "actions": {
+      "view": "View contact",
+      "openConversation": "Open conversation",
+      "edit": "Edit contact",
+      "assign": "Assign agent",
+      "addLabel": "Add label",
+      "createTask": "Create task",
+      "delete": "Delete contact",
+      "more": "More actions for {{name}}"
+    },
+    "time": {
+      "now": "Just now",
+      "minutes_one": "{{count}} min ago",
+      "minutes_other": "{{count}} min ago",
+      "hours_one": "{{count}} h ago",
+      "hours_other": "{{count}} h ago",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "todayAt": "Today, {{time}}"
+    },
+    "showing": "Showing {{from}}–{{to}} of {{total}} contacts",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "emptyFiltered": "No contacts match your filters.",
+    "deleted": "{{name}} was deleted",
+    "empty": {
+      "title": "No contacts yet",
+      "description": "Contacts are created automatically when customers message you on a connected channel. You can also add them manually.",
+      "connect": "Connect a channel"
+    },
+    "noResults": {
+      "title": "No contacts match “{{query}}”",
+      "description": "Check the spelling or search by phone number instead.",
+      "clear": "Clear search"
+    },
+    "add": {
+      "title": "Add contact",
+      "subtitle": "Add a customer manually. Contacts from connected channels are added automatically.",
+      "submit": "Add contact",
+      "toastTitle": "Contact added",
+      "toastAssigned": "{{name}} was added and assigned to {{agent}}.",
+      "toastAdded": "{{name}} was added."
+    },
+    "edit": {
+      "title": "Edit contact",
+      "subtitle": "Changes are visible to everyone on your team.",
+      "submit": "Save changes",
+      "saved": "Changes saved"
+    },
+    "delete": {
+      "title": "Delete {{name}}?",
+      "description": "This permanently removes the contact with its labels, notes and tasks. This can’t be undone."
+    },
+    "form": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "phone": "Phone number",
+      "phoneHint": "Use the number the customer messages you from.",
+      "email": "Email",
+      "optional": "(optional)",
+      "channel": "Channel",
+      "channelHint": "Where new conversations with this contact will start.",
+      "labels": "Labels",
+      "labelsPlaceholder": "Choose labels",
+      "agent": "Assigned agent",
+      "vipHint": "VIP contacts are always routed to their assigned agent.",
+      "note": "Internal note",
+      "noteHint": "Only your team can see notes. They’re never sent to the customer.",
+      "errors": {
+        "firstName": {
+          "required": "Enter the first name."
+        },
+        "lastName": {
+          "required": "Enter the last name."
+        },
+        "phone": {
+          "required": "Enter a phone number.",
+          "invalid": "Enter a valid phone number."
+        },
+        "email": {
+          "invalid": "Enter a valid email address."
+        },
+        "duplicate": "A contact with this number already exists — {{name}}."
+      }
+    },
+    "drawer": {
+      "edit": "Edit",
+      "more": "More actions",
+      "tabs": {
+        "label": "Contact details",
+        "overview": "Overview",
+        "conversations": "Conversations {{count}}",
+        "tasks": "Tasks {{count}}",
+        "notes": "Notes {{count}}"
+      },
+      "fields": {
+        "phone": "Phone",
+        "channel": "Channel",
+        "agent": "Assigned agent",
+        "created": "Created",
+        "last": "Last interaction",
+        "labels": "Labels"
+      },
+      "add": "Add",
+      "notes": "Internal notes",
+      "addNote": "Add note",
+      "notePlaceholder": "Write a note for your team…",
+      "saveNote": "Save note",
+      "internal": "Internal",
+      "openTasks": "Open tasks",
+      "recentConversations": "Recent conversations",
+      "viewAll": "View all",
+      "dueToday": "Due today, {{time}}",
+      "due": "Due {{date}}",
+      "routedTo": "Routed to {{name}}",
+      "noNotes": "No notes yet.",
+      "noTasks": "No open tasks.",
+      "noConversations": "No conversations yet."
+    },
+    "pages": "Contact pages"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "subtitle": "Follow-ups assigned to your team, linked to the customer they belong to.",
+    "loading": "Loading tasks…",
+    "loadError": "Couldn’t load tasks",
+    "retry": "Try again",
+    "filterBy": "Filter tasks",
+    "tabs": {
+      "all": "All",
+      "open": "Open",
+      "dueToday": "Due today",
+      "overdue": "Overdue",
+      "completed": "Completed"
+    },
+    "search": "Search tasks...",
+    "agentFilter": "Agent",
+    "allAgents": "All agents",
+    "assignedToMe": "Assigned to me",
+    "unassigned": "Unassigned",
+    "openCount_one": "{{count}} open",
+    "openCount_other": "{{count}} open",
+    "table": {
+      "task": "Task",
+      "contact": "Contact",
+      "agent": "Assigned to",
+      "due": "Due",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "actions": {
+      "view": "View task",
+      "edit": "Edit task",
+      "markDone": "Mark as completed",
+      "markOpen": "Mark as open",
+      "reassign": "Reassign",
+      "changeDate": "Change due date",
+      "openConversation": "Open conversation",
+      "delete": "Delete task",
+      "more": "More actions for {{title}}"
+    },
+    "source": {
+      "manual": "Created manually",
+      "conversation": "From {{platform}} conversation"
+    },
+    "status": {
+      "dueToday": "Due today",
+      "overdue": "Overdue",
+      "open": "Open",
+      "completed": "Completed"
+    },
+    "showing": "Showing {{from}}–{{to}} of {{total}} tasks",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "emptyFiltered": "No tasks match your filters.",
+    "deleted": "Task deleted",
+    "empty": {
+      "title": "No tasks yet",
+      "description": "Create follow-up tasks from any conversation, or add one here and assign it to an agent."
+    },
+    "noResults": {
+      "title": "No tasks match “{{query}}”",
+      "description": "Check the spelling or search by contact name instead.",
+      "clear": "Clear search"
+    },
+    "create": {
+      "title": "Create task",
+      "subtitle": "Assign a follow-up to an agent and link it to the customer.",
+      "submit": "Create task",
+      "toastTitle": "Task created",
+      "toastAssigned": "Assigned to {{agent}} · Due {{due}}",
+      "toastDue": "Due {{due}}"
+    },
+    "edit": {
+      "title": "Edit task",
+      "subtitle": "Changes notify the assigned agent.",
+      "submit": "Save changes",
+      "saved": "Changes saved"
+    },
+    "done": {
+      "toastTitle": "Task completed",
+      "undo": "Undo"
+    },
+    "delete": {
+      "title": "Delete this task?",
+      "description": "“{{title}}” will be removed for everyone. This can’t be undone."
+    },
+    "form": {
+      "title": "Task title",
+      "contact": "Contact",
+      "contactPlaceholder": "Choose a contact",
+      "conversation": "Related conversation",
+      "optional": "(optional)",
+      "conversationHint": "Opening the task takes the agent straight to this conversation.",
+      "noConversation": "No conversation",
+      "agent": "Assign to",
+      "date": "Due date",
+      "time": "Time",
+      "note": "Note",
+      "noteHint": "Visible to your team only.",
+      "errors": {
+        "title": {
+          "required": "Add a task title."
+        },
+        "contactId": {
+          "required": "Choose a contact."
+        },
+        "date": {
+          "required": "Choose a due date.",
+          "past": "Due date can’t be in the past."
+        }
+      }
+    },
+    "drawer": {
+      "edit": "Edit",
+      "more": "More actions",
+      "fields": {
+        "agent": "Assigned to",
+        "due": "Due",
+        "created": "Created"
+      },
+      "createdBy": "{{when}} · by {{name}}",
+      "viewContact": "View contact",
+      "note": "Note · Internal",
+      "activityTitle": "Activity",
+      "activity": {
+        "created": "{{name}} created the task",
+        "createdFrom": "{{name}} created the task from a {{platform}} conversation",
+        "assigned": "Assigned to {{agent}}",
+        "unassigned": "Unassigned",
+        "due": "Due date set to {{due}}",
+        "completed": "{{name}} marked the task as completed",
+        "reopened": "{{name}} reopened the task"
+      }
+    },
+    "pages": "Task pages"
+  },
+  "calls": {
+    "title": "Calls",
+    "loading": "Loading calls…",
+    "loadError": "Couldn’t load calls",
+    "retry": "Try again",
+    "clearSearch": "Clear search",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "languages": {
+      "ar": "Arabic",
+      "en": "English"
+    },
+    "logs": {
+      "title": "Call logs",
+      "subtitle": "WhatsApp calls handled by your AI voice agent, with the details it collected.",
+      "export": "Export CSV",
+      "filterBy": "Filter calls",
+      "tabs": {
+        "all": "All",
+        "completed": "Completed",
+        "missed": "Missed",
+        "failed": "Failed"
+      },
+      "status": {
+        "completed": "Completed",
+        "missed": "Missed",
+        "failed": "Failed"
+      },
+      "search": "Search caller or number...",
+      "flowFilter": "Call flow",
+      "allFlows": "All call flows",
+      "unknownCaller": "Unknown caller",
+      "details": "Details",
+      "table": {
+        "caller": "Caller",
+        "flow": "Call flow",
+        "duration": "Duration",
+        "status": "Status",
+        "date": "Date",
+        "actions": "Actions"
+      },
+      "actions": {
+        "view": "View call details",
+        "openContact": "Open contact",
+        "openConversation": "Open conversation",
+        "createTask": "Create task",
+        "copyPhone": "Copy phone number",
+        "more": "More actions for {{name}}"
+      },
+      "showing": "Showing {{from}}–{{to}} of {{total}} calls",
+      "emptyFiltered": "No calls match your filters.",
+      "copied": "Phone number copied",
+      "copyFailed": "Couldn’t copy the phone number",
+      "empty": {
+        "title": "No calls yet",
+        "description": "Calls appear here once your AI voice agent is set up and receiving WhatsApp calls.",
+        "action": "Set up voice agent"
+      },
+      "noResults": {
+        "title": "No calls match “{{query}}”",
+        "description": "Try the full number with country code, or clear the filters."
+      },
+      "drawer": {
+        "duration": "Duration",
+        "flow": "Call flow",
+        "number": "Number",
+        "collected": "Collected by the voice agent",
+        "nothingCollected": "Nothing was collected on this call.",
+        "steps": "Call steps"
+      },
+      "csv": {
+        "caller": "Caller",
+        "phone": "Phone",
+        "flow": "Call flow",
+        "duration": "Duration",
+        "status": "Status",
+        "date": "Date"
+      },
+      "pages": "Call log pages"
+    },
+    "flows": {
+      "title": "Call flows",
+      "subtitle": "Define what your AI voice agent says and which customer details it collects.",
+      "create": "Create call flow",
+      "filterBy": "Filter call flows",
+      "tabs": {
+        "all": "All",
+        "active": "Active",
+        "draft": "Draft"
+      },
+      "status": {
+        "active": "Active",
+        "draft": "Draft"
+      },
+      "search": "Search call flows...",
+      "numberFilter": "WhatsApp number",
+      "allNumbers": "All numbers",
+      "noNumber": "No number",
+      "edit": "Edit",
+      "table": {
+        "flow": "Call flow",
+        "steps": "Steps",
+        "number": "WhatsApp number",
+        "edited": "Last edited",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "stepCount_one": "{{count}} step",
+      "stepCount_other": "{{count}} steps",
+      "by": "by {{name}}",
+      "collects": "Collects {{list}}",
+      "collectsNothing": "Shares information only",
+      "and": "and",
+      "actions": {
+        "edit": "Edit call flow",
+        "duplicate": "Duplicate",
+        "setDefault": "Set as default flow",
+        "deactivate": "Deactivate",
+        "activate": "Activate",
+        "delete": "Delete call flow",
+        "more": "More actions for {{name}}"
+      },
+      "copySuffix": "(copy)",
+      "duplicated": "“{{name}}” duplicated as a draft",
+      "activated": "“{{name}}” is active",
+      "deactivated": "“{{name}}” moved to drafts",
+      "defaultSet": "“{{name}}” is now the default call flow",
+      "deleted": "“{{name}}” deleted",
+      "showing": "Showing {{shown}} of {{total}} call flows",
+      "emptyFiltered": "No call flows match your filters.",
+      "empty": {
+        "title": "No call flows yet",
+        "description": "Create a flow to define what your AI voice agent says and which customer details it collects on a WhatsApp call."
+      },
+      "noResults": {
+        "title": "No call flows match “{{query}}”",
+        "description": "Check the spelling or clear the filters."
+      },
+      "delete": {
+        "title": "Delete “{{name}}”?",
+        "descriptionDraft": "This draft call flow will be removed. Calls already handled keep their records in Call logs.",
+        "description": "This call flow will be removed and stop answering calls. Calls already handled keep their records in Call logs."
+      },
+      "pages": "Call flow pages"
+    },
+    "editor": {
+      "subtitle": "What your AI voice agent says and collects on a WhatsApp call.",
+      "newTitle": "New call flow",
+      "untitled": "Untitled call flow",
+      "notFound": "This call flow doesn’t exist anymore.",
+      "name": "Call flow name",
+      "number": "WhatsApp number",
+      "chooseNumber": "Choose a number",
+      "language": "Language",
+      "steps": "Steps",
+      "stepDetails": "Step details",
+      "addStep": "Add step",
+      "types": {
+        "say": "Say",
+        "ask": "Ask",
+        "end": "End"
+      },
+      "typesLong": {
+        "say": "Say something",
+        "ask": "Ask a question",
+        "end": "End the call"
+      },
+      "stepHeading": "Step {{n}} · {{type}}",
+      "stepType": "Step type",
+      "stepName": "Step name",
+      "agentSays": "What the agent says",
+      "saveAs": "Save the answer as",
+      "chooseField": "Choose a field",
+      "saveAsHint": "Saved to the call record and the contact.",
+      "savedAs": "saved as {{field}}",
+      "required": "Required answer",
+      "deleteStep": "Delete step",
+      "duplicateStep": "Duplicate step",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "stepMenu": "Actions for step {{n}}",
+      "greeting": "Greeting",
+      "goodbye": "Thanks for calling. Goodbye!",
+      "message": "Message",
+      "newQuestion": "New question",
+      "endCall": "End call",
+      "saveDraft": "Save draft",
+      "saveChanges": "Save changes",
+      "activate": "Activate",
+      "saved": "“{{name}}” saved",
+      "savedDraft": "“{{name}}” saved as a draft",
+      "activated": "“{{name}}” is active",
+      "errors": {
+        "number": "Choose a WhatsApp number before activating.",
+        "text": "Add what the agent should say.",
+        "field": "Choose where to save the answer."
+      },
+      "issues": {
+        "title_one": "Fix {{count}} issue to activate: {{list}}.",
+        "title_other": "Fix {{count}} issues to activate: {{list}}.",
+        "number": "choose a WhatsApp number",
+        "steps_one": "complete step {{steps}}",
+        "steps_other": "complete steps {{steps}}"
+      }
+    },
+    "settings": {
+      "title": "Call settings",
+      "subtitle": "Configure the AI voice agent that answers your WhatsApp calls.",
+      "save": "Save changes",
+      "voiceAgent": "Voice agent",
+      "agentName": "Agent name",
+      "language": "Language",
+      "number": "WhatsApp number",
+      "defaultFlow": "Default call flow",
+      "chooseFlow": "Choose a call flow",
+      "greeting": "Greeting message",
+      "collect": "Information to collect",
+      "addField": "Add field",
+      "fieldPlaceholder": "Field name",
+      "removeField": "Remove {{name}}",
+      "active": "Active",
+      "notActivated": "Not activated",
+      "activeText": "Answering WhatsApp calls on {{number}}. Call records appear in Call logs.",
+      "inactiveText": "The agent will start answering calls on the selected number after activation.",
+      "related": "Related",
+      "flowsCount": "{{count}} flows · {{active}} active",
+      "logsCount_one": "{{value}} call this month",
+      "logsCount_other": "{{value}} calls this month",
+      "afterActivation": "Available after activation",
+      "savedTitle": "Voice agent settings saved",
+      "savedText": "Changes apply to the next incoming WhatsApp call.",
+      "requested": "Activation request sent",
+      "errors": {
+        "agentName": "Enter the agent name.",
+        "greeting": "Add a greeting message."
+      },
+      "inactive": {
+        "title": "WhatsApp AI voice calls aren’t activated for this workspace",
+        "text": "Once activated, you can configure your voice agent here. Available languages and calling options depend on your activation.",
+        "action": "Request activation"
+      }
+    }
+  },
+  "leads": {
+    "title": "Lead Sources",
+    "subtitle": "Track incoming customers, advertising performance, and acquisition sources across all platforms.",
+    "live": "Live tracking",
+    "platformFilter": "Platform",
+    "allPlatforms": "All platforms",
+    "refresh": "Refresh",
+    "export": "Export CSV",
+    "loading": "Loading lead sources…",
+    "loadError": "Couldn’t load lead sources",
+    "retry": "Try again",
+    "platforms": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "whatsapp": "WhatsApp",
+      "other": "Other"
+    },
+    "status": {
+      "active": "Active",
+      "paused": "Paused"
+    },
+    "kpis": {
+      "label": "Lead summary",
+      "leads": "Total Ad Leads",
+      "previous": "vs. {{value}} previous period",
+      "ads": "Total Advertisements",
+      "adsSplit": "{{active}} active · {{paused}} paused",
+      "platforms": "Active Platforms",
+      "healthy": "All healthy",
+      "platformsSub": "Generating leads right now",
+      "best": "Best Performing Ad",
+      "top": "Top {{value}}",
+      "bestSub": "{{value}} customers generated"
+    },
+    "sources": {
+      "title": "Advertising sources",
+      "subtitle": "Customer contribution by platform",
+      "total": "Total tracked leads",
+      "shareOf": "{{platform}}: {{value}} of leads",
+      "ads_one": "{{value}} advertisement",
+      "ads_other": "{{value}} advertisements"
+    },
+    "table": {
+      "title": "Advertisement performance",
+      "subtitle_one": "{{value}} tracked advertisement across {{platforms}} platforms",
+      "subtitle_other": "{{value}} tracked advertisements across {{platforms}} platforms",
+      "search": "Search advertisements...",
+      "customers": "Customers",
+      "sortAsc": "Sort by customers, fewest first",
+      "sortDesc": "Sort by customers, most first",
+      "ad": "Advertisement",
+      "platform": "Platform",
+      "id": "Ad ID",
+      "share": "Conversion share",
+      "last": "Last customer",
+      "status": "Status",
+      "actions": "Actions",
+      "details": "Details",
+      "customersLink": "Customers",
+      "pages": "Advertisement pages"
+    },
+    "showing": "Showing {{from}}–{{to}} of {{total}} results",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "emptyFiltered": "No advertisements match your filters.",
+    "noResults": {
+      "title": "No advertisements match “{{query}}”",
+      "description": "Try the ad name, campaign or ad ID.",
+      "clear": "Clear search"
+    },
+    "csv": {
+      "ad": "Advertisement",
+      "campaign": "Campaign",
+      "platform": "Platform",
+      "id": "Ad ID",
+      "customers": "Customers",
+      "share": "Conversion share",
+      "last": "Last customer",
+      "status": "Status"
+    }
+  },
+  "templates": {
+    "title": "Message templates",
+    "subtitle": "Reusable WhatsApp messages for campaigns, reminders and notifications — approved by Meta.",
+    "create": "Create template",
+    "loading": "Loading message templates…",
+    "loadError": "Couldn’t load message templates",
+    "retry": "Try again",
+    "clearSearch": "Clear search",
+    "filterBy": "Filter by Meta status",
+    "tabs": {
+      "all": "All",
+      "approved": "Approved",
+      "pending": "Pending",
+      "rejected": "Rejected"
+    },
+    "search": "Search templates...",
+    "categoryFilter": "Category",
+    "allCategories": "All categories",
+    "categories": {
+      "marketing": "Marketing",
+      "utility": "Utility",
+      "authentication": "Authentication"
+    },
+    "languages": {
+      "en": "English",
+      "ar": "Arabic"
+    },
+    "status": {
+      "approved": "Approved",
+      "pending": "Pending",
+      "rejected": "Rejected",
+      "draft": "Draft"
+    },
+    "table": {
+      "template": "Template",
+      "category": "Category",
+      "language": "Language",
+      "status": "Meta status",
+      "updated": "Last updated",
+      "actions": "Actions"
+    },
+    "actions": {
+      "preview": "Preview",
+      "use": "Use in campaign",
+      "afterApproval": "After approval",
+      "duplicate": "Duplicate",
+      "edit": "Edit",
+      "editShort": "Edit",
+      "reReview": "Re-review",
+      "delete": "Delete template",
+      "more": "More actions for {{name}}",
+      "resubmit": "Edit & resubmit"
+    },
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "showing": "Showing {{from}}–{{to}} of {{total}} templates",
+    "pages": "Template pages",
+    "empty": {
+      "title": "No message templates yet",
+      "description": "Create a template and submit it to Meta for approval. Approved templates can be used in campaigns and conversations.",
+      "action": "Create template"
+    },
+    "noResults": {
+      "title": "No templates match “{{query}}”",
+      "description": "Try the template name or words from its message."
+    },
+    "emptyFiltered": "No templates match your filters.",
+    "deleted": "{{name}} deleted",
+    "editApproved": {
+      "title": "Edit an approved template?",
+      "description": "{{name}} will go back to Pending while Meta reviews your changes. Campaigns and flows using it can’t send it until it’s approved again. To avoid this, duplicate it and edit the copy.",
+      "confirm": "Edit anyway",
+      "duplicate": "Duplicate instead"
+    },
+    "delete": {
+      "title": "Delete {{name}}?",
+      "description": "The template will be removed from OMNI and from your WhatsApp Business account. Campaigns and flows that use it won’t be able to send it."
+    },
+    "preview": {
+      "title": "Preview",
+      "label": "WhatsApp message preview",
+      "business": "Business account",
+      "emptyBody": "Your message appears here."
+    },
+    "buttons": {
+      "none": {
+        "option": "None",
+        "label": ""
+      },
+      "website": {
+        "option": "Visit website · Track order",
+        "label": "Track order"
+      },
+      "quickReply": {
+        "option": "Quick reply · Yes, confirm",
+        "label": "Yes, confirm"
+      },
+      "call": {
+        "option": "Call phone number · Call us",
+        "label": "Call us"
+      }
+    },
+    "headerTypes": {
+      "none": "None",
+      "text": "Text",
+      "image": "Image",
+      "document": "Document"
+    },
+    "drawer": {
+      "category": "Category",
+      "language": "Language",
+      "account": "WhatsApp account",
+      "usedIn": "Used in",
+      "updated": "Last updated",
+      "submitted": "Submitted",
+      "usedInValue": "{{campaigns}} · {{flows}}",
+      "campaigns_one": "{{count}} campaign",
+      "campaigns_other": "{{count}} campaigns",
+      "flows_one": "{{count}} flow",
+      "flows_other": "{{count}} flows",
+      "submittedValue": "{{date}} · by {{name}}",
+      "rejectedOn": "Rejected by Meta · {{date}}"
+    },
+    "editor": {
+      "notFound": "This template doesn’t exist anymore.",
+      "createTitle": "Create template",
+      "editTitle": "Edit template",
+      "subtitle": "Build a reusable WhatsApp message and submit it to Meta for approval.",
+      "saveDraft": "Save draft",
+      "submit": "Submit for review",
+      "draftSaved": "{{name}} saved as a draft",
+      "submittedTitle": "Submitted to Meta for review",
+      "submittedText": "{{name}} is Pending. We’ll notify you when Meta approves or rejects it.",
+      "name": "Template name",
+      "category": "Category",
+      "language": "Language",
+      "account": "WhatsApp account",
+      "chooseAccount": "Choose an account",
+      "accountHint": "Only accounts connected through Meta Embedded Signup or Cloud API can use Meta-approved templates.",
+      "header": "Header",
+      "headerText": "Header text",
+      "imageSample": "Header image",
+      "documentSample": "Header document",
+      "uploadSample": "Upload sample",
+      "replaceFile": "Replace file",
+      "imageHint": "JPG or PNG – Meta uses it to review your template.",
+      "documentHint": "PDF – Meta uses it to review your template.",
+      "body": "Body",
+      "bodyPlaceholder": "Write your message. Use + Add variable for personal details.",
+      "addVariable": "+ Add variable",
+      "samplesTitle": "Sample values · Meta uses these to review your template",
+      "samplePlaceholder": "Add a sample value",
+      "footer": "Footer",
+      "button": "Button",
+      "optional": "(optional)",
+      "errors": {
+        "nameRequired": "Add a template name.",
+        "nameFormat": "Use lowercase letters, numbers and underscores only — e.g. order_shipped.",
+        "headerRequired": "Add the header text, or choose None.",
+        "fileRequired": "Upload a sample file, or choose another header.",
+        "bodyRequired": "Write the message body.",
+        "accountRequired": "Choose a WhatsApp account.",
+        "samples": "Every variable needs a sample value before you can submit."
+      }
+    }
+  },
+  "forms": {
+    "title": "WhatsApp forms",
+    "subtitle": "Collect structured customer details inside WhatsApp. Forms sync with Meta before you can send them.",
+    "create": "Create form",
+    "loading": "Loading WhatsApp forms…",
+    "loadError": "Couldn’t load WhatsApp forms",
+    "filterBy": "Filter by Meta sync",
+    "tabs": {
+      "all": "All",
+      "synced": "Synced",
+      "notSynced": "Not synced"
+    },
+    "search": "Search forms...",
+    "accountFilter": "WhatsApp account",
+    "allAccounts": "All accounts",
+    "status": {
+      "synced": "Synced",
+      "notSynced": "Not synced",
+      "draft": "Draft"
+    },
+    "table": {
+      "form": "Form",
+      "fields": "Fields",
+      "sync": "Meta sync",
+      "submissions": "Submissions",
+      "updated": "Last updated",
+      "actions": "Actions"
+    },
+    "fieldCount_one": "{{count}} field",
+    "fieldCount_other": "{{count}} fields",
+    "noFields": "No fields yet",
+    "andMore": "{{list}} and more",
+    "actions": {
+      "edit": "Edit form",
+      "editShort": "Edit",
+      "preview": "Preview",
+      "sync": "Sync with Meta",
+      "submissions": "View submissions",
+      "afterSync": "After sync",
+      "duplicate": "Duplicate",
+      "delete": "Delete form",
+      "more": "More actions for {{name}}"
+    },
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "showing": "Showing {{shown}} of {{total}} forms",
+    "pages": "Form pages",
+    "empty": {
+      "title": "No WhatsApp forms yet",
+      "description": "Create a form with the fields you need, sync it with Meta, then send it inside any WhatsApp conversation.",
+      "action": "Create form"
+    },
+    "noResults": {
+      "title": "No forms match “{{query}}”",
+      "description": "Try the form name or one of its fields."
+    },
+    "emptyFiltered": "No forms match your filters.",
+    "copySuffix": "(copy)",
+    "duplicated": "{{name}} created",
+    "deleted": "Form deleted",
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "description_one": "The form will be removed from OMNI and Meta. Its {{value}} submission is deleted too — export it first if you need it.",
+      "description_other": "The form will be removed from OMNI and Meta. Its {{value}} submissions are deleted too — export them first if you need them.",
+      "descriptionEmpty": "The form will be removed from OMNI and Meta."
+    },
+    "types": {
+      "short": "Short text",
+      "long": "Long text",
+      "phone": "Phone number",
+      "email": "Email",
+      "dropdown": "Dropdown",
+      "choice": "Single choice",
+      "date": "Date"
+    },
+    "builder": {
+      "notFound": "This form doesn’t exist anymore.",
+      "createTitle": "Create form",
+      "editTitle": "Edit form",
+      "subtitle": "Choose the fields customers fill in inside WhatsApp, then sync the form with Meta.",
+      "saveDraft": "Save draft",
+      "saveSync": "Save & sync with Meta",
+      "draftSaved": "{{name}} saved",
+      "addField": "Add a field",
+      "addFieldButton": "Add field",
+      "name": "Form name",
+      "namePlaceholder": "e.g. Delivery address",
+      "account": "WhatsApp account",
+      "chooseAccount": "Choose an account",
+      "fields": "Fields · {{count}}",
+      "submitText": "Submit button text",
+      "submitDefault": "Send details",
+      "untitled": "Untitled field",
+      "untitledForm": "Untitled form",
+      "optionN": "Option {{n}}",
+      "move": "Move {{name}}",
+      "moveHint": "Drag to reorder, or press Alt + ↑ / ↓",
+      "required": "Required",
+      "edit": "Edit",
+      "label": "Label",
+      "placeholder": "Placeholder",
+      "optional": "(optional)",
+      "options": "Options",
+      "removeOption": "Remove option {{n}}",
+      "addOption": "+ Add option",
+      "removeField": "Remove field",
+      "done": "Done",
+      "errors": {
+        "nameRequired": "Add a form name.",
+        "accountRequired": "Choose a WhatsApp account.",
+        "fieldsRequired": "Add at least one field.",
+        "submitRequired": "Add the submit button text.",
+        "label": "Add a label for this field.",
+        "options": "Add at least 2 options."
+      }
+    },
+    "preview": {
+      "title": "Preview in WhatsApp",
+      "label": "WhatsApp form preview",
+      "noFields": "Add fields to see them here.",
+      "note": "Preview is approximate — WhatsApp renders the final form on the customer’s phone.",
+      "placeholders": {
+        "short": "Your answer",
+        "long": "Your answer",
+        "phone": "+20",
+        "email": "name@example.com",
+        "dropdown": "Choose an option",
+        "choice": "",
+        "date": "Pick a date"
+      }
+    },
+    "drawer": {
+      "fields": "Fields",
+      "submissions": "Submissions",
+      "account": "WhatsApp account",
+      "updated": "Last updated"
+    },
+    "sync": {
+      "title": "Syncing with Meta",
+      "steps": {
+        "check": "Checking fields",
+        "send": "Sending form to Meta",
+        "ready": "Ready to send in conversations"
+      },
+      "state": {
+        "done": "done",
+        "active": "in progress",
+        "pending": "waiting"
+      },
+      "note": "This usually takes a few seconds. You can close this window — syncing continues in the background.",
+      "doneTitle": "Form synced with Meta",
+      "doneText": "{{name}} can now be sent in WhatsApp conversations.",
+      "sendInChat": "Send in a chat"
+    },
+    "submissions": {
+      "title": "Submissions",
+      "count_one": "{{value}} submission",
+      "count_other": "{{value}} submissions",
+      "synced": "Synced with Meta",
+      "export": "Export CSV",
+      "filterBy": "Filter submissions",
+      "tabs": {
+        "all": "All",
+        "today": "Today",
+        "week": "This week"
+      },
+      "search": "Search by name or phone...",
+      "contact": "Contact",
+      "submitted": "Submitted",
+      "actions": "Actions",
+      "openChat": "Open chat",
+      "openChatFor": "Open chat with {{name}}",
+      "results_one": "{{count}} result",
+      "results_other": "{{count}} results",
+      "showing": "Showing {{from}}–{{to}} of {{total}} submissions",
+      "pages": "Submission pages",
+      "noResults": {
+        "title": "No submissions match “{{query}}”",
+        "description": "Try a customer name or phone number."
+      },
+      "emptyFiltered": "No submissions match your filters.",
+      "empty": "No submissions yet.",
+      "notSyncedTitle": "This form isn’t synced yet",
+      "notSyncedText": "Sync it with Meta to send it in conversations and start collecting submissions."
     }
   }
 }
