@@ -13,13 +13,13 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import TopBar from '@/layout/TopBar/TopBar'
 import DateRangeMenu from '@/layout/TopBar/DateRangeMenu'
+import { DEFAULT_DATE_RANGE, rangeDays } from '@/layout/TopBar/dateRange'
 import KpiCard from './components/KpiCard'
 import ConnectedChannels from './components/ConnectedChannels'
 import AutomationPerformance from './components/AutomationPerformance'
 import RecentActivity from './components/RecentActivity'
 import TeamPerformance from './components/TeamPerformance'
 import {
-  DEFAULT_RANGE,
   MOCK_ACTIVITY,
   MOCK_AUTOMATION,
   MOCK_CHANNELS,
@@ -30,7 +30,7 @@ import './Dashboard.scss'
 
 function DashboardPage() {
   const { t } = useTranslation()
-  const [range, setRange] = useState(DEFAULT_RANGE)
+  const [range, setRange] = useState(DEFAULT_DATE_RANGE)
 
   return (
     <div className="omni-dashboard">
@@ -43,7 +43,7 @@ function DashboardPage() {
 
       <section className="omni-dashboard__kpis" aria-label={t('dashboard.kpis.label')}>
         {MOCK_KPIS.map((kpi) => (
-          <KpiCard key={kpi.id} kpi={kpi} range={range} />
+          <KpiCard key={kpi.id} kpi={kpi} range={rangeDays(range)} />
         ))}
       </section>
 

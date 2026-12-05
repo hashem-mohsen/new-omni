@@ -5,9 +5,6 @@
 // Labels are translation keys; names / workflow titles are user data.
 // =============================================================
 
-// Default date range (days) for the header picker
-export const DEFAULT_RANGE = 30
-
 // KPI cards. `format` picks the formatter (number | currency)
 export const MOCK_KPIS = [
   { id: 'totalConversations', icon: 'message-square', value: 12842, delta: 12.5, trend: [9, 7, 8, 6, 3, 8, 6, 9] },

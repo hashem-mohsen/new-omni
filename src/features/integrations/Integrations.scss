@@ -1,0 +1,650 @@
+// =============================================================
+// Integrations (Figma "Integrations") – tabs, app cards, tables, dialogs,
+// drawers. Theme tokens only; logical properties for RTL.
+// =============================================================
+.omni-integrations {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  @media (max-width: 767.98px) {
+    padding: 12px 16px 24px;
+  }
+}
+
+// Figma: the picked tab is navy with a light count (same as the template library)
+.omni-int-tabs {
+  align-self: flex-start;
+  border: 1px solid var(--omni-border);
+  background: var(--omni-surface);
+
+  .omni-segmented__item[aria-checked='true'] {
+    border-color: var(--omni-primary);
+    background: var(--omni-primary);
+    color: var(--omni-primary-fg);
+
+    .omni-segmented__count {
+      background: color-mix(in srgb, var(--omni-primary-fg) 22%, transparent);
+      color: var(--omni-primary-fg);
+    }
+  }
+}
+
+// ---------- Apps grid (cards 268 wide, gap 16) ----------
+.omni-int-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Card: radius 16, border 1, padding 20, gap 12
+.omni-int-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+  transition: border-color 0.2s ease;
+
+  &.is-highlighted {
+    border-color: var(--omni-primary);
+  }
+}
+
+.omni-int-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.omni-int-card__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+
+  h3 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+  }
+
+  p {
+    margin: 0;
+    color: var(--omni-text-muted);
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
+// Button 38px, radius 10, padding 9 16 – full width
+.omni-int-card__action.omni-btn,
+.omni-int-table-btn.omni-btn,
+.omni-int-drawer .omni-btn:not(.omni-btn--ghost):not(.omni-btn--link) {
+  --omni-btn-h: 38px;
+  --omni-btn-px: 16px;
+  border-radius: 10px;
+}
+
+.omni-int-card__action.omni-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+// Tile 44, radius 10, #F5F7FC
+.omni-int-tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--omni-int-tile, 44px);
+  height: var(--omni-int-tile, 44px);
+  border-radius: 10px;
+  background: var(--omni-subtle-bg);
+  color: var(--omni-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+// Status pill: 22px, padding 3 10 3 8, gap 6
+.omni-int-status {
+  flex-shrink: 0;
+}
+
+// ---------- Panels (API keys / Webhooks): radius 16, padding 16, gap 12 ----------
+.omni-int-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+
+  &--empty {
+    justify-content: center;
+    min-height: 272px;
+  }
+}
+
+.omni-int-panel__title {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.omni-int-empty__icon {
+  border-radius: 12px;
+}
+
+// Table: radius 12, border, head on #F7F8FA
+.omni-int-table.omni-table {
+  border-radius: 12px;
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .is-highlighted > * {
+    background: var(--omni-selected-bg);
+  }
+}
+
+.omni-int-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.omni-int-cell__title {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.omni-int-cell__text {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-int-key {
+  color: var(--omni-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-int-strong {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+}
+
+// ---------- Grey note (#F5F7FC, radius 10, padding 10 12) ----------
+.omni-int-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--omni-subtle-bg);
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  line-height: 18px;
+
+  &--hug {
+    align-self: flex-start;
+    max-width: 494px;
+  }
+}
+
+.omni-int-hint {
+  margin: 6px 0 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-int-alert {
+  font-size: 12px;
+}
+
+// ---------- Dialogs ----------
+.omni-int-dialog {
+  --omni-modal-w: 540px;
+
+  .omni-modal__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .omni-input,
+  .omni-select--field .omni-select__button {
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  &--google {
+    --omni-modal-w: 520px;
+  }
+
+  &--smtp {
+    --omni-modal-w: 560px;
+  }
+
+  &--key,
+  &--delivery {
+    --omni-modal-w: 480px;
+  }
+}
+
+// Title row with the app tile: "@ Set up SMTP Email / Send emails from…"
+.omni-int-dialog__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  small {
+    color: var(--omni-text-subtle);
+    font-family: var(--omni-font-body, inherit);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+}
+
+// "OMNI will be able to" (#F7F8FA, radius 10, padding 12 14, gap 8)
+.omni-int-permissions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--omni-subtle-bg);
+
+  p {
+    margin: 0;
+    color: var(--omni-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 500;
+
+    .omni-icon {
+      color: var(--omni-positive);
+    }
+  }
+}
+
+// Form grid: two per row where Figma pairs the fields, one below 576px
+.omni-int-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+
+  .omni-field {
+    min-width: 0;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.omni-int-form__full {
+  grid-column: 1 / -1;
+}
+
+// "Show" inside the password field + red "!" after a failed test
+.omni-int-reveal {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--omni-primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--omni-link);
+  }
+}
+
+.omni-int-invalid {
+  margin-inline-start: 8px;
+  color: var(--omni-negative);
+  font-weight: 700;
+}
+
+// Key box (#0A1131, radius 10, padding 12 14, gap 10) · light variant for the signing secret
+.omni-int-secret {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--omni-toast-dark-bg);
+  color: var(--omni-primary-fg);
+
+  code {
+    overflow-wrap: anywhere;
+    color: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+
+  &--light {
+    min-height: 40px;
+    padding: 10px 12px;
+    border: 1px solid var(--omni-border);
+    background: var(--omni-subtle-bg);
+    color: var(--omni-text-strong);
+
+    .omni-int-copy {
+      background: transparent;
+      color: var(--omni-primary);
+    }
+  }
+}
+
+.omni-int-copy {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--omni-primary-fg) 14%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-int-readonly input {
+  color: var(--omni-text-strong);
+}
+
+.omni-int-readonly {
+  background: var(--omni-subtle-bg);
+}
+
+// Event checkbox cards (radius 10, padding 10 12; picked #F5F7FC)
+.omni-int-events {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+  }
+
+  .omni-choice {
+    padding: 10px 12px;
+    border-radius: 10px;
+
+    &.is-checked {
+      border-color: var(--omni-input-border);
+      background: var(--omni-subtle-bg);
+    }
+  }
+}
+
+.omni-int-signing {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .omni-int-hint {
+    margin: 0;
+  }
+}
+
+.omni-int-payload {
+  max-height: 220px;
+  margin: 6px 0 0;
+  padding: 12px 14px;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--omni-subtle-bg);
+  color: var(--omni-text-strong);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 17px;
+  text-align: start;
+}
+
+// ---------- Drawers ----------
+.omni-int-drawer__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--omni-border);
+
+  &--webhook {
+    align-items: flex-start;
+  }
+}
+
+.omni-int-drawer__heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--omni-text-strong);
+    font-family: var(--omni-font-brand);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+}
+
+.omni-int-drawer__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+
+  .omni-btn.omni-btn {
+    --omni-btn-h: 36px;
+  }
+}
+
+.omni-int-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px 24px;
+  overflow-y: auto;
+
+  h3 {
+    margin: 0 0 8px;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.omni-int-drawer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+// "Connected account   nile.ops@gmail.com"
+.omni-int-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+
+  > div {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  dt {
+    color: var(--omni-text-subtle);
+    font-size: 12px;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.omni-int-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Flow row (#F7F8FA, radius 10, padding 10 12)
+.omni-int-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--omni-subtle-bg);
+}
+
+.omni-int-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  > bdi,
+  > strong {
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  > span {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+}
+
+.omni-int-drawer .omni-btn--link,
+.omni-int-delivery .omni-btn--link {
+  color: var(--omni-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// Delivery row (border, radius 10, padding 10 12, gap 10) – failed: red tint
+.omni-int-delivery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--omni-border);
+  border-radius: 10px;
+
+  &.is-failed {
+    border-color: var(--omni-tone-red-border);
+    background: var(--omni-tone-red-bg);
+
+    .omni-int-row__text > span {
+      color: var(--omni-negative);
+    }
+  }
+}
+
+.omni-int-delivery__dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  &.is-ok {
+    background: var(--omni-positive);
+  }
+
+  &.is-failed {
+    background: var(--omni-negative);
+  }
+}
+
+.omni-int-empty-text {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+}

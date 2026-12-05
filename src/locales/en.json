@@ -54,7 +54,8 @@
     "account": {
       "profile": "My profile",
       "settings": "Settings",
-      "logout": "Log out"
+      "logout": "Log out",
+      "fallbackName": "My account"
     },
     "logout": {
       "title": "Log out of OMNI?",
@@ -77,7 +78,21 @@
     "notifications": "Notifications",
     "range": {
       "label": "Date range",
-      "last": "Last {{count}} days"
+      "presetsLabel": "Quick ranges",
+      "presets": {
+        "today": "Today",
+        "last7": "Last 7 days",
+        "last30": "Last 30 days",
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "custom": "Custom range"
+      },
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "pickEnd": "Pick the end date",
+      "apply": "Apply"
     },
     "plan": "{{name}} plan"
   },
@@ -1798,6 +1813,1661 @@
       "empty": "No submissions yet.",
       "notSyncedTitle": "This form isn’t synced yet",
       "notSyncedText": "Sync it with Meta to send it in conversations and start collecting submissions."
+    }
+  },
+  "automation": {
+    "loading": "Loading automations…",
+    "loadError": "Couldn’t load automations",
+    "retry": "Try again",
+    "clearSearch": "Clear search",
+    "noResults": {
+      "title": "Nothing matches “{{query}}”",
+      "description": "Check the spelling or try another name."
+    },
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "draft": "Draft"
+    },
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "telegram": "Telegram"
+    },
+    "by": "by {{name}}",
+    "filterByStatus": "Filter by status",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "showing": "Showing {{shown}} of {{total}} {{unit}}",
+    "showingRange": "Showing {{from}}–{{to}} of {{total}} {{unit}}",
+    "pages": "Pages of {{unit}}",
+    "emptyFiltered": "Nothing matches your filters.",
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "paused": "Paused",
+      "draft": "Draft"
+    },
+    "units": {
+      "flows": "flows",
+      "chatbots": "chatbots",
+      "rules": "rules"
+    },
+    "edit": "Edit",
+    "moreFor": "More actions for {{name}}",
+    "table": {
+      "actions": "Actions"
+    },
+    "browseTemplates": "Browse templates",
+    "copySuffix": "(copy)",
+    "stepCount_one": "{{count}} step",
+    "stepCount_other": "{{count}} steps",
+    "triggers": {
+      "conversation": "New conversation",
+      "webhook": "Webhook received",
+      "form": "Form submitted",
+      "keyword": "First message or “menu”"
+    },
+    "toast": {
+      "duplicated": "“{{name}}” duplicated as a draft",
+      "renamed": "Renamed to “{{name}}”",
+      "deleted": "“{{name}}” deleted",
+      "status": {
+        "active": "“{{name}}” is active",
+        "paused": "“{{name}}” paused",
+        "draft": "“{{name}}” deactivated"
+      }
+    },
+    "rename": {
+      "label": "Name",
+      "required": "Enter a name.",
+      "save": "Save"
+    },
+    "create": {
+      "subtitle": "Choose how you want to start.",
+      "continue": "Continue",
+      "flows": {
+        "title": "Create a flow",
+        "scratch": {
+          "title": "Start from scratch",
+          "text": "Build your own workflow on an empty canvas."
+        },
+        "template": {
+          "title": "Use a template",
+          "text": "Start from a ready-made automation and customize it."
+        },
+        "ai": {
+          "title": "Create with AI",
+          "text": "Describe what should happen and get a draft to review."
+        }
+      },
+      "chatbots": {
+        "title": "Create a chatbot",
+        "scratch": {
+          "title": "Start blank",
+          "text": "Add a welcome message, options and answers yourself."
+        },
+        "template": {
+          "title": "Use a template",
+          "text": "Welcome menu, FAQ assistant or intake chatbot."
+        },
+        "ai": {
+          "title": "Create with AI",
+          "text": "Describe the conversation and review the draft."
+        }
+      }
+    },
+    "ai": {
+      "badge": "AI",
+      "subtitle": "Describe what should happen. We’ll build a draft you can review and edit.",
+      "describe": "Describe the automation",
+      "required": "Describe what should happen.",
+      "tryExample": "Try an example",
+      "note": "AI uses only the triggers, actions and integrations available in your workspace. Nothing runs until you publish.",
+      "failed": "Couldn’t generate a draft. Try again.",
+      "generate": "Generate draft",
+      "generating": "Generating…",
+      "draftSubtitle": "Generated from your description. Review each step before publishing.",
+      "built_one": "AI built {{count}} step from your description. Check each step — especially the Google Sheets columns — then publish.",
+      "built_other": "AI built {{count}} steps from your description. Check each step — especially the Google Sheets columns — then publish.",
+      "flows": {
+        "title": "Create a flow with AI",
+        "placeholder": "When a new WhatsApp conversation starts, welcome the customer and ask which service they need…",
+        "draftName": "Untitled flow (AI draft)"
+      },
+      "chatbots": {
+        "title": "Create a chatbot with AI",
+        "placeholder": "Greet customers, show a menu of our services and FAQs, and hand over to a person when asked…",
+        "draftName": "Untitled chatbot (AI draft)"
+      },
+      "examples": {
+        "instagram": {
+          "label": "Collect leads from Instagram DMs",
+          "prompt": "When someone sends us an Instagram DM, welcome them, ask for their name, what they need and their phone number, then add the “Lead” label and assign them to the Sales team."
+        },
+        "reminder": {
+          "label": "Send a reminder before appointments",
+          "prompt": "When an appointment is booked in Google Calendar, wait until one day before it and send the customer a WhatsApp reminder template."
+        },
+        "vip": {
+          "label": "Route VIP customers to their agent",
+          "prompt": "When a new WhatsApp conversation starts, check if the contact has the VIP label. VIPs go to their own agent; everyone else goes to the next available agent."
+        }
+      }
+    },
+    "flows": {
+      "title": "Flows",
+      "subtitle": "Visual workflows that connect triggers, conditions and actions across your channels and tools.",
+      "create": "Create flow",
+      "search": "Search flows...",
+      "triggerFilter": "Trigger",
+      "allTriggers": "All triggers",
+      "untitled": "Untitled flow",
+      "editorSubtitle": "Add a trigger, then the steps that follow it.",
+      "renameTitle": "Rename flow",
+      "table": {
+        "flow": "Flow",
+        "trigger": "Trigger",
+        "channel": "Channel",
+        "edited": "Last edited",
+        "status": "Status"
+      },
+      "actions": {
+        "edit": "Edit flow",
+        "rename": "Rename",
+        "duplicate": "Duplicate",
+        "pause": "Pause flow",
+        "resume": "Resume flow",
+        "delete": "Delete flow"
+      },
+      "delete": {
+        "title": "Delete “{{name}}”?",
+        "description": "The flow and its steps will be removed. Conversations it already handled aren’t affected."
+      },
+      "empty": {
+        "title": "No flows yet",
+        "description": "Start from a template or build a workflow from scratch with triggers, conditions and actions."
+      }
+    },
+    "chatbots": {
+      "title": "Chatbots",
+      "subtitle": "Automated conversations that welcome customers, answer questions and collect their details.",
+      "create": "Create chatbot",
+      "search": "Search chatbots...",
+      "channelFilter": "Channel",
+      "allChannels": "All channels",
+      "untitled": "Untitled chatbot",
+      "editorSubtitle": "Add the blocks of the conversation and try it in the test chat.",
+      "renameTitle": "Rename chatbot",
+      "addBlock": "Add block",
+      "table": {
+        "chatbot": "Chatbot",
+        "channel": "Channel",
+        "steps": "Steps",
+        "edited": "Last edited",
+        "status": "Status"
+      },
+      "actions": {
+        "edit": "Edit chatbot",
+        "rename": "Rename",
+        "duplicate": "Duplicate",
+        "deactivate": "Deactivate",
+        "activate": "Activate",
+        "delete": "Delete chatbot"
+      },
+      "delete": {
+        "title": "Delete “{{name}}”?",
+        "description": "The chatbot will stop answering immediately. Conversations it already handled stay in the inbox."
+      },
+      "empty": {
+        "title": "No chatbots yet",
+        "description": "Build a chatbot that greets customers, presents your services and directs them to the right team."
+      }
+    },
+    "rules": {
+      "title": "Comment to DM",
+      "subtitle": "Send an automatic Instagram direct message when someone comments on your posts.",
+      "create": "Create rule",
+      "search": "Search rules...",
+      "accountFilter": "Instagram account",
+      "allAccounts": "All accounts",
+      "renameTitle": "Rename rule",
+      "created": "“{{name}}” created",
+      "saved": "“{{name}}” saved",
+      "table": {
+        "rule": "Rule",
+        "account": "Instagram account",
+        "keywords": "Keywords",
+        "edited": "Last edited",
+        "status": "Status"
+      },
+      "actions": {
+        "edit": "Edit rule",
+        "duplicate": "Duplicate",
+        "pause": "Pause rule",
+        "resume": "Resume rule",
+        "activate": "Activate rule",
+        "delete": "Delete rule"
+      },
+      "delete": {
+        "title": "Delete “{{name}}”?",
+        "description": "New comments won’t trigger this DM anymore. Messages already sent stay in the conversations."
+      },
+      "empty": {
+        "title": "No comment rules yet",
+        "description": "Choose an Instagram post or keyword, then write the DM customers receive when they comment."
+      },
+      "errors": {
+        "name": "Give the rule a name.",
+        "posts": "Choose at least one post.",
+        "keywords": "Add at least one keyword.",
+        "message": "The direct message can’t be empty.",
+        "linkText": "Add the button text.",
+        "linkUrl": "Add the link.",
+        "linkInvalid": "Enter a valid link, e.g. nileretail.com/prices."
+      },
+      "dialog": {
+        "createTitle": "Create comment rule",
+        "editTitle": "Edit comment rule",
+        "subtitle": "When someone comments with a keyword, send them a direct message.",
+        "save": "Save rule",
+        "name": "Rule name",
+        "namePlaceholder": "e.g. Price inquiries",
+        "account": "Instagram account",
+        "applyTo": "Apply to",
+        "anyPost": "Any post or reel",
+        "specificPosts": "Specific posts",
+        "posts": "Posts",
+        "post": "Post {{n}}",
+        "selected_one": "{{count}} selected",
+        "selected_other": "{{count}} selected",
+        "keywords": "Keywords",
+        "keywordsHint": "Matches when a comment contains any of these words. Not case-sensitive.",
+        "keywordPlaceholder": "Type a keyword and press Enter",
+        "addKeyword": "Add keyword...",
+        "removeKeyword": "Remove {{keyword}}",
+        "message": "Direct message",
+        "messagePlaceholder": "Write the message customers receive",
+        "link": "Link button",
+        "optional": "(optional)",
+        "linkText": "Button text",
+        "linkUrl": "Link",
+        "turnOn": "Turn on rule after saving"
+      }
+    },
+    "library": {
+      "title": "Template library",
+      "subtitle": "Start from a ready-made automation, then customize its messages, questions and steps.",
+      "filterBy": "Filter templates",
+      "search": "Search templates...",
+      "tabs": {
+        "all": "All",
+        "chatbot": "WhatsApp chatbots",
+        "event": "External event automations"
+      },
+      "categories": {
+        "chatbot": "WhatsApp chatbot",
+        "event": "External event"
+      },
+      "use": "Use template",
+      "useNamed": "Use template: {{name}}",
+      "empty": "No templates here yet.",
+      "inside_one": "What’s inside · {{count}} step",
+      "inside_other": "What’s inside · {{count}} steps",
+      "useOn": "Use on",
+      "draftNote": "We’ll create a draft copy. Customize the messages, questions and teams, then publish when you’re ready.",
+      "stepTypes": {
+        "trigger": "Trigger",
+        "message": "Message",
+        "question": "Question",
+        "condition": "Condition",
+        "wait": "Wait",
+        "assign": "Team",
+        "label": "Label",
+        "task": "Task",
+        "sheets": "Google Sheets",
+        "template": "Template",
+        "email": "Email",
+        "http": "HTTP request"
+      },
+      "items": {
+        "intake": {
+          "name": "Customer intake & routing",
+          "description": "Collects the customer’s details and routes them by the service they request.",
+          "steps": [
+            "New conversation",
+            "Welcome message",
+            "Ask for the customer’s name",
+            "Ask which service they need",
+            "Branch by service",
+            "Assign to the matching team",
+            "Confirm to the customer"
+          ]
+        },
+        "serviceMenu": {
+          "name": "Service menu & FAQ",
+          "description": "Welcomes customers, presents your services and answers common questions.",
+          "steps": [
+            "New conversation",
+            "Welcome message",
+            "Show the menu",
+            "Our services",
+            "Delivery times",
+            "Returns policy",
+            "Was this helpful?",
+            "Talk to a person",
+            "Goodbye message"
+          ]
+        },
+        "appointment": {
+          "name": "Appointment request",
+          "description": "Asks for the service, preferred date and contact details.",
+          "steps": [
+            "New conversation",
+            "Welcome message",
+            "Ask which service",
+            "Ask for the preferred date",
+            "Ask for a phone number",
+            "Confirm the request"
+          ]
+        },
+        "orderStatus": {
+          "name": "Order status lookup",
+          "description": "Asks for the order number and replies with its status from your store.",
+          "steps": [
+            "New conversation",
+            "Ask for the order number",
+            "Look up the order",
+            "Send the order status"
+          ]
+        },
+        "leadCapture": {
+          "name": "Lead capture",
+          "description": "Collects the name and need of new contacts and labels them as leads.",
+          "steps": [
+            "New conversation",
+            "Welcome message",
+            "Ask for the name",
+            "Ask what they’re looking for",
+            "Add the “Lead” label"
+          ]
+        },
+        "feedback": {
+          "name": "Feedback survey",
+          "description": "Asks for a rating and creates a follow-up task for low scores.",
+          "steps": [
+            "New conversation",
+            "Ask for a rating from 1 to 5",
+            "Check the rating",
+            "Thank the customer",
+            "Create a follow-up task"
+          ]
+        },
+        "newOrder": {
+          "name": "New order → WhatsApp confirmation",
+          "description": "When your store sends an order webhook, send a confirmation template.",
+          "steps": [
+            "Webhook received: new order",
+            "Check the customer has WhatsApp",
+            "Send the order confirmation template"
+          ]
+        },
+        "formToSheets": {
+          "name": "Form submission → Google Sheets",
+          "description": "Adds a row to a sheet every time a WhatsApp form is submitted.",
+          "steps": [
+            "Form submitted",
+            "Add a row to the sheet"
+          ]
+        },
+        "calendarReminder": {
+          "name": "Calendar booking → WhatsApp reminder",
+          "description": "Sends a reminder template before each booked appointment.",
+          "steps": [
+            "New calendar booking",
+            "Wait until 1 day before",
+            "Send the reminder template"
+          ]
+        },
+        "abandonedCart": {
+          "name": "Abandoned cart → WhatsApp reminder",
+          "description": "Reminds the customer about their cart a few hours later.",
+          "steps": [
+            "Webhook received: cart abandoned",
+            "Wait 2 hours",
+            "Send the cart reminder template"
+          ]
+        },
+        "paymentReceived": {
+          "name": "Payment received → receipt",
+          "description": "Sends a receipt template as soon as a payment is confirmed.",
+          "steps": [
+            "Webhook received: payment confirmed",
+            "Send the receipt template"
+          ]
+        }
+      }
+    },
+    "nodes": {
+      "addRowTo": "Add row to “{{sheet}}”",
+      "savedAs": "Saved as {{field}}",
+      "buttons": "Buttons: {{list}}",
+      "groups": {
+        "trigger": "Trigger",
+        "message": "Message",
+        "template": "Template",
+        "question": "Question",
+        "logic": "Logic",
+        "team": "Team",
+        "sheets": "Google Sheets",
+        "integration": "Integration"
+      },
+      "defaults": {
+        "trigger": "Trigger",
+        "message": "Message",
+        "template": "Send template",
+        "question": "Question",
+        "condition": "Condition",
+        "wait": "Wait",
+        "assign": "Team",
+        "label": "Add label",
+        "task": "Create task",
+        "sheets": "Add a row",
+        "email": "Send email",
+        "http": "HTTP request"
+      }
+    },
+    "editor": {
+      "canvas": "Canvas",
+      "zoom": "Zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit",
+      "addUnder": "Add a step under “{{label}}”",
+      "saveDraft": "Save draft",
+      "publish": "Publish",
+      "publishChanges": "Publish changes",
+      "published": "“{{name}}” published",
+      "savedDraft": "“{{name}}” saved as a draft",
+      "notFound": "This automation doesn’t exist anymore",
+      "issueOne": "1 step needs attention before you can publish: {{detail}}.",
+      "issueMany_one": "{{count}} step needs attention before you can publish.",
+      "issueMany_other": "{{count}} steps need attention before you can publish.",
+      "issueDetail": {
+        "text": "write the message for “{{name}}”",
+        "question": "write the question for “{{name}}”",
+        "buttons": "add buttons for “{{name}}”",
+        "spreadsheet": "choose a spreadsheet for “{{name}}”"
+      },
+      "errors": {
+        "text": "Write the message",
+        "question": "Write the question",
+        "buttons": "Add at least one button",
+        "spreadsheet": "Choose a spreadsheet"
+      }
+    },
+    "panel": {
+      "titles": {
+        "trigger": "Trigger",
+        "message": "Send message",
+        "template": "Send template",
+        "question": "Ask a question",
+        "condition": "Condition",
+        "wait": "Wait",
+        "assign": "Assign to agent",
+        "label": "Add label",
+        "task": "Create task",
+        "sheets": "Google Sheets · Add a row",
+        "email": "Send email",
+        "http": "HTTP request"
+      },
+      "stepName": "Step name",
+      "trigger": "Starts when",
+      "details": "Details",
+      "detailsHints": {
+        "condition": "e.g. Label is VIP",
+        "wait": "e.g. 2 hours",
+        "assign": "e.g. Support team",
+        "label": "e.g. Lead",
+        "task": "e.g. Call the lead within 24 hours",
+        "email": "e.g. Your appointment is confirmed.",
+        "http": "e.g. POST /contacts"
+      },
+      "question": "Question",
+      "answerType": "Answer type",
+      "answerTypes": {
+        "buttons": "Buttons",
+        "text": "Text",
+        "number": "Number"
+      },
+      "buttons": "Buttons",
+      "buttonsPlaceholder": "Sales · Support · Orders",
+      "buttonsHint": "Each button creates a branch on the canvas.",
+      "saveAs": "Save answer as",
+      "dontSave": "Don’t save",
+      "noAnswer": "If no answer after",
+      "timeouts": {
+        "none": "Keep waiting",
+        "support10": "10 minutes → Assign to Support team",
+        "support30": "30 minutes → Assign to Support team",
+        "end60": "1 hour → End the conversation"
+      },
+      "account": "Connected account",
+      "spreadsheet": "Spreadsheet",
+      "chooseSpreadsheet": "Choose a spreadsheet",
+      "spreadsheetRequired": "Required — pick the sheet to add rows to.",
+      "columns": "Columns",
+      "columnsAfter": "Map after choosing a sheet",
+      "columnsPlaceholder": "e.g. Order number, phone, name",
+      "message": "Message",
+      "templateText": "Template message",
+      "deleteStep": "Delete step"
+    },
+    "palette": {
+      "label": "Steps you can add",
+      "groups": {
+        "triggers": "Triggers",
+        "messages": "Messages",
+        "logic": "Logic",
+        "team": "Team",
+        "integrations": "Integrations"
+      },
+      "items": {
+        "conversation": "New conversation",
+        "webhook": "Webhook received",
+        "form": "Form submitted",
+        "message": "Send message",
+        "question": "Ask a question",
+        "template": "Send template",
+        "condition": "Condition",
+        "wait": "Wait",
+        "assign": "Assign to agent",
+        "label": "Add label",
+        "task": "Create task",
+        "sheets": "Google Sheets",
+        "email": "Send email",
+        "http": "HTTP request"
+      }
+    },
+    "preview": {
+      "title": "Test conversation",
+      "restart": "Restart",
+      "note": "Preview only — no messages are sent to customers.",
+      "hi": "Hi",
+      "handover": "Connecting you with our team…"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Monitor conversations, team performance and messaging activity across your channels.",
+    "loading": "Loading reports…",
+    "loadError": "Couldn’t load reports",
+    "retry": "Try again",
+    "exportCsv": "Export CSV",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "telegram": "Telegram"
+    },
+    "kpis": {
+      "label": "Key figures",
+      "activeConversations": "Active conversations",
+      "completedTasks": "Completed tasks",
+      "whatsappAccounts": "Connected WhatsApp accounts",
+      "messages": "Messages",
+      "vsPrevious": "{{value}} vs. previous period",
+      "dueToday_one": "{{count}} due today",
+      "dueToday_other": "{{count}} due today",
+      "healthy": "All connections healthy",
+      "needsAttention_one": "{{count}} needs attention",
+      "needsAttention_other": "{{count}} need attention"
+    },
+    "volume": {
+      "title": "Message volume",
+      "subtitle": "Received and sent messages per day",
+      "subtitleWeekly": "Received and sent messages per week",
+      "received": "Received",
+      "sent": "Sent"
+    },
+    "agents": {
+      "title": "Agent performance",
+      "agent": "Agent",
+      "assigned": "Assigned chats",
+      "open_now": "Open now",
+      "completed": "Completed tasks",
+      "status": "Status",
+      "open": "View performance of {{name}}",
+      "empty": "No agents yet.",
+      "pages": "Agent pages"
+    },
+    "roles": {
+      "seniorModerator": "Senior moderator",
+      "moderator": "Moderator"
+    },
+    "agentStatus": {
+      "online": "Online",
+      "capacity": "At capacity",
+      "away": "Away"
+    },
+    "drawer": {
+      "vipAgent": "VIP agent",
+      "vip": "VIP",
+      "accounts": "Accounts handled",
+      "chats_one": "{{count}} chat",
+      "chats_other": "{{count}} chats",
+      "openConversations": "Open conversations",
+      "open": "Open",
+      "openNamed": "Open the conversation with {{name}}",
+      "noOpen": "No open conversations.",
+      "viewInAgents": "View in Agents"
+    },
+    "empty": {
+      "title": "No activity to report yet",
+      "description": "Reports fill in automatically once customers start messaging you on a connected channel.",
+      "connect": "Connect a channel",
+      "channelsSoon": "Available once the Channels page is ready",
+      "inbox": "Go to Inbox"
+    },
+    "export": {
+      "title": "Export report",
+      "subtitle": "Download the data behind this report as CSV files.",
+      "dateRange": "Date range",
+      "include": "Include",
+      "note": "Large exports are prepared in the background — we’ll email you a download link when they’re ready.",
+      "sections": {
+        "conversations": {
+          "title": "Conversations summary",
+          "text": "Active and completed conversations by day"
+        },
+        "volume": {
+          "title": "Message volume",
+          "text": "Received and sent messages by day"
+        },
+        "agents": {
+          "title": "Agent performance",
+          "text": "Assigned chats, open chats and completed tasks"
+        },
+        "campaigns": {
+          "title": "Campaigns",
+          "text": "Accounts, agents and status per campaign"
+        }
+      },
+      "ready": "Your export is ready",
+      "readyText_one": "{{count}} CSV file · {{range}}",
+      "readyText_other": "{{count}} CSV files · {{range}}",
+      "download": "Download",
+      "files": {
+        "conversations": "conversations",
+        "volume": "message-volume",
+        "agents": "agent-performance",
+        "campaigns": "campaigns"
+      }
+    },
+    "csv": {
+      "date": "Date",
+      "active": "Active conversations",
+      "completed": "Completed",
+      "received": "Received",
+      "sent": "Sent",
+      "agent": "Agent",
+      "role": "Role",
+      "assigned": "Assigned chats",
+      "open": "Open now",
+      "status": "Status",
+      "campaign": "Campaign",
+      "accounts": "Accounts",
+      "agents": "Agents"
+    }
+  },
+  "integrations": {
+    "title": "Integrations",
+    "subtitle": "Connect business tools and developer access to use inside your automation flows.",
+    "loading": "Loading integrations…",
+    "loadError": "Couldn’t load integrations",
+    "retry": "Try again",
+    "tabsLabel": "Integration type",
+    "tabs": {
+      "apps": "Apps",
+      "keys": "API keys",
+      "webhooks": "Webhooks"
+    },
+    "actions": "Actions",
+    "manage": "Manage",
+    "connect": "Connect",
+    "manageNamed": "Manage {{name}}",
+    "connectNamed": "Connect {{name}}",
+    "status": {
+      "connected": "Connected",
+      "disconnected": "Not connected"
+    },
+    "show": "Show",
+    "hide": "Hide",
+    "copy": "Copy",
+    "copied": "Copied",
+    "apps": {
+      "googleSheets": {
+        "description": "Add and update rows from your flows.",
+        "use": "Use Sheets in your automation flows.",
+        "permissions": [
+          "See, edit and create spreadsheets you choose",
+          "Add rows from your flows"
+        ]
+      },
+      "googleCalendar": {
+        "description": "Create events and send booking reminders.",
+        "use": "Use Calendar in your automation flows.",
+        "permissions": [
+          "See and create events in calendars you choose",
+          "Send booking reminders from your flows"
+        ]
+      },
+      "googleDrive": {
+        "description": "Save files and attachments to folders.",
+        "use": "Use Drive in your automation flows.",
+        "permissions": [
+          "See and upload files in folders you choose",
+          "Save conversation attachments from your flows"
+        ]
+      },
+      "googleDocs": {
+        "description": "Generate documents from conversation data.",
+        "use": "Use Docs in your automation flows.",
+        "permissions": [
+          "Create documents in folders you choose",
+          "Fill documents with conversation data"
+        ]
+      },
+      "smtp": {
+        "description": "Send emails from your own mail server."
+      },
+      "mysql": {
+        "description": "Read and write records in your database."
+      },
+      "externalApi": {
+        "description": "Call any REST API as a step in a flow."
+      }
+    },
+    "google": {
+      "title": "Connect {{name}}",
+      "signIn": "Sign in with Google",
+      "ableTo": "OMNI will be able to",
+      "note": "You’ll sign in with Google in a new window. You can disconnect at any time from this page."
+    },
+    "fields": {
+      "host": "Host",
+      "port": "Port",
+      "username": "Username",
+      "password": "Password",
+      "encryption": "Encryption",
+      "fromName": "From name",
+      "fromEmail": "From email",
+      "testEmail": "Send a test email to",
+      "database": "Database",
+      "ssl": "SSL",
+      "name": "Name",
+      "baseUrl": "Base URL",
+      "auth": "Authentication",
+      "token": "Token",
+      "headerName": "Header name",
+      "headerValue": "Key",
+      "headers": "Default headers",
+      "description": "Description",
+      "smtpHost": "SMTP host"
+    },
+    "placeholders": {
+      "headers": "Content-Type: application/json",
+      "baseUrl": "https://"
+    },
+    "options": {
+      "encryption": {
+        "tls": "TLS",
+        "ssl": "SSL",
+        "none": "None"
+      },
+      "ssl": {
+        "required": "Required",
+        "preferred": "Preferred",
+        "disabled": "Disabled"
+      },
+      "auth": {
+        "none": "None",
+        "bearer": "Bearer token",
+        "basic": "Basic auth",
+        "apiKey": "API key header"
+      }
+    },
+    "settings": {
+      "tryAgain": "Try again",
+      "saveChanges": "Save changes",
+      "keepSecret": "Leave blank to keep the current one",
+      "smtp": {
+        "title": "Set up SMTP Email",
+        "subtitle": "Send emails from your own mail server in your flows.",
+        "submit": "Send test & save",
+        "testEmailHint": "We’ll send a test message before saving.",
+        "failed": "Test email failed: authentication was rejected by {{host}}. Check the username and password."
+      },
+      "mysql": {
+        "title": "Connect MySQL",
+        "subtitle": "Read and write records in your database from automation flows.",
+        "submit": "Test & connect",
+        "notice": "Use a database user with access only to the tables your flows need. Allow connections from OMNI’s IP addresses in your firewall.",
+        "failed": "Couldn’t connect to {{host}}: access denied for user “{{user}}”. Check the username and password."
+      },
+      "externalApi": {
+        "title": "Connect an external API",
+        "subtitle": "Save a base URL and credentials, then call it with an HTTP request step in your flows.",
+        "submit": "Save connection"
+      }
+    },
+    "errors": {
+      "required": "This field is required.",
+      "port": "Enter a port between 1 and 65535.",
+      "email": "Enter a valid email address.",
+      "https": "Enter a URL that starts with https://",
+      "events": "Pick at least one event."
+    },
+    "drawer": {
+      "account": "Connected account",
+      "server": "Server",
+      "sender": "Sends as",
+      "database": "Database",
+      "connectionName": "Name",
+      "baseUrl": "Base URL",
+      "auth": "Authentication",
+      "connectedBy": "Connected by",
+      "lastUsed": "Last used",
+      "usedIn_one": "Used in {{count}} flow",
+      "usedIn_other": "Used in {{count}} flows",
+      "notUsed": "Not used in any flow yet",
+      "open": "Open",
+      "openNamed": "Open the flow {{name}}",
+      "disconnectWarning_one": "Disconnecting stops this flow at the {{name}} step until you reconnect.",
+      "disconnectWarning_other": "Disconnecting stops these {{count}} flows at the {{name}} step until you reconnect.",
+      "reconnect": "Reconnect",
+      "editSettings": "Edit settings",
+      "disconnect": "Disconnect"
+    },
+    "flowNotes": {
+      "quoteRow": "Adds a row per quote request",
+      "orderRow": "Adds a row for order requests",
+      "bookingEvent": "Creates the booking event",
+      "confirmationEmail": "Sends the confirmation email"
+    },
+    "keys": {
+      "title": "API keys",
+      "name": "Name",
+      "key": "Key",
+      "createdBy": "Created by",
+      "lastUsed": "Last used",
+      "revoke": "Revoke",
+      "revokeNamed": "Revoke {{name}}",
+      "revokeTitle": "Revoke “{{name}}”?",
+      "revokeText": "Any system using this key will stop working immediately. This can’t be undone — create a new key if you need access again.",
+      "revokeConfirm": "Revoke key",
+      "note": "Keys give full access to your workspace’s API. Keep them secret and revoke any key you no longer use.",
+      "emptyTitle": "No API keys yet",
+      "emptyText": "Create a key to let your own systems read and write data in your workspace.",
+      "create": "Create API key",
+      "createTitle": "Create API key",
+      "createSubtitle": "Give the key a name so you know where it’s used.",
+      "createSubmit": "Create key",
+      "namePlaceholder": "e.g. Store backend",
+      "descriptionPlaceholder": "e.g. Server-to-server",
+      "createdTitle": "API key created",
+      "copiedConfirm": "I’ve copied the key",
+      "copyNow": "Copy this key now. For your security, you won’t be able to see it again.",
+      "copyKey": "Copy the API key"
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "add": "Add webhook",
+      "docs": "View API docs",
+      "docsSoon": "Coming soon",
+      "emptyTitle": "No webhooks yet",
+      "emptyText": "Add a webhook to send OMNI events to your systems, or to trigger an automation flow when your system sends an event.",
+      "endpoint": "Endpoint",
+      "events": "Events",
+      "lastDelivery": "Last delivery",
+      "statusLabel": "Status",
+      "status": {
+        "active": "Active",
+        "disabled": "Disabled",
+        "failing": "Failing"
+      },
+      "added": "Added {{time}}",
+      "addedNow": "Added just now",
+      "eventCount_one": "{{count}} event",
+      "eventCount_other": "{{count}} events",
+      "eventMore_one": "{{name}} +{{count}}",
+      "eventMore_other": "{{name}} +{{count}}",
+      "noDeliveries": "No deliveries yet",
+      "addTitle": "Add webhook",
+      "editTitle": "Edit webhook",
+      "dialogSubtitle": "OMNI sends a POST request to your endpoint when these events happen.",
+      "endpointUrl": "Endpoint URL",
+      "sendEvents": "Send these events",
+      "signingSecret": "Signing secret",
+      "copySecret": "Copy the signing secret",
+      "signingHint": "Use it to verify that requests come from OMNI.",
+      "sendTest": "Send test event",
+      "edit": "Edit",
+      "disable": "Disable",
+      "enable": "Enable",
+      "recent": "Recent deliveries",
+      "view": "View",
+      "retry": "Retry",
+      "retryNote": "Failed deliveries are retried automatically. If your endpoint keeps failing, the webhook is disabled and admins are notified."
+    },
+    "events": {
+      "newConversation": {
+        "title": "New conversation",
+        "text": "When a customer starts a conversation"
+      },
+      "messageReceived": {
+        "title": "Message received",
+        "text": "Every incoming customer message"
+      },
+      "contactCreated": {
+        "title": "Contact created",
+        "text": "When a contact is added"
+      },
+      "formSubmitted": {
+        "title": "Form submitted",
+        "text": "When a WhatsApp form is submitted"
+      },
+      "taskCompleted": {
+        "title": "Task completed",
+        "text": "When an agent completes a task"
+      },
+      "test": {
+        "title": "Test event"
+      }
+    },
+    "deliveries": {
+      "code": {
+        "200": "200 OK",
+        "500": "500 Server error"
+      },
+      "ms_one": "{{count}} ms",
+      "ms_other": "{{count}} ms",
+      "attempts_one": "{{count}} attempt",
+      "attempts_other": "{{count}} attempts",
+      "labels": {
+        "response": "Response",
+        "duration": "Response time",
+        "attempts": "Attempts",
+        "endpoint": "Endpoint",
+        "payload": "Request body"
+      }
+    },
+    "time": {
+      "never": "Never",
+      "now": "Just now",
+      "todayAt": "Today, {{time}}",
+      "yesterdayAt": "Yesterday, {{time}}",
+      "minutes_one": "{{count}} min ago",
+      "minutes_other": "{{count}} min ago"
+    },
+    "toast": {
+      "connected": "{{name}} connected",
+      "connectedText": "{{account}} · Available as a step in your flows.",
+      "connectedKind": {
+        "smtp": "Test email sent to {{email}} · Available as a step in your flows.",
+        "mysql": "Connection tested · Available as a step in your flows.",
+        "externalApi": "Available as an HTTP request step in your flows."
+      },
+      "useInFlow": "Use in a flow",
+      "settingsSaved": "{{name}} settings saved",
+      "disconnected": "{{name}} disconnected",
+      "revoked": "“{{name}}” was revoked",
+      "delivered": "Test event delivered",
+      "deliveredText": "Your endpoint responded with 200 OK.",
+      "viewLog": "View log",
+      "webhookUpdated": "Webhook updated",
+      "webhookDisabled": "{{url}} disabled",
+      "webhookEnabled": "{{url}} enabled",
+      "retried": "{{event}} delivered"
+    },
+    "optional": "(optional)"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your workspace, team access and preferences.",
+    "navLabel": "Settings sections",
+    "loading": "Loading settings…",
+    "loadError": "Couldn’t load settings",
+    "retry": "Try again",
+    "saveChanges": "Save changes",
+    "edit": "Edit",
+    "view": "View",
+    "actions": "Actions",
+    "listSeparator": ", ",
+    "sections": {
+      "general": "General",
+      "labels": "Labels",
+      "roles": "Roles & permissions",
+      "notifications": "Notifications",
+      "subscription": "Subscription"
+    },
+    "leave": {
+      "title": "Discard unsaved changes?",
+      "text": "Your changes on this page haven’t been saved. If you leave now, they’ll be lost.",
+      "confirm": "Discard changes"
+    },
+    "unsaved": {
+      "label": "Unsaved changes",
+      "text": "You have unsaved changes",
+      "discard": "Discard"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "url": "Use lowercase letters, numbers and hyphens only.",
+      "email": "Enter a valid email address.",
+      "logoType": "Choose a PNG or JPG image.",
+      "logoSize": "The image must be 2 MB or smaller.",
+      "labelDuplicate": "A label called “{{name}}” already exists. Choose a different name.",
+      "roleDuplicate": "A role called “{{name}}” already exists. Choose a different name.",
+      "tooLong": "Use {{max}} characters or fewer."
+    },
+    "general": {
+      "title": "Workspace",
+      "subtitle": "Basic details shown across OMNI and to your team.",
+      "changeLogo": "Change logo",
+      "name": "Workspace name",
+      "url": "Workspace URL",
+      "language": "Default language",
+      "direction": "Text direction",
+      "timeZone": "Time zone",
+      "dateFormat": "Date format",
+      "languages": {
+        "en": "English",
+        "ar": "Arabic"
+      },
+      "directions": {
+        "ltr": "Left to right (LTR)",
+        "rtl": "Right to left (RTL)"
+      },
+      "zones": {
+        "Africa_Cairo": "Cairo",
+        "Asia_Riyadh": "Riyadh",
+        "Asia_Dubai": "Dubai",
+        "Asia_Amman": "Amman",
+        "Asia_Kuwait": "Kuwait",
+        "Asia_Qatar": "Doha",
+        "Europe_London": "London",
+        "UTC": "UTC"
+      },
+      "note": "Switching to Arabic sets the interface to right-to-left (RTL) for everyone in this workspace."
+    },
+    "labels": {
+      "title": "Labels",
+      "subtitle": "Organize contacts and conversations. Labels appear in Inbox, Contacts and campaign audiences.",
+      "create": "Create label",
+      "label": "Label",
+      "usedOn": "Used on",
+      "createdBy": "Created by",
+      "contacts_one": "{{count}} contact",
+      "contacts_other": "{{count}} contacts",
+      "editNamed": "Edit {{name}}",
+      "emptyTitle": "No labels yet",
+      "emptyText": "Create labels to organize contacts and conversations.",
+      "createTitle": "Create label",
+      "createSubtitle": "Use labels to organize contacts and conversations.",
+      "editTitle": "Edit label",
+      "name": "Label name",
+      "namePlaceholder": "e.g. Wholesale",
+      "color": "Color",
+      "colorN": "Color {{n}}",
+      "description": "Description",
+      "descriptionPlaceholder": "e.g. Customers buying in bulk",
+      "preview": "Preview",
+      "usedNote_one": "Used on {{count}} contact. Renaming updates it everywhere it’s used.",
+      "usedNote_other": "Used on {{count}} contacts. Renaming updates it everywhere it’s used.",
+      "delete": "Delete label",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteText_zero": "It isn’t used on any contact yet. Automations that use this label will stop matching it.",
+      "deleteText_one": "It will be removed from {{count}} contact and their conversations. Automations that use this label will stop matching it.",
+      "deleteText_other": "It will be removed from {{count}} contacts and their conversations. Automations that use this label will stop matching it."
+    },
+    "modules": {
+      "inbox": {
+        "title": "Inbox",
+        "text": "Read and reply to conversations"
+      },
+      "agents": {
+        "title": "Agents",
+        "text": "Assign chats, set VIP agents and distribution"
+      },
+      "contacts": {
+        "title": "Contacts",
+        "text": "View and edit customer records"
+      },
+      "tasks": {
+        "title": "Tasks",
+        "text": "Create and assign follow-ups"
+      },
+      "calls": {
+        "title": "Calls",
+        "text": "Call logs, call flows and voice settings"
+      },
+      "campaigns": {
+        "title": "Campaigns",
+        "text": "Campaigns, ads, templates and forms"
+      },
+      "automation": {
+        "title": "Automation",
+        "text": "Flows, chatbots and templates"
+      },
+      "reports": {
+        "title": "Reports",
+        "text": "Dashboards and exports"
+      },
+      "channels": {
+        "title": "Channels & Integrations",
+        "text": "Connections and developer access"
+      }
+    },
+    "roles": {
+      "title": "Roles & permissions",
+      "subtitle": "Decide what each role can see and do. Every agent has exactly one role.",
+      "create": "Create role",
+      "role": "Role",
+      "members": "Members",
+      "memberCount_one": "{{count}} member",
+      "memberCount_other": "{{count}} members",
+      "accessLabel": "Access",
+      "access": {
+        "everything": "Everything",
+        "exceptSubscription": "Everything except subscription",
+        "none": "No access",
+        "more_one": "{{names}} +{{count}}",
+        "more_other": "{{names}} +{{count}}"
+      },
+      "type": "Type",
+      "types": {
+        "default": "Default",
+        "custom": "Custom"
+      },
+      "editNamed": "Edit {{name}}",
+      "viewNamed": "View {{name}}",
+      "note": "The Owner role can’t be edited or deleted. Default roles can be edited; custom roles can also be deleted.",
+      "createTitle": "Create role",
+      "createSubtitle": "Start from an existing role, then adjust the permissions.",
+      "name": "Role name",
+      "namePlaceholder": "e.g. Team lead",
+      "description": "Description",
+      "copyFrom": "Copy permissions from",
+      "copyHint": "You can change every permission on the next screen.",
+      "continue": "Continue to permissions",
+      "editCrumb": "Edit role",
+      "viewCrumb": "View role",
+      "createCrumb": "New role",
+      "editTitle": "Edit role · {{name}}",
+      "viewTitle": "View role · {{name}}",
+      "newTitle": "New role · {{name}}",
+      "editSubtitle": "Changes apply to every member with this role the next time they load OMNI.",
+      "viewSubtitle": "The Owner role always has full access and can’t be changed.",
+      "save": "Save role",
+      "back": "Back to roles",
+      "permissions": "Permissions",
+      "permissionsText": "Choose the access level for each module.",
+      "module": "Module",
+      "levels": {
+        "none": "No access",
+        "view": "View",
+        "manage": "Manage"
+      },
+      "delete": "Delete role",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteText_one": "{{count}} member has this role. Choose the role they’ll move to before deleting it.",
+      "deleteText_other": "{{count}} members have this role. Choose the role they’ll move to before deleting it.",
+      "deleteEmpty": "No one has this role. This can’t be undone.",
+      "moveTo": "Move members to",
+      "deleteNotice": "Members keep their accounts and assignments. Only their permissions change."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "subtitle": "Choose what you’re notified about and where. These settings apply to your account only.",
+      "event": "Event",
+      "channels": {
+        "inApp": "In-app",
+        "browser": "Browser",
+        "email": "Email"
+      },
+      "groups": {
+        "conversations": "Conversations",
+        "tasks": "Tasks",
+        "campaigns": "Campaigns & channels"
+      },
+      "events": {
+        "assigned": {
+          "title": "A conversation is assigned to me",
+          "text": "Including VIP customers routed to you"
+        },
+        "newMessage": {
+          "title": "New message in my conversations",
+          "text": "Only while the conversation is open"
+        },
+        "vipMessage": {
+          "title": "A VIP customer sends a message",
+          "text": "Sent to the dedicated VIP agent"
+        },
+        "taskAssigned": {
+          "title": "A task is assigned to me"
+        },
+        "taskDue": {
+          "title": "A task is due or overdue",
+          "text": "One reminder per task"
+        },
+        "campaign": {
+          "title": "A campaign starts or ends",
+          "text": "For campaigns you’re assigned to"
+        },
+        "channelDown": {
+          "title": "A channel disconnects",
+          "text": "Needs an admin to reconnect"
+        },
+        "template": {
+          "title": "A message template is approved or rejected",
+          "text": "Meta review result"
+        }
+      },
+      "pause": "Pause browser and email notifications outside working hours",
+      "pauseText": "In-app notifications are always kept so nothing is lost."
+    },
+    "subscription": {
+      "title": "Subscription",
+      "subtitle": "Your plan, what it includes and how to change it. Pricing is agreed with our sales team.",
+      "talkToSales": "Talk to sales",
+      "talkNamed": "Talk to sales about {{plan}}",
+      "currentPlan": "Current plan",
+      "active": "Active",
+      "pricing": "Custom pricing · Renewal date and limits as agreed in your contract",
+      "viewOrders": "View orders & invoices",
+      "plansTitle": "Plans",
+      "current": "Current",
+      "currentButton": "Current plan",
+      "custom": "Custom",
+      "plans": {
+        "essentials": {
+          "name": "Essentials",
+          "text": "For focused teams centralizing customer conversations."
+        },
+        "growth": {
+          "name": "Growth",
+          "text": "For growing teams ready to automate and optimize."
+        },
+        "enterprise": {
+          "name": "Enterprise",
+          "text": "For complex organizations and large moderation teams."
+        }
+      },
+      "features": {
+        "inbox": "Unified team inbox",
+        "team": "Core team management",
+        "reporting": "Essential reporting",
+        "essentials": "Everything in Essentials",
+        "automation": "Workflow automation",
+        "campaigns": "Campaign management",
+        "advancedReporting": "Advanced reporting",
+        "growth": "Everything in Growth",
+        "vipRouting": "VIP customer routing",
+        "teamControls": "Advanced team controls",
+        "onboarding": "Tailored onboarding"
+      },
+      "note": "Limits such as contacts and connected accounts follow your subscription. Contact sales to review or change them.",
+      "ordersTitle": "Orders & invoices",
+      "planName": "{{plan}} plan",
+      "orderTypes": {
+        "renewal": "{{plan}} plan · Renewal",
+        "agents": "Additional agents",
+        "upgrade": "Upgrade to {{plan}}"
+      },
+      "orderStatus": {
+        "paid": "Paid"
+      },
+      "pdf": "PDF",
+      "pdfSoon": "Available once billing is connected",
+      "ordersNote": "Amounts and payment details are shown on each invoice PDF. For billing questions, contact our sales team."
+    },
+    "sales": {
+      "title": "Talk to sales",
+      "subtitle": "Tell us what you need — we’ll get back to you by email.",
+      "name": "Name",
+      "email": "Work email",
+      "topic": "Interested in",
+      "topics": {
+        "enterprise": "Upgrading to Enterprise",
+        "essentials": "Moving to Essentials",
+        "limits": "Adding agents or limits",
+        "billing": "Billing question"
+      },
+      "teamSize": "Team size",
+      "sizes": {
+        "1-10": "1–10 agents",
+        "11-25": "11–25 agents",
+        "25-50": "25–50 agents",
+        "50+": "50+ agents"
+      },
+      "message": "Message",
+      "send": "Send request"
+    },
+    "toast": {
+      "saved": "Settings saved",
+      "savedText": "Workspace details were updated for everyone.",
+      "notifications": "Notification preferences saved",
+      "notificationsText": "They apply to your account only.",
+      "labelCreated": "Label created",
+      "labelCreatedText": "“{{name}}” is ready to use in Inbox and Contacts.",
+      "labelUpdated": "Label updated",
+      "labelUpdatedText": "“{{name}}” was updated everywhere it’s used.",
+      "labelDeleted": "“{{name}}” was deleted",
+      "roleSaved": "{{name}} role saved",
+      "roleSavedText_zero": "Assign it to agents from the Agents page.",
+      "roleSavedText_one": "{{count}} member gets the new permissions the next time they load OMNI.",
+      "roleSavedText_other": "{{count}} members get the new permissions the next time they load OMNI.",
+      "roleDeleted": "“{{name}}” role deleted",
+      "salesSent": "Request sent",
+      "salesSentText": "Our sales team will reply by email."
+    },
+    "optional": "(optional)"
+  },
+  "channels": {
+    "title": "Channels",
+    "subtitle": "Connect the messaging channels your customers use and manage each connection.",
+    "connectChannel": "Connect channel",
+    "loading": "Loading channels…",
+    "loadError": "We couldn’t load your channels",
+    "retry": "Try again",
+    "connectedCount": "Connected · {{count}}",
+    "checked": "Status checked {{time}}",
+    "available": "Available channels",
+    "manage": "Manage",
+    "manageNamed": "Manage {{name}}",
+    "reconnectNamed": "Reconnect {{name}}",
+    "connect": "Connect",
+    "connectNamed": "Connect {{name}}",
+    "addAnother": "Add another",
+    "addAnotherNamed": "Add another {{name}} account",
+    "connectedPill_one": "{{count}} connected",
+    "connectedPill_other": "{{count}} connected",
+    "methodsLabel": "Connection methods",
+    "assignAgents": "Assign agents",
+    "back": "Back",
+    "continue": "Continue",
+    "done": "Done",
+    "tryAgain": "Try again",
+    "optional": "(optional)",
+    "accountName": "Account name",
+    "reconnectOf": "Reconnect {{name}} · {{method}}",
+    "status": {
+      "connected": "Connected",
+      "disconnected": "Disconnected"
+    },
+    "platforms": {
+      "whatsapp": {
+        "name": "WhatsApp",
+        "description": "Connect with a QR code, Meta Embedded Signup or a manual Cloud API setup.",
+        "choose": "Business numbers via QR code, Meta Embedded Signup or Cloud API.",
+        "kind": "{{identifier}}"
+      },
+      "instagram": {
+        "name": "Instagram",
+        "description": "Reply to Instagram direct messages from the unified inbox.",
+        "choose": "Direct messages from your Instagram business account.",
+        "kind": "Business account"
+      },
+      "messenger": {
+        "name": "Messenger",
+        "description": "Manage Facebook Messenger conversations with your team.",
+        "choose": "Conversations from your Facebook Page.",
+        "kind": "Facebook Page"
+      },
+      "telegram": {
+        "name": "Telegram",
+        "description": "Bring Telegram conversations into the same inbox.",
+        "choose": "Messages to your Telegram bot or account.",
+        "kind": "{{identifier}}"
+      }
+    },
+    "methods": {
+      "qr": {
+        "tag": "QR code",
+        "short": "QR code",
+        "title": "QR code",
+        "description": "Link an existing WhatsApp number by scanning a code from your phone.",
+        "connection": "QR code connection",
+        "step": "Step 3 of 3 · QR code connection"
+      },
+      "embedded": {
+        "tag": "Meta Embedded Signup",
+        "short": "Embedded Signup",
+        "title": "Meta Embedded Signup",
+        "description": "Sign in with Facebook to create or connect a WhatsApp Business account through Meta.",
+        "connection": "Meta Embedded Signup",
+        "step": "Step 3 of 3 · Meta Embedded Signup"
+      },
+      "cloud": {
+        "tag": "Cloud API",
+        "short": "Cloud API",
+        "title": "Cloud API (manual)",
+        "description": "Enter your WhatsApp Business Cloud API credentials yourself.",
+        "connection": "Cloud API (manual)",
+        "step": "Step 3 of 3 · Manual WhatsApp Business Cloud API setup"
+      },
+      "instagram": {
+        "tag": "Instagram connection",
+        "connection": "Instagram connection"
+      },
+      "messenger": {
+        "tag": "Facebook Page",
+        "connection": "Facebook Page"
+      },
+      "telegram": {
+        "tag": "Telegram bot",
+        "connection": "Telegram bot"
+      }
+    },
+    "attention": {
+      "qr": "{{name}} ({{identifier}}) was disconnected — the phone was logged out of linked devices. New messages to this number aren’t reaching OMNI.",
+      "other": "{{name}} ({{identifier}}) was disconnected. New messages aren’t reaching OMNI until you reconnect it."
+    },
+    "empty": {
+      "title": "No channels connected yet",
+      "description": "Connect a channel below to start receiving customer conversations in your inbox."
+    },
+    "menu": {
+      "details": "View details",
+      "rename": "Rename",
+      "reconnect": "Reconnect",
+      "templates": "Message templates",
+      "disconnect": "Disconnect"
+    },
+    "disconnect": {
+      "title": "Disconnect {{name}}?",
+      "confirm": "Disconnect",
+      "description": {
+        "whatsapp": "You’ll stop receiving new WhatsApp messages from {{identifier}}. Existing conversations and contacts stay in OMNI, and you can reconnect at any time.",
+        "instagram": "You’ll stop receiving new Instagram messages for {{identifier}}. Existing conversations and contacts stay in OMNI, and you can reconnect at any time.",
+        "messenger": "You’ll stop receiving new Messenger messages for {{identifier}}. Existing conversations and contacts stay in OMNI, and you can reconnect at any time.",
+        "telegram": "You’ll stop receiving new Telegram messages for {{identifier}}. Existing conversations and contacts stay in OMNI, and you can reconnect at any time."
+      }
+    },
+    "drawer": {
+      "phone": "Phone number",
+      "account": "Account",
+      "method": "Connection method",
+      "businessAccount": "WhatsApp Business account",
+      "connected": "Connected",
+      "by": "by {{name}}",
+      "agents": "Agents handling it",
+      "noAgents": "No agents yet",
+      "templates": "Message templates",
+      "approved_one": "{{value}} approved",
+      "approved_other": "{{value}} approved",
+      "conversations": "Open conversations",
+      "warning": {
+        "number": "Disconnecting stops new messages from this number. Contacts and past conversations stay in OMNI.",
+        "account": "Disconnecting stops new messages from this account. Contacts and past conversations stay in OMNI."
+      },
+      "disconnect": "Disconnect channel"
+    },
+    "rename": {
+      "title": "Rename channel",
+      "subtitle": "The name your team sees in the inbox, filters and campaigns.",
+      "label": "Channel name",
+      "hint": "Customers don’t see this name.",
+      "save": "Save"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "digits": "Use numbers only.",
+      "nameRequired": "Enter a name.",
+      "nameTooLong": "Use {{max}} characters or fewer."
+    },
+    "choose": {
+      "title": "Connect a channel",
+      "subtitle": "Choose where your customers message you."
+    },
+    "method": {
+      "title": "Connect WhatsApp",
+      "subtitle": "Step 2 of 3 · Choose how to connect your number.",
+      "note": "Each method has its own requirements, and available features — like Meta-approved templates and campaigns — depend on the method you choose."
+    },
+    "qr": {
+      "title": "Scan the QR code",
+      "label": "QR code to scan with WhatsApp",
+      "onPhone": "On your phone",
+      "steps": [
+        "Open WhatsApp on the phone with the number you want to connect",
+        "Go to Settings → Linked devices",
+        "Tap “Link a device” and scan this code"
+      ],
+      "waiting": "Waiting for scan… The code refreshes in {{time}}. Keep your phone connected to the internet after linking.",
+      "expired": "Code expired",
+      "generate": "Generate new code",
+      "expiredNote": "The code expired before it was scanned. Generate a new one and scan it within {{seconds}} seconds."
+    },
+    "meta": {
+      "title": "Connect with Meta",
+      "intro": "A Facebook window will open where you:",
+      "steps": [
+        "Choose or create your Meta business portfolio",
+        "Choose or create a WhatsApp Business account",
+        "Add and verify the phone number you want to use"
+      ],
+      "note": "You’ll need admin access to your business portfolio and a phone number that can receive an SMS or call for verification.",
+      "continue": "Continue with Facebook",
+      "waiting": "Complete the steps in the Facebook window. Keep this page open — we’ll finish the connection automatically."
+    },
+    "cloud": {
+      "title": "Enter Cloud API details",
+      "phoneNumberId": "Phone number ID",
+      "wabaId": "WhatsApp Business account ID",
+      "token": "Permanent access token",
+      "tokenHint": "Use a system-user token with whatsapp_business_messaging permission.",
+      "webhook": "Webhook — add these in your Meta app",
+      "callbackUrl": "Callback URL",
+      "verifyToken": "Verify token",
+      "copyNamed": "Copy the {{name}}",
+      "submit": "Verify & connect",
+      "failed": "We couldn’t verify these credentials with Meta. Check the highlighted field and try again.",
+      "rejected": "Meta rejected this token — it’s invalid or has expired. Generate a new permanent token in Meta Business Settings."
+    },
+    "success": {
+      "title": "Connect WhatsApp",
+      "qrTitle": "WhatsApp connected",
+      "businessTitle": "WhatsApp Business account connected",
+      "linked": "is now linked to OMNI.",
+      "nameHint": "Shown to your team in the inbox, filters and campaigns.",
+      "qrNote": "New messages to this number will now appear in your Unified Inbox. Assign the account to agents so chats are routed.",
+      "ready": "Ready to use with this connection",
+      "readyItems": [
+        "Unified Inbox conversations",
+        "Meta-approved message templates",
+        "Campaigns and WhatsApp forms"
+      ],
+      "createTemplate": "Create a template"
+    },
+    "pick": {
+      "allConnected": "All these accounts are already connected.",
+      "instagram": {
+        "title": "Choose an Instagram account",
+        "subtitle": "Accounts linked to the Facebook profile you signed in with.",
+        "kind": "{{name}} · Business account",
+        "note": "Only Instagram business or creator accounts can be connected. Allow message access in Instagram settings if messages don’t arrive.",
+        "submit": "Connect account"
+      },
+      "messenger": {
+        "title": "Choose a Facebook Page",
+        "subtitle": "Messages sent to this Page will appear in your inbox.",
+        "kind": "Facebook Page · {{followers}} followers",
+        "note": "You need admin access to the Page. Each Page can be connected to one workspace.",
+        "submit": "Connect Page"
+      }
+    },
+    "telegram": {
+      "title": "Connect Telegram",
+      "subtitle": "Bring messages sent to your Telegram bot into OMNI.",
+      "howTo": "How to get a bot token",
+      "steps": [
+        "Open Telegram and message @BotFather",
+        "Send /newbot and follow the steps",
+        "Copy the token BotFather sends you"
+      ],
+      "token": "Bot token",
+      "namePlaceholder": "Nile Support Bot",
+      "nameHint": "Shown to your team in the inbox and filters.",
+      "submit": "Connect bot",
+      "rejected": "Telegram rejected this token. Copy it again from @BotFather — it looks like 123456789:AAH…",
+      "invalid": "Check the token and try again."
+    },
+    "toast": {
+      "connected": {
+        "instagram": "Instagram connected",
+        "messenger": "Messenger connected",
+        "telegram": "Telegram connected"
+      },
+      "connectedText": "{{name}} — new messages now arrive in the Unified Inbox.",
+      "reconnected": "{{name}} reconnected",
+      "renamed": "Channel renamed to {{name}}",
+      "disconnected": "{{name}} disconnected"
+    },
+    "widget": {
+      "title": "Website widget",
+      "description": "Let website visitors start a chat on WhatsApp, Instagram or Messenger.",
+      "choose": "A chat button on your website that opens your channels.",
+      "setUp": "Set up widget",
+      "subtitle": "Let website visitors start a conversation on the channels you choose.",
+      "discard": "Discard",
+      "save": "Save widget",
+      "saved": "Widget saved",
+      "channels": "Channels in the widget",
+      "showNamed": "Show {{name}} in the widget",
+      "noChannels": "Connect WhatsApp, Instagram or Messenger to add them to the widget.",
+      "goConnect": "Go to Channels",
+      "noneOn": "Turn on at least one channel to save the widget.",
+      "greeting": "Greeting",
+      "defaultGreeting": "Hi! How can we help? Choose how you’d like to chat with us.",
+      "color": "Button color",
+      "colors": {
+        "navy": "Navy",
+        "gold": "Gold",
+        "ink": "Midnight",
+        "green": "Green"
+      },
+      "position": "Position",
+      "bottomLeft": "Bottom left",
+      "bottomRight": "Bottom right",
+      "install": "Install on your website",
+      "copyCode": "Copy the widget code",
+      "installHint": "Paste the code before the closing </body> tag on every page where the widget should appear.",
+      "preview": "Preview",
+      "previewLabel": "Preview of the website widget",
+      "chatOn": "Chat on {{name}}"
     }
   }
 }

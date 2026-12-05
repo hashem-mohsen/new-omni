@@ -1,0 +1,892 @@
+// =============================================================
+// Channels (Figma "Channels", "Connect …", "Website widget")
+// Builds on Integrations.scss (cards, grid, dialogs, drawer, notes, copy box).
+// Theme tokens only; logical properties for RTL.
+// =============================================================
+
+// ---------- Small parts ----------
+.omni-ch-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--omni-ch-logo, 36px);
+  height: var(--omni-ch-logo, 36px);
+  border-radius: 10px;
+  background: var(--omni-subtle-bg);
+  color: var(--omni-text-strong);
+
+  // "QR" / "META" / "API" tiles on the method step
+  &--text {
+    --omni-ch-logo: 36px;
+    color: var(--omni-primary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+}
+
+// Grey tag: "Meta Embedded Signup" / "QR code" (radius 6, padding 3 8, #F1F2F6)
+.omni-ch-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--omni-tone-neutral-bg);
+  color: var(--omni-tone-neutral-fg);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.omni-ch-status {
+  flex-shrink: 0;
+}
+
+.omni-ch-dialog-title {
+  .omni-platform-mark {
+    flex-shrink: 0;
+  }
+}
+
+// 1 · 2 · 3 – circles 22 (#E7EBF6, navy number), gap 12
+.omni-ch-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
+.omni-ch-steps__number {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--omni-chip-active-bg);
+  color: var(--omni-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+// Red text box (#FDECEC, radius 10, padding 12 14) – attention / failed checks
+.omni-ch-banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--omni-tone-red-bg);
+  color: var(--omni-negative);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.omni-ch-note--warning {
+  background: var(--omni-tone-amber-bg);
+  color: var(--omni-tone-amber-fg);
+}
+
+.omni-ch-note--success {
+  background: var(--omni-tone-green-bg);
+  color: var(--omni-tone-green-fg);
+}
+
+// ---------- Connected card (radius 16, padding 18 20 8) ----------
+.omni-ch-connected {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 8px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+
+  @media (max-width: 575.98px) {
+    padding-inline: 14px;
+  }
+}
+
+.omni-ch-connected__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.omni-ch-connected__checked {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-ch-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Row: border-top, padding 12 0, gap 14
+.omni-ch-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--omni-border);
+  transition: background-color 0.3s ease;
+
+  // Disconnected / just added: tinted full-width band (padding 12 14)
+  &.is-disconnected,
+  &.is-highlighted {
+    margin-inline: -14px;
+    padding-inline: 14px;
+  }
+
+  &.is-disconnected {
+    background: color-mix(in srgb, var(--omni-tone-red-bg) 55%, var(--omni-surface-solid));
+  }
+
+  &.is-highlighted {
+    background: var(--omni-row-highlight);
+  }
+
+  @media (max-width: 767.98px) {
+    flex-wrap: wrap;
+  }
+}
+
+.omni-ch-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.omni-ch-row__name {
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.omni-ch-row__sub {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-ch-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+
+  @media (max-width: 767.98px) {
+    order: 3;
+    justify-content: flex-start;
+    width: 100%;
+    padding-inline-start: 50px;
+  }
+}
+
+// Manage (outlined) / Reconnect (navy): 38px, radius 10, padding 0 16
+.omni-ch-row__action.omni-btn {
+  --omni-btn-h: 38px;
+  --omni-btn-px: 16px;
+  border-radius: 10px;
+}
+
+.omni-ch-manage .omni-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--omni-border);
+  border-radius: 10px;
+  background: var(--omni-surface);
+  color: var(--omni-text-strong);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--omni-text-subtle);
+    background: var(--omni-row-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+// ---------- Available channels ----------
+.omni-ch-available {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  > h2 {
+    margin: 4px 0 0;
+    color: var(--omni-text-strong);
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+// Cards hug their content (Figma: Instagram is shorter than WhatsApp)
+// 5 cards in one row (4 channels + Website widget – Figma update)
+.omni-ch-available .omni-int-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+
+  @media (max-width: 1399.98px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.omni-ch-card .omni-int-card__text {
+  flex: 0 1 auto;
+}
+
+// Empty "Connected" card – Figma height ~185 (not the tall Integrations one)
+.omni-channels-page .omni-int-panel--empty {
+  min-height: 0;
+  padding-block: 28px;
+}
+
+.omni-ch-card__methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// ---------- Dialogs ----------
+.omni-ch-dialog {
+  --omni-modal-w: 520px;
+
+  .omni-modal__body {
+    gap: 14px;
+  }
+
+  .omni-input {
+    height: 42px;
+  }
+
+  &--sm {
+    --omni-modal-w: 440px;
+  }
+
+  &--wide {
+    --omni-modal-w: 540px;
+  }
+
+  &--qr {
+    --omni-modal-w: 560px;
+  }
+}
+
+// Radio cards (472 × 87 Hug, radius 12, padding 14 16, gap 14; picked: 1.5 navy, #F5F7FC)
+.omni-ch-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.omni-ch-option.omni-choice {
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+
+  .omni-choice__title {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .omni-choice__description {
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 16px;
+    white-space: normal;
+  }
+
+  // Radio dot instead of the ✓ badge (Figma)
+  .omni-choice__badge {
+    display: none;
+  }
+
+  &.is-checked {
+    border-color: var(--omni-primary);
+    background: var(--omni-subtle-bg);
+    box-shadow: 0 0 0 0.5px var(--omni-primary);
+  }
+
+  &.is-disabled {
+    opacity: 0.6;
+  }
+}
+
+.omni-ch-option--account.omni-choice {
+  padding-block: 12px;
+}
+
+.omni-ch-radio {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--omni-input-border);
+  border-radius: 50%;
+
+  &.is-on {
+    border-color: var(--omni-primary);
+    background: radial-gradient(circle, var(--omni-primary) 0 4px, transparent 4.5px);
+  }
+}
+
+// "NR" / "NO" account circle (32, #F5F7FC)
+.omni-ch-initials {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--omni-chip-active-bg);
+  color: var(--omni-primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+// "How to get a bot token" / "A Facebook window will open where you:"
+.omni-ch-howto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  h3 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  ol:not(.omni-ch-steps) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding-inline-start: 18px;
+    color: var(--omni-text);
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
+.omni-ch-subheading {
+  margin: 4px 0 0;
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.omni-ch-copy-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .omni-int-secret--light {
+    min-height: 42px;
+  }
+}
+
+// ---------- QR code ----------
+.omni-ch-qr {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+
+  @media (max-width: 575.98px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+// 220 × 220, radius 14, border – stays white in dark mode (scannable, C-27)
+.omni-ch-qr__box {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 220px;
+  padding: 18px;
+  border: 1px solid var(--omni-border);
+  border-radius: 14px;
+  background: var(--omni-qr-bg);
+
+  @media (max-width: 575.98px) {
+    align-self: center;
+  }
+}
+
+.omni-ch-qr__art {
+  width: 100%;
+  height: 100%;
+  fill: var(--omni-qr-ink);
+
+  &.is-expired {
+    opacity: 0.12;
+  }
+}
+
+.omni-ch-qr__expired {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  strong {
+    color: var(--omni-qr-ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .omni-btn {
+    --omni-btn-h: 36px;
+    --omni-btn-px: 16px;
+    border-radius: 10px;
+  }
+}
+
+.omni-ch-qr__help {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+
+  h3 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+// ---------- Connected (success) – 492 × 128: ✓ 56 (#E6F5EC) · title · line ----------
+.omni-ch-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 4px;
+  text-align: center;
+
+  h3 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: var(--omni-text-muted);
+    font-size: 12px;
+  }
+}
+
+.omni-ch-success__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--omni-tone-green-bg);
+  color: var(--omni-positive);
+}
+
+// ---------- Drawer ----------
+// Rows: border-bottom #EEF0F5, padding-bottom 10, gap 12
+.omni-ch-details.omni-int-details {
+  gap: 10px;
+
+  > div {
+    grid-template-columns: 170px minmax(0, 1fr);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--omni-border);
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: 130px minmax(0, 1fr);
+    }
+  }
+}
+
+.omni-ch-drawer .omni-int-drawer__header .omni-platform-mark {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.omni-ch-danger-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--omni-negative);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+// ---------- Website widget ----------
+.omni-ch-widget {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: start;
+  gap: 16px;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Settings card: radius 16, padding 20 22, gap 16
+.omni-ch-widget__settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+
+  @media (max-width: 575.98px) {
+    padding: 16px;
+  }
+}
+
+.omni-ch-widget__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: -4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Row: #F7F8FA, radius 10, padding 10 12, gap 12
+.omni-ch-widget__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--omni-subtle-bg);
+
+  .omni-ch-logo {
+    background: transparent;
+  }
+}
+
+.omni-ch-widget__account {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  > span {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+}
+
+.omni-ch-widget__error {
+  margin: -6px 0 0;
+}
+
+.omni-ch-widget__greeting.omni-textarea {
+  min-height: 60px;
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.omni-ch-widget__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.omni-ch-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+}
+
+// 22px colour circle; picked → ring
+.omni-ch-swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--omni-ch-swatch);
+  box-shadow: inset 0 0 0 1px var(--omni-border);
+  cursor: pointer;
+
+  &[aria-checked='true'] {
+    box-shadow:
+      0 0 0 2px var(--omni-surface-solid),
+      0 0 0 4px var(--omni-ch-swatch);
+  }
+
+  // Dark mode: the navy / midnight swatches would vanish into the card
+  [data-bs-theme='dark'] &[aria-checked='true'] {
+    box-shadow:
+      0 0 0 2px var(--omni-surface-solid),
+      0 0 0 4px var(--omni-text-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 4px;
+  }
+}
+
+// Position: 198 × 36, radius 10, padding 4, gap 4, #F5F7FC
+.omni-ch-position {
+  align-self: flex-start;
+}
+
+.omni-ch-install {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .omni-int-hint {
+    margin: 0;
+  }
+}
+
+// Code box: #0A1131, radius 10, padding 14, gap 10
+.omni-ch-code.omni-int-secret {
+  align-items: flex-start;
+  padding: 14px;
+
+  code {
+    white-space: pre-wrap;
+    line-height: 18px;
+  }
+}
+
+// Preview card: 380, radius 16, padding 16, gap 12
+.omni-ch-widget__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+}
+
+// Page mock: 348 × 460, radius 12, border, #F7F8FA
+.omni-ch-preview {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-subtle-bg);
+}
+
+.omni-ch-preview__bar {
+  display: block;
+  height: 22px;
+  background: var(--omni-track);
+}
+
+.omni-ch-preview__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 16px;
+
+  span {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--omni-track);
+
+    &:nth-child(1) {
+      width: 50%;
+    }
+
+    &:nth-child(2) {
+      width: 80%;
+    }
+
+    &:nth-child(3) {
+      width: 66%;
+    }
+
+    &:nth-child(4) {
+      width: 40%;
+    }
+  }
+}
+
+// Popup: 260 wide, radius 14, shadow 0 10 30 #0A1438 18%
+.omni-ch-preview__popup {
+  position: absolute;
+  bottom: 80px;
+  width: min(260px, calc(100% - 32px));
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--omni-surface-solid);
+  box-shadow: var(--omni-overlay-shadow);
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--omni-subtle-bg);
+    color: var(--omni-text-strong);
+    font-size: 11px;
+    font-weight: 600;
+
+    > span:nth-child(2) {
+      flex: 1;
+    }
+
+    .omni-icon {
+      color: var(--omni-text-subtle);
+    }
+  }
+}
+
+.omni-ch-preview__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--omni-ch-widget);
+  color: var(--omni-on-color);
+
+  strong {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: 10px;
+    line-height: 15px;
+    opacity: 0.9;
+  }
+}
+
+// Round button: 52, shadow 0 8 20 #0A1438 25%
+.omni-ch-preview__fab {
+  position: absolute;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--omni-ch-widget);
+  color: var(--omni-on-color);
+  box-shadow: var(--omni-overlay-shadow);
+}

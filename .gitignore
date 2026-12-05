@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Postman local collection sync (written by the Postman app)
+postman/

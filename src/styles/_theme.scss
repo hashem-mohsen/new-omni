@@ -201,6 +201,9 @@
   --omni-wa-sample-bg: #{$omni-wa-sample-bg};
   --omni-wa-option-bg: #{$omni-wa-option-bg};
   --omni-row-highlight: #{$omni-wa-highlight};
+  // Channels – the QR code stays dark on white in both themes (scannable)
+  --omni-qr-bg: #{$omni-white};
+  --omni-qr-ink: #{$omni-wa-frame-from};
 
   // Auth screens – always light (AuthLayout forces data-bs-theme="light"),
   // so the dark block below does NOT override these.
@@ -329,6 +332,8 @@
   --omni-wa-sample-bg: rgba(255, 255, 255, 0.03);
   --omni-wa-option-bg: rgba(255, 255, 255, 0.05);
   --omni-row-highlight: rgba(255, 255, 255, 0.06);
+  --omni-qr-bg: #{$omni-white};
+  --omni-qr-ink: #{$omni-wa-frame-from};
   // TikTok tile on dark cards needs a lighter navy to stay visible
   --omni-platform-tile-tiktok: #{$omni-slate-700};
 

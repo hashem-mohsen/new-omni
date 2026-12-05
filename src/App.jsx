@@ -39,6 +39,19 @@ import FormsProvider from '@/features/forms/FormsProvider'
 import FormsPage from '@/features/forms/FormsPage'
 import FormBuilderPage from '@/features/forms/FormBuilderPage'
 import FormSubmissionsPage from '@/features/forms/FormSubmissionsPage'
+import AutomationProvider from '@/features/automation/AutomationProvider'
+import FlowsPage from '@/features/automation/FlowsPage'
+import FlowEditorPage from '@/features/automation/FlowEditorPage'
+import ChatbotsPage from '@/features/automation/ChatbotsPage'
+import ChatbotBuilderPage from '@/features/automation/ChatbotBuilderPage'
+import CommentRulesPage from '@/features/automation/CommentRulesPage'
+import TemplateLibraryPage from '@/features/automation/TemplateLibraryPage'
+import ReportsPage from '@/features/reports/ReportsPage'
+import IntegrationsPage from '@/features/integrations/IntegrationsPage'
+import ChannelsPage from '@/features/channels/ChannelsPage'
+import WidgetPage from '@/features/channels/WidgetPage'
+import SettingsPage from '@/features/settings/SettingsPage'
+import RoleEditorPage from '@/features/settings/RoleEditorPage'
 import ToastProvider from '@/shared/components/Toast/ToastProvider'
 
 // Sidebar + content frame shared by every app screen
@@ -55,7 +68,10 @@ function AppShell() {
                 submissions (a sync keeps running after its dialog closes) */}
             <TemplatesProvider>
               <FormsProvider>
-                <Outlet />
+                {/* Automation: flows, chatbots, comment rules (+ editors) */}
+                <AutomationProvider>
+                  <Outlet />
+                </AutomationProvider>
               </FormsProvider>
             </TemplatesProvider>
           </CallsProvider>
@@ -100,6 +116,20 @@ function App() {
             <Route path="/campaigns/forms/new" element={<FormBuilderPage />} />
             <Route path="/campaigns/forms/:id/edit" element={<FormBuilderPage />} />
             <Route path="/campaigns/forms/:id" element={<FormSubmissionsPage />} />
+            <Route path="/reports" element={<ReportsPage />} />
+            <Route path="/channels" element={<ChannelsPage />} />
+            <Route path="/channels/widget" element={<WidgetPage />} />
+            <Route path="/integrations" element={<IntegrationsPage />} />
+            <Route path="/settings" element={<Navigate to="/settings/general" replace />} />
+            <Route path="/settings/roles/:id" element={<RoleEditorPage />} />
+            <Route path="/settings/:section" element={<SettingsPage />} />
+            <Route path="/automation" element={<Navigate to="/automation/flows" replace />} />
+            <Route path="/automation/flows" element={<FlowsPage />} />
+            <Route path="/automation/flows/:id" element={<FlowEditorPage />} />
+            <Route path="/automation/chatbots" element={<ChatbotsPage />} />
+            <Route path="/automation/chatbots/:id" element={<ChatbotBuilderPage />} />
+            <Route path="/automation/comment-to-dm" element={<CommentRulesPage />} />
+            <Route path="/automation/templates" element={<TemplateLibraryPage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -13,6 +13,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import TopBar from '@/layout/TopBar/TopBar'
 import DateRangeMenu from '@/layout/TopBar/DateRangeMenu'
+import { DEFAULT_DATE_RANGE, rangeDays } from '@/layout/TopBar/dateRange'
+import { fromISODate } from '@/shared/utils/date'
 import Button from '@/shared/components/Button/Button'
 import Pill from '@/shared/components/Pill/Pill'
 import Panel from '@/shared/components/Panel/Panel'
@@ -38,7 +40,8 @@ const SEARCH_ID = 'lead-ads-search'
 function LeadSourcesPage() {
   const { t } = useTranslation()
   const { number, locale } = useFormat()
-  const [days, setDays] = useState(30)
+  const [range, setRange] = useState(DEFAULT_DATE_RANGE)
+  const days = rangeDays(range)
   const [platform, setPlatform] = useState('all') // whole page
   const [tablePlatform, setTablePlatform] = useState('all')
   const [query, setQuery] = useState('')
@@ -58,12 +61,10 @@ function LeadSourcesPage() {
   }, [])
 
   // "Oct 31 – Nov 29, 2026"
-  const rangeLabel = useMemo(() => {
-    const end = new Date()
-    const start = new Date()
-    start.setDate(end.getDate() - (days - 1))
-    return new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' }).formatRange(start, end)
-  }, [days, locale])
+  const rangeLabel = useMemo(
+    () => new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' }).formatRange(fromISODate(range.start), fromISODate(range.end)),
+    [range, locale],
+  )
 
   const sources = data ? data.sources.filter((source) => platform === 'all' || source.platform === platform) : []
   const pageAds = useMemo(() => (data ? data.ads.filter((ad) => platform === 'all' || ad.platform === platform) : []), [data, platform])
@@ -131,7 +132,7 @@ function LeadSourcesPage() {
             <Pill tone="green" size="sm" dot className="omni-leads__live">
               {t('leads.live')}
             </Pill>
-            <DateRangeMenu value={days} onChange={setDays} label={rangeLabel} />
+            <DateRangeMenu value={range} onChange={setRange} label={rangeLabel} />
             <Select label={t('leads.platformFilter')} value={platform} onChange={setPlatform} size="sm" align="end" menuSize="lg" options={platformOptions(t('leads.allPlatforms'))} />
             <Button
               icon="refresh"

@@ -29,17 +29,22 @@ function parsePlan(raw) {
 export async function getSession({ token } = {}, { signal } = {}) {
   if (!token) return null
 
+  // omni_settings failing must not hide the user (sidebar footer / log out):
+  // the workspace and role are then left empty
   const [me, settings] = await Promise.all([
     api.get('/api/user/get_me', null, { signal }),
-    api.get('/api/omni_settings/me', null, { signal }),
+    api.get('/api/omni_settings/me', null, { signal }).catch((error) => {
+      if (signal?.aborted) throw error
+      return null
+    }),
   ])
 
   const { uid, name, email, plan } = me.data
-  const { workspace, is_agent: isAgent } = settings.data
+  const { workspace, is_agent: isAgent } = settings?.data ?? {}
 
   return {
     // role → "roles.<role>" translation key
-    user: { uid, name, email, role: isAgent ? 'agent' : 'owner' },
+    user: { uid, name, email, role: settings ? (isAgent ? 'agent' : 'owner') : null },
     workspace: { name: workspace?.name ?? '' },
     plan: parsePlan(plan),
   }

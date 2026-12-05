@@ -178,6 +178,10 @@
 // ---------- Date range menu ----------
 .omni-range {
   position: relative;
+
+  > .omni-topbar__btn {
+    white-space: nowrap;
+  }
 }
 
 .omni-range__chevron {
@@ -195,22 +199,158 @@
   inset-inline-end: 0;
   z-index: 1000;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 100%;
-  padding: 6px;
-  border: 0.8px solid var(--omni-border);
-  border-radius: 10px;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  border: 1px solid var(--omni-border);
+  border-radius: 14px;
   background: var(--omni-surface-solid);
   box-shadow: var(--omni-shadow);
+
+  @media (max-width: 575.98px) {
+    flex-direction: column;
+  }
+}
+
+// Presets column (160 wide) – the picked one on #F5F7FC
+.omni-range__presets {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 160px;
+  padding-inline-end: 8px;
+  border-inline-end: 1px solid var(--omni-border);
+
+  @media (max-width: 575.98px) {
+    width: auto;
+    padding: 0 0 8px;
+    border: 0;
+    border-bottom: 1px solid var(--omni-border);
+  }
+}
+
+.omni-range__side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.omni-range__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--omni-text-strong);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--omni-row-hover);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.35;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--omni-link);
+    }
+  }
+}
+
+.omni-range__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 36px);
+  row-gap: 4px;
+}
+
+.omni-range__weekday {
+  color: var(--omni-text-subtle);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+}
+
+// Day 36 × 28, radius 8; range edges navy, days between on #E7EBF6
+.omni-range__day {
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--omni-text-strong);
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+
+  &:hover:not(:disabled):not(.is-edge) {
+    background: var(--omni-row-hover);
+  }
+
+  &.is-between {
+    border-radius: 0;
+    background: var(--omni-label-neutral-bg);
+  }
+
+  &.is-edge {
+    background: var(--omni-primary);
+    color: var(--omni-primary-fg);
+    font-weight: 600;
+  }
+
+  &:disabled {
+    color: var(--omni-text-subtle);
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 1px;
+  }
+}
+
+.omni-range__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.omni-range__summary {
+  color: var(--omni-text-muted);
+  font-size: 11px;
+}
+
+// Figma "Button / Primary": 36px, radius 10, padding 9 16
+.omni-range__apply.omni-btn {
+  --omni-btn-h: 36px;
+  --omni-btn-px: 16px;
+  border-radius: 10px;
 }
 
 .omni-range__option {
   justify-content: space-between;
-  height: 32px;
+  height: 33px;
   padding: 0 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--omni-text);
   font-size: 13px;
@@ -223,8 +363,9 @@
   }
 
   &[aria-checked='true'] {
+    background: var(--omni-subtle-bg);
     color: var(--omni-text-strong);
-    font-weight: 500;
+    font-weight: 600;
   }
 }
 

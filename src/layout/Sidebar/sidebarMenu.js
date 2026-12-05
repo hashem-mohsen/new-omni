@@ -49,18 +49,23 @@ export const SIDEBAR_MENU = [
       {
         id: 'automation',
         icon: 'automation',
-        children: [{ id: 'flows' }, { id: 'chatbots' }, { id: 'commentToDm' }, { id: 'templateLibrary' }],
+        children: [
+          { id: 'flows', path: '/automation/flows' },
+          { id: 'chatbots', path: '/automation/chatbots' },
+          { id: 'commentToDm', path: '/automation/comment-to-dm' },
+          { id: 'templateLibrary', path: '/automation/templates' },
+        ],
       },
-      { id: 'reports', icon: 'reports' },
+      { id: 'reports', icon: 'reports', path: '/reports' },
     ],
   },
   {
     id: 'configure',
     title: 'configure',
     items: [
-      { id: 'channels', icon: 'channels', badge: 'neutral' },
-      { id: 'integrations', icon: 'integrations' },
-      { id: 'settings', icon: 'settings' },
+      { id: 'channels', icon: 'channels', path: '/channels', badge: 'neutral' },
+      { id: 'integrations', icon: 'integrations', path: '/integrations' },
+      { id: 'settings', icon: 'settings', path: '/settings' },
     ],
   },
 ]

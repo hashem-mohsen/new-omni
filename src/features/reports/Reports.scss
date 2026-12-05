@@ -1,0 +1,401 @@
+// =============================================================
+// Reports (Figma "Reports") – page, KPI cards, chart card, agent table,
+// agent drawer, export dialog. Theme tokens only; logical properties for RTL.
+// =============================================================
+.omni-reports {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  @media (max-width: 767.98px) {
+    padding: 12px 16px 24px;
+  }
+}
+
+// ---------- KPI cards (radius 16, padding 18, gap 6) ----------
+.omni-report-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.omni-report-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+}
+
+.omni-report-kpi__label {
+  margin: 0;
+  color: var(--omni-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.omni-report-kpi__value {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-report-kpi__note {
+  margin: 0;
+  font-size: 11px;
+
+  &.is-muted {
+    color: var(--omni-text-subtle);
+  }
+
+  &.is-positive {
+    color: var(--omni-positive);
+  }
+
+  &.is-negative {
+    color: var(--omni-negative);
+  }
+}
+
+// ---------- Cards (radius 16, padding 20, gap 16) ----------
+.omni-report-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+
+  &--table {
+    gap: 8px;
+    padding: 18px 20px 8px;
+  }
+
+  &--empty {
+    justify-content: center;
+    min-height: 340px;
+  }
+}
+
+.omni-report-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.omni-report-card__title {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.omni-report-card__subtitle {
+  margin: 2px 0 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// Legend: ■ 10 × 10, radius 3
+.omni-report-legend {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.omni-report-legend__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+
+  &.is-primary {
+    background: var(--omni-primary);
+  }
+
+  &.is-accent {
+    background: var(--omni-warning);
+  }
+}
+
+.omni-report-empty__icon {
+  border-radius: 12px;
+}
+
+// ---------- Agent table (plain rows, no card border / header fill) ----------
+.omni-report-table.omni-table {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+
+  thead th {
+    background: transparent;
+    font-weight: 500;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+}
+
+.omni-report-agent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover .omni-report-agent__name {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-report-agent__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.omni-report-agent__name {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.omni-report-agent__role {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+.omni-report-num {
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- Agent drawer (500 wide) ----------
+.omni-report-drawer__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--omni-border);
+}
+
+.omni-report-drawer__heading {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-family: var(--omni-font-brand);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+}
+
+.omni-report-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px 24px;
+  overflow-y: auto;
+
+  h3 {
+    margin: 0 0 8px;
+    color: var(--omni-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+// KPI tiles (#F7F8FA, radius 10, padding 12 14, gap 2)
+.omni-report-drawer__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--omni-subtle-bg);
+  }
+
+  dt {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
+
+.omni-report-drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Account row: border, radius 9, padding 9 12, gap 12
+.omni-report-drawer__account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--omni-border);
+  border-radius: 9px;
+
+  bdi {
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  span {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
+// Open conversation row: #F7F8FA, radius 9, padding 9 12
+.omni-report-drawer__chat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--omni-subtle-bg);
+
+  .omni-btn--link {
+    color: var(--omni-text-strong);
+    font-weight: 600;
+  }
+}
+
+.omni-report-drawer__chat-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  bdi {
+    color: var(--omni-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  span {
+    color: var(--omni-text-subtle);
+    font-size: 11px;
+  }
+}
+
+.omni-report-drawer__empty {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+}
+
+.omni-report-drawer__agents.omni-btn {
+  --omni-btn-h: 38px;
+  --omni-btn-px: 16px;
+  border-radius: 10px;
+}
+
+// ---------- Export dialog (540 wide) ----------
+.omni-report-export {
+  --omni-modal-w: 540px;
+
+  .omni-select--field .omni-select__button {
+    height: 41px;
+    border-radius: 10px;
+  }
+}
+
+.omni-report-export__include {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+  }
+
+  // Checkbox cards: radius 9, padding 10 12; picked = #F5F7FC + #C9CEE0 border
+  .omni-choice {
+    border-radius: 9px;
+    padding: 10px 12px;
+
+    &.is-checked {
+      border-color: var(--omni-input-border);
+      background: var(--omni-subtle-bg);
+    }
+  }
+}

@@ -54,3 +54,20 @@
     inset-inline-start: 18px;
   }
 }
+
+// size="sm" – Figma "Toggle": 32 × 18, radius 9, 14px thumb
+.omni-switch--sm {
+  .omni-switch__track {
+    width: 32px;
+    height: 18px;
+  }
+
+  .omni-switch__thumb {
+    width: 14px;
+    height: 14px;
+  }
+
+  [aria-checked='true'] > .omni-switch__thumb {
+    inset-inline-start: 16px;
+  }
+}

@@ -13,6 +13,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import TopBar from '@/layout/TopBar/TopBar'
 import DateRangeMenu from '@/layout/TopBar/DateRangeMenu'
+import { DEFAULT_DATE_RANGE } from '@/layout/TopBar/dateRange'
 import ConversationList from './components/ConversationList'
 import ChatPanel from './components/ChatPanel'
 import CustomerPanel from './components/CustomerPanel'
@@ -36,7 +37,7 @@ function InboxPage() {
   const [detailsOpen, setDetailsOpen] = useState(() => window.matchMedia(WIDE_SCREEN).matches)
   const [mobileChat, setMobileChat] = useState(false) // <768px: chat shown instead of list
   const [modalOpen, setModalOpen] = useState(false)
-  const [range, setRange] = useState(30) // header date range – not wired to the mock data yet
+  const [range, setRange] = useState(DEFAULT_DATE_RANGE) // header date range – not wired to the mock data yet
 
   const selected = conversations.find((conversation) => conversation.id === selectedId)
 

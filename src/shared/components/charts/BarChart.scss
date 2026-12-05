@@ -1,0 +1,27 @@
+// <BarChart /> – bar colors (theme tokens). Grid, ticks and tooltip come
+// from TrendChart.scss (.omni-trend__*).
+// Tones: primary = navy (#0D2266) · accent = gold (#D5A815)
+.omni-bars__bar,
+.omni-bars__swatch {
+  --omni-series: var(--omni-primary);
+
+  &--accent {
+    --omni-series: var(--omni-warning);
+  }
+}
+
+.omni-bars__bar {
+  fill: var(--omni-series);
+}
+
+.omni-bars__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--omni-series);
+}
+
+// Soft column behind the hovered day
+.omni-bars__hover {
+  fill: var(--omni-row-hover);
+}

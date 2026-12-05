@@ -3,21 +3,24 @@
 //   L1 menu: user header · My profile · Settings · Log out
 //   L2 "Log out" asks for confirmation (LogoutModal)
 // Collapsed: the avatar itself is the menu button (same menu, opens to the side).
-// My profile and Settings have no page yet – they only close the menu (GAP-021/023).
+// Settings opens /settings; My profile has no page yet – it only closes the menu (GAP-021).
+// `user.role` may be null (role not loaded) – the role line is then hidden.
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import Avatar from '@/shared/components/Avatar/Avatar'
 import Menu from '@/shared/components/Menu/Menu'
 import LogoutModal from './LogoutModal'
 
 function SidebarUser({ user, workspace, collapsed = false }) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const [confirming, setConfirming] = useState(false)
 
   const items = [
     { id: 'profile', label: t('sidebar.account.profile'), icon: 'user-round' },
-    { id: 'settings', label: t('sidebar.account.settings'), icon: 'settings' },
+    { id: 'settings', label: t('sidebar.account.settings'), icon: 'settings', onSelect: () => navigate('/settings') },
     { id: 'logout', label: t('sidebar.account.logout'), icon: 'log-out', danger: true, onSelect: () => setConfirming(true) },
   ]
 
@@ -28,7 +31,7 @@ function SidebarUser({ user, workspace, collapsed = false }) {
           <Avatar name={user.name} />
           <span className="omni-sidebar__user-text">
             <span className="omni-sidebar__user-name">{user.name}</span>
-            <span className="omni-sidebar__user-role">{t(`roles.${user.role}`)}</span>
+            {user.role && <span className="omni-sidebar__user-role">{t(`roles.${user.role}`)}</span>}
           </span>
         </>
       )}

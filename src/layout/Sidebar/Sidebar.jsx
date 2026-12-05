@@ -33,8 +33,10 @@ const ROUTE_ITEMS = ALL_MENU_ITEMS.filter((item) => item.path)
 
 function Sidebar() {
   const { t } = useTranslation()
-  // null while loading / if loading failed – the header and user block then stay empty
-  const { user, workspace } = useSession()
+  // null while loading / if loading failed – the header stays empty, the account block falls back
+  const { user: sessionUser, workspace, isAuthenticated } = useSession()
+  // The account block (with Log out) stays even when the profile couldn't load
+  const user = sessionUser ?? (isAuthenticated ? { name: t('sidebar.account.fallbackName'), role: null } : null)
   const [collapsed, setCollapsed] = usePersistentState(STORAGE_KEYS.sidebarCollapsed, false)
   const { pathname } = useLocation()
   const navigate = useNavigate()
