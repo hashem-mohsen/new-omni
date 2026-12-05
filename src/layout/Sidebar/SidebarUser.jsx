@@ -4,7 +4,7 @@
 //   L2 "Log out" asks for confirmation (LogoutModal)
 // Collapsed: the avatar itself is the menu button (same menu, opens to the side).
 // Settings opens /settings; My profile has no page yet – it only closes the menu (GAP-021).
-// `user.role` may be null (role not loaded) – the role line is then hidden.
+// `user.role` is get_me's role (e.g. "user"); unknown roles show as-is, null hides the line.
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -31,7 +31,7 @@ function SidebarUser({ user, workspace, collapsed = false }) {
           <Avatar name={user.name} />
           <span className="omni-sidebar__user-text">
             <span className="omni-sidebar__user-name">{user.name}</span>
-            {user.role && <span className="omni-sidebar__user-role">{t(`roles.${user.role}`)}</span>}
+            {user.role && <span className="omni-sidebar__user-role">{t(`roles.${user.role}`, { defaultValue: user.role })}</span>}
           </span>
         </>
       )}

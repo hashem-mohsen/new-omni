@@ -65,6 +65,7 @@
     }
   },
   "roles": {
+    "user": "User",
     "owner": "Owner",
     "agent": "Agent"
   },

@@ -26,26 +26,50 @@ function parsePlan(raw) {
   }
 }
 
-export async function getSession({ token } = {}, { signal } = {}) {
-  if (!token) return null
+// The session request in flight, shared by callers with the same token –
+// React StrictMode (dev) mounts SessionProvider twice, which would otherwise
+// send get_me + omni_settings/me twice. Callers stop waiting via their own
+// `signal` (useApiData ignores aborted results); the request itself is not
+// cancelled, so a second caller can still use it.
+let inflight = null
 
+function loadSession(token) {
+  if (inflight?.token === token) return inflight.promise
+  const promise = fetchSession().finally(() => {
+    if (inflight?.promise === promise) inflight = null
+  })
+  inflight = { token, promise }
+  return promise
+}
+
+async function fetchSession() {
   // omni_settings failing must not hide the user (sidebar footer / log out):
-  // the workspace and role are then left empty
+  // the workspace is then left empty
   const [me, settings] = await Promise.all([
-    api.get('/api/user/get_me', null, { signal }),
-    api.get('/api/omni_settings/me', null, { signal }).catch((error) => {
-      if (signal?.aborted) throw error
-      return null
-    }),
+    api.get('/api/user/get_me'),
+    api.get('/api/omni_settings/me').catch(() => null),
   ])
 
-  const { uid, name, email, plan } = me.data
-  const { workspace, is_agent: isAgent } = settings?.data ?? {}
+  const { uid, name, email, role, plan } = me.data
+  const { workspace } = settings?.data ?? {}
 
   return {
-    // role → "roles.<role>" translation key
-    user: { uid, name, email, role: settings ? (isAgent ? 'agent' : 'owner') : null },
+    // role as get_me returns it (e.g. "user") → "roles.<role>" translation key
+    user: { uid, name, email, role: role ?? null },
     workspace: { name: workspace?.name ?? '' },
     plan: parsePlan(plan),
   }
+}
+
+export function getSession({ token } = {}, { signal } = {}) {
+  if (!token) return Promise.resolve(null)
+  if (signal?.aborted) return Promise.reject(new DOMException('Aborted', 'AbortError'))
+
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(new DOMException('Aborted', 'AbortError'))
+    signal?.addEventListener('abort', onAbort, { once: true })
+    loadSession(token)
+      .then(resolve, reject)
+      .finally(() => signal?.removeEventListener('abort', onAbort))
+  })
 }
