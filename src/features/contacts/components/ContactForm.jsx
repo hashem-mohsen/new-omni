@@ -116,7 +116,8 @@ function ContactFields({ form, store, fields = [], onViewDuplicate }) {
             placeholder={t('contacts.form.labelsPlaceholder')}
             value={values.labels}
             onChange={set('labels')}
-            options={labels.map((label) => ({ value: label.id, label: label.name, tone: label.tone }))}
+            // VIP is a flag in the API, not a label to pick (GAP-CT09)
+            options={labels.filter((label) => label.id !== 'vip').map((label) => ({ value: label.id, label: label.name, tone: label.tone }))}
           />
         )}
       </FormField>

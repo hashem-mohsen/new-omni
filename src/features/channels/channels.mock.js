@@ -1,69 +1,18 @@
 // =============================================================
-// Channels – MOCK data (no channels endpoints yet)
+// Channels – MOCK data for what has no API yet (the list itself is real)
 // -------------------------------------------------------------
-//   CHANNELS   connected accounts (Figma "Channels — Default": 3)
-//              { id, platform: 'whatsapp' | 'instagram' | 'messenger' | 'telegram',
-//                name, identifier (phone / @handle / Page / @bot),
-//                method: 'embedded' | 'qr' | 'cloud' | 'instagram' | 'messenger' | 'telegram',
-//                status: 'connected' | 'disconnected', businessAccount?,
-//                connectedAt, connectedBy, agents: [names], templates?, openConversations }
 //   INSTAGRAM_ACCOUNTS / FACEBOOK_PAGES   what the mock Facebook sign-in returns (C-18)
-//   QR_PROFILE · META_ACCOUNT · CLOUD_NUMBER · TELEGRAM_BOT   what the mock
+//   META_ACCOUNT · CLOUD_NUMBER · TELEGRAM_BOT   what the mock
 //              WhatsApp / Telegram connections return
 //   WIDGET     the website widget settings (Figma "Website widget — Setup")
 // This list is separate from contacts.mock CHANNEL_ACCOUNTS until the API is
 // ready (decision C-24).
 // Names are workspace data – they come from the API as-is (not translated).
 // =============================================================
-const daysAgo = (days) => new Date(Date.now() - days * 24 * 60 * 60_000).toISOString()
 
 export const CURRENT_USER = 'Sara Hassan'
 export const WORKSPACE_SLUG = 'nile-retail'
 export const WORKSPACE_NAME = 'Nile Retail'
-
-export const CHANNELS = [
-  {
-    id: 'ch-support',
-    platform: 'whatsapp',
-    name: 'Customer Support',
-    identifier: '+971 4 555 0101',
-    method: 'embedded',
-    status: 'connected',
-    businessAccount: 'Nile Retail — Support',
-    connectedAt: '2026-10-03T09:30:00.000Z',
-    connectedBy: 'Sara Hassan',
-    agents: ['Arwa Mostafa', 'Amina Khalil', 'Yousef Karim', 'Maya Chen'],
-    templates: 18,
-    openConversations: 64,
-  },
-  {
-    id: 'ch-sales',
-    platform: 'whatsapp',
-    name: 'Sales line',
-    identifier: '+971 50 330 2210',
-    method: 'qr',
-    status: 'connected',
-    businessAccount: null,
-    connectedAt: daysAgo(41),
-    connectedBy: 'Sara Hassan',
-    agents: ['Daniel Brooks', 'Yousef Karim'],
-    templates: 0,
-    openConversations: 27,
-  },
-  {
-    id: 'ch-instagram',
-    platform: 'instagram',
-    accountId: 'ig-nileretail',
-    name: '@nileretail',
-    identifier: '@nileretail',
-    method: 'instagram',
-    status: 'connected',
-    connectedAt: daysAgo(58),
-    connectedBy: 'Sara Hassan',
-    agents: ['Maya Chen', 'Amina Khalil', 'Arwa Mostafa'],
-    openConversations: 31,
-  },
-]
 
 // Instagram business accounts linked to the signed-in Facebook profile
 export const INSTAGRAM_ACCOUNTS = [
@@ -80,7 +29,6 @@ export const FACEBOOK_PAGES = [
 ]
 
 // WhatsApp connections in the mock
-export const QR_PROFILE = { identifier: '+971 50 330 2214', name: 'Nile Retail' }
 export const META_ACCOUNT = { identifier: '+971 4 555 0177', businessAccount: 'Nile Retail — Support', name: 'Dubai Branch' }
 export const CLOUD_NUMBER = { identifier: '+971 4 555 0190', businessAccount: 'Nile Retail — Cloud', name: 'Cloud line' }
 export const TELEGRAM_BOT = { identifier: '@nile_support_bot', name: 'Nile Support Bot' }

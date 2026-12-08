@@ -7,11 +7,13 @@
 // no search results (inside the table).
 // Overlays: task details drawer (D-01) · Create / Edit task · Delete (confirm).
 // Toasts: "Task created" (View task) · "Task completed" (Undo) · edit / delete.
-// /tasks?task=<id> opens that task's drawer ("View task" from Contacts).
-// Tasks live in the shared store (<TasksProvider />, tasksStore.js) so Contacts
-// sees the same list. Data is mock for now (tasks.api.js).
+// /tasks?task=<id> opens that task's drawer ("View task" from Contacts / Calls).
+// Data: the list comes from the API – filtered, searched and paged on the
+// server, 10 a page; every change reloads it. The drawer loads the task
+// itself (with its activity). Agent filter: All · My tasks (when the signed-in
+// user is an agent) · each agent – no "Unassigned" (GAP-TK04).
 // =============================================================
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import TopBar from '@/layout/TopBar/TopBar'
@@ -24,28 +26,60 @@ import EmptyState from '@/shared/components/EmptyState/EmptyState'
 import ConfirmDialog from '@/shared/components/ConfirmDialog/ConfirmDialog'
 import { useToast } from '@/shared/components/Toast/toastStore'
 import { useFormat } from '@/shared/hooks/useFormat'
+import { useApiData } from '@/shared/hooks/useApiData'
 import Pagination from '@/shared/components/Pagination/Pagination'
-import { usePagination } from '@/shared/hooks/usePagination'
-import { useSession } from '@/shared/session/sessionStore'
 import { useContactText } from '@/features/contacts/useContactText'
-import { findById, fullName } from '@/features/contacts/contacts.utils'
+import { getContacts } from '@/features/contacts/contacts.api'
 import TaskTable from './components/TaskTable'
 import TaskFormModal from './components/TaskFormModal'
 import TaskDrawer from './components/TaskDrawer'
 import { TasksEmpty, TasksNoResults } from './components/TasksEmpty'
 import { useTasksStore } from './tasksStore'
 import { useTaskCreatedToast } from './useTaskCreatedToast'
-import { TABS, matchesAgent, matchesQuery, matchesTab } from './tasks.utils'
+import { TASKS_PAGE_SIZE, getTask, getTasks } from './tasks.api'
+import { TABS } from './tasks.utils'
 // Agent cell + compact empty states are styled there (shared look)
 import '@/features/contacts/Contacts.scss'
 import './Tasks.scss'
 
+const DEFAULT_FILTERS = { tab: 'all', query: '', agent: 'all', page: 1 }
+// Wait this long after the last keystroke before searching
+const SEARCH_DELAY_MS = 300
+// Contacts offered in the task dialog (the most recent ones)
+const PICKER_SIZE = 50
+
+// The task dialog's contact list – only asked for while the dialog is open
+const getPickerContacts = async ({ open }, options) =>
+  open ? (await getContacts({ tab: 'all', q: '', channel: '', page: 1, size: PICKER_SIZE }, options)).contacts : []
+
 function TasksPage() {
   const { t } = useTranslation()
-  const store = useTasksStore()
+  const [filters, setFilters] = useState(DEFAULT_FILTERS)
+  const [q, setQ] = useState('') // filters.query after the search delay
 
-  if (store.ready) return <Tasks store={store} />
-  const { error, reload } = store
+  useEffect(() => {
+    const timer = setTimeout(() => setQ(filters.query), SEARCH_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [filters.query])
+
+  // agent: an agent uid ("My tasks" is the signed-in agent's uid) or '' for all
+  const params = { tab: filters.tab, q, agent: filters.agent === 'all' ? '' : filters.agent, page: filters.page }
+  const { data, error, reload } = useApiData(getTasks, params)
+
+  // Any filter change goes back to page 1
+  const changeFilters = (changes) => setFilters((current) => ({ ...current, page: 1, ...changes }))
+
+  if (data) {
+    return (
+      <Tasks
+        data={data}
+        filters={filters}
+        onFiltersChange={changeFilters}
+        onPageChange={(page) => setFilters((current) => ({ ...current, page }))}
+        onListChange={reload}
+      />
+    )
+  }
 
   // Loading / error – no Figma state (same pattern as Contacts)
   return (
@@ -64,19 +98,18 @@ function TasksPage() {
   )
 }
 
-function Tasks({ store }) {
+function Tasks({ data, filters, onFiltersChange, onPageChange, onListChange }) {
   const { t } = useTranslation()
   const toast = useToast()
   const { number } = useFormat()
-  const { user } = useSession()
   const [params, setParams] = useSearchParams()
-  const { tasks, counts, contacts, agents } = store
-  const text = useContactText(store.channelAccounts)
+  const actions = useTasksStore()
+  const { tasks, counts, agents, total } = data
+  const store = { agents, counts }
+  const text = useContactText([])
   const showCreated = useTaskCreatedToast(agents, text)
+  const { tab, query, agent: agentFilter, page } = filters
 
-  const [tab, setTab] = useState('all')
-  const [query, setQuery] = useState('')
-  const [agentFilter, setAgentFilter] = useState('all')
   // { mode: 'create' | 'edit', id?, focusDate? }
   const [dialog, setDialog] = useState(null)
   const closeDialog = () => setDialog(null)
@@ -93,70 +126,92 @@ function Tasks({ store }) {
   const [deleting, setDeleting] = useState(null) // task
   const [removing, setRemoving] = useState(false)
 
-  // "Assigned to me" – the agent with the signed-in user's name (decision T-06)
-  const myAgentId = agents.find((agent) => agent.name === user?.name)?.id ?? null
-  const contactName = (task) => {
-    const contact = findById(contacts, task.contactId)
-    return contact ? fullName(contact) : ''
-  }
+  // The drawer loads the task itself (activity) – it may not be on this page
+  const { data: viewed, reload: reloadViewed } = useApiData(getTask, { id: viewingId })
+  const viewing = viewingId && viewed?.id === viewingId ? viewed : null
+  const { data: pickerContacts } = useApiData(getPickerContacts, { open: Boolean(dialog) })
 
-  const rows = tasks.filter(
-    (task) => matchesTab(task, tab) && matchesAgent(task, agentFilter, myAgentId) && matchesQuery(task, contactName(task), query),
-  )
-
-  // 10 per page (decision P-02); back to page 1 when the filters change
-  const pager = usePagination(rows, 10, [tab, query, agentFilter])
-
-  // TEMPORARY: /tasks?demo=empty previews the first-time state
-  const isEmpty = tasks.length === 0 || params.get('demo') === 'empty'
+  const pageCount = Math.max(1, Math.ceil(total / TASKS_PAGE_SIZE))
+  const from = (page - 1) * TASKS_PAGE_SIZE + 1
+  const isEmpty = (counts.tabs.all ?? 0) === 0
   const searching = query.trim().length > 0
-  const total = agentFilter === 'all' ? counts.tabs[tab] : rows.length
   const footer =
-    searching || !rows.length
-      ? t('tasks.results', { count: rows.length })
-      : t('tasks.showing', { from: pager.from, to: pager.to, total: number(total) })
+    searching || !tasks.length
+      ? t('tasks.results', { count: searching ? total : tasks.length })
+      : t('tasks.showing', { from: number(from), to: number(from + tasks.length - 1), total: number(total) })
 
-  const editing = dialog?.id ? findById(tasks, dialog.id) : null
-  const viewing = findById(tasks, viewingId)
+  const editing = dialog?.mode === 'edit' ? (viewing?.id === dialog.id ? viewing : tasks.find((task) => task.id === dialog.id)) : null
+
+  // Every change reloads the list (and the open drawer)
+  const changed = () => {
+    onListChange()
+    if (viewingId) reloadViewed()
+  }
+  // A refusal from the API shows as a toast; `rethrow` keeps a dialog open
+  const attempt = async (run, { rethrow = false } = {}) => {
+    try {
+      await run()
+      return true
+    } catch (failure) {
+      toast(failure.message, { tone: 'danger' })
+      if (rethrow) throw failure
+      return false
+    }
+  }
 
   const save = async (values) => {
     if (dialog.mode === 'create') {
-      const created = await store.addTask(values)
+      let created
+      await attempt(async () => {
+        created = await actions.addTask(values)
+      }, { rethrow: true })
       closeDialog()
-      showCreated(created, () => setViewingId(created.id))
+      changed()
+      showCreated({ dueAt: values.dueAt, agentId: values.agentId }, () => setViewingId(created.id))
       return
     }
-    await store.updateTask(dialog.id, values)
+    await attempt(() => actions.updateTask(dialog.id, values), { rethrow: true })
     closeDialog()
+    changed()
     toast(t('tasks.edit.saved'))
   }
 
   const toggleDone = async (task) => {
     const completed = !task.completed
-    await store.updateTask(task.id, { completed })
+    if (!(await attempt(() => actions.setTaskDone(task.id, completed)))) return
+    changed()
     if (!completed) return
-    const agent = findById(agents, task.agentId)
     toast(t('tasks.done.toastTitle'), {
       tone: 'dark',
-      description: [task.title, agent?.name].filter(Boolean).join(' · '),
-      action: { label: t('tasks.done.undo'), onClick: () => store.updateTask(task.id, { completed: false }) },
+      description: [task.title, task.agentName].filter(Boolean).join(' · '),
+      action: {
+        label: t('tasks.done.undo'),
+        onClick: () => attempt(() => actions.setTaskDone(task.id, false)).then((ok) => ok && changed()),
+      },
     })
+  }
+
+  const reassign = async (task, agentId) => {
+    if (await attempt(() => actions.reassignTask(task.id, agentId))) changed()
   }
 
   const remove = async () => {
     setRemoving(true)
-    try {
-      await store.removeTask(deleting.id)
-      if (viewingId === deleting.id) setViewingId(null)
-      toast(t('tasks.deleted'))
-      setDeleting(null)
-    } finally {
-      setRemoving(false)
-    }
+    const ok = await attempt(() => actions.removeTask(deleting.id))
+    setRemoving(false)
+    if (!ok) return
+    if (viewingId === deleting.id) closeDrawer()
+    toast(t('tasks.deleted'))
+    setDeleting(null)
+    onListChange()
   }
 
   const openCreate = () => setDialog({ mode: 'create' })
-  const empty = searching ? <TasksNoResults query={query} onClear={() => setQuery('')} onCreate={openCreate} /> : t('tasks.emptyFiltered')
+  const empty = searching ? (
+    <TasksNoResults query={query} onClear={() => onFiltersChange({ query: '' })} onCreate={openCreate} />
+  ) : (
+    t('tasks.emptyFiltered')
+  )
 
   return (
     <div className="omni-tasks">
@@ -180,21 +235,21 @@ function Tasks({ store }) {
               <SegmentedTabs
                 label={t('tasks.filterBy')}
                 value={tab}
-                onChange={setTab}
-                items={TABS.map((key) => ({ value: key, label: t(`tasks.tabs.${key}`), count: counts.tabs[key] }))}
+                onChange={(value) => onFiltersChange({ tab: value })}
+                items={TABS.map((key) => ({ value: key, label: t(`tasks.tabs.${key}`), count: counts.tabs[key] ?? 0 }))}
               />
               <div className="omni-tasks__search">
-                <SearchInput value={query} onChange={setQuery} placeholder={t('tasks.search')} />
+                <SearchInput value={query} onChange={(value) => onFiltersChange({ query: value })} placeholder={t('tasks.search')} />
                 <Select
                   label={t('tasks.agentFilter')}
                   value={agentFilter}
-                  onChange={setAgentFilter}
+                  onChange={(value) => onFiltersChange({ agent: value })}
                   align="end"
                   menuSize="lg"
                   options={[
-                    { value: 'all', label: t('tasks.allAgents') },
-                    { value: 'me', label: t('tasks.assignedToMe') },
-                    { value: 'none', label: t('tasks.unassigned'), meta: number(counts.agents.none ?? 0), divider: true },
+                    { value: 'all', label: t('tasks.allAgents'), divider: !data.me },
+                    // Only when the signed-in user is an agent (the API's `me`)
+                    ...(data.me?.uid ? [{ value: data.me.uid, label: t('tasks.assignedToMe'), divider: true }] : []),
                     ...agents.map((agent) => ({
                       value: agent.id,
                       label: agent.name,
@@ -207,7 +262,7 @@ function Tasks({ store }) {
             </div>
 
             <TaskTable
-              rows={pager.rows}
+              rows={tasks}
               store={store}
               text={text}
               empty={empty}
@@ -215,15 +270,15 @@ function Tasks({ store }) {
               onEdit={(task) => setDialog({ mode: 'edit', id: task.id })}
               onChangeDate={(task) => setDialog({ mode: 'edit', id: task.id, focusDate: true })}
               onToggleDone={toggleDone}
-              onReassign={(task, agentId) => store.updateTask(task.id, { agentId })}
+              onReassign={reassign}
               onDelete={setDeleting}
             />
 
             <Pagination
               className="omni-tasks__footer"
-              page={pager.page}
-              pageCount={pager.pageCount}
-              onChange={pager.setPage}
+              page={page}
+              pageCount={pageCount}
+              onChange={onPageChange}
               label={t('tasks.pages')}
               summary={footer}
             />
@@ -239,7 +294,7 @@ function Tasks({ store }) {
           onClose={closeDrawer}
           onEdit={(task) => setDialog({ mode: 'edit', id: task.id })}
           onToggleDone={toggleDone}
-          onReassign={(task, agentId) => store.updateTask(task.id, { agentId })}
+          onReassign={reassign}
           onChangeDate={(task) => setDialog({ mode: 'edit', id: task.id, focusDate: true })}
           onDelete={setDeleting}
         />
@@ -250,8 +305,7 @@ function Tasks({ store }) {
           key={`${dialog.mode}-${dialog.id ?? 'new'}`}
           mode={dialog.mode}
           task={editing}
-          store={store}
-          text={text}
+          store={{ contacts: pickerContacts ?? [], agents }}
           focusDate={dialog.focusDate}
           onClose={closeDialog}
           onSave={save}

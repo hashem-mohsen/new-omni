@@ -15,9 +15,13 @@ export default defineConfig({
   server: {
     // The backend only accepts requests from its own origin (CORS), so in dev
     // the browser calls /api on localhost and Vite forwards it to the backend,
-    // presenting the backend's own origin.
+    // presenting the backend's own origin. /socket.io is the inbox's live
+    // connection (shared/api/socketClient.js) – polling and WebSocket.
     proxy: apiTarget
-      ? { '/api': { target: apiTarget, changeOrigin: true, headers: { origin: apiTarget } } }
+      ? {
+          '/api': { target: apiTarget, changeOrigin: true, headers: { origin: apiTarget } },
+          '/socket.io': { target: apiTarget, changeOrigin: true, ws: true, headers: { origin: apiTarget } },
+        }
       : undefined,
   },
 

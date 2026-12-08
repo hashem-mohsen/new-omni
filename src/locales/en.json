@@ -109,7 +109,8 @@
       "totalConversations": "Total Conversations",
       "activeAutomations": "Active Automations",
       "activeTeamMembers": "Active Team Members",
-      "totalSales": "Total Sales"
+      "totalSales": "Total Sales",
+      "ofTotal": "of {{total}}"
     },
     "channels": {
       "title": "Connected Channels",
@@ -138,27 +139,10 @@
       "title": "Recent Activity",
       "viewAll": "View all activity",
       "types": {
-        "newConversation": {
-          "title": "New WhatsApp conversation",
-          "detail": "From {{phone}}"
-        },
-        "automationCompleted": {
-          "title": "Automation completed",
-          "detail": "{{workflow}}"
-        },
-        "conversationAssigned": {
-          "title": "Conversation assigned",
-          "detail": "Assigned to {{name}}"
-        },
-        "saleCompleted": {
-          "title": "Sale completed",
-          "detail": "Order total {{amount}} · {{channel}}"
-        },
-        "automationFailed": {
-          "title": "Automation failed",
-          "detail": "{{workflow}} · Step {{step}}"
-        }
-      }
+        "resolved": "Conversation resolved",
+        "reopened": "Conversation reopened"
+      },
+      "empty": "No activity yet."
     },
     "team": {
       "title": "Team Performance",
@@ -170,13 +154,17 @@
         "target": "Target achievement"
       },
       "roles": {
-        "salesSpecialist": "Sales specialist"
+        "agent": "Agent"
       }
     },
     "time": {
       "minutes": "{{count}}m",
-      "hours": "{{count}}h"
-    }
+      "hours": "{{count}}h",
+      "days": "{{count}}d"
+    },
+    "loading": "Loading overview…",
+    "loadError": "Couldn’t load the overview",
+    "retry": "Try again"
   },
   "inbox": {
     "title": "Inbox",
@@ -192,7 +180,8 @@
       "whatsapp": "WhatsApp",
       "instagram": "Instagram",
       "messenger": "Facebook Messenger",
-      "tiktok": "TikTok"
+      "tiktok": "TikTok",
+      "telegram": "Telegram"
     },
     "statusFilter": "Filter by status",
     "filters": {
@@ -200,13 +189,16 @@
       "unread": "Unread",
       "open": "Open",
       "pending": "Pending",
-      "resolved": "Resolved"
+      "resolved": "Resolved",
+      "needs_reply": "Needs reply",
+      "mine": "Unassigned"
     },
-    "showing": "{{count}} showing",
     "sort": {
       "label": "Sort",
       "newest": "Newest",
-      "oldest": "Oldest"
+      "oldest": "Oldest",
+      "unread": "Unread first",
+      "priority": "Priority first"
     },
     "status": {
       "open": "Open",
@@ -214,20 +206,18 @@
       "resolved": "Resolved"
     },
     "priority": "Priority",
-    "you": "You: {{text}}",
     "unreadCount": "{{count}} unread",
     "assignedTo": "Assigned to {{name}}",
     "empty": "No conversations match your filters.",
     "time": {
       "now": "now",
       "minutes": "{{count}}m",
-      "hours": "{{count}}h"
+      "hours": "{{count}}h",
+      "days": "{{count}}d"
     },
     "chat": {
       "messages": "Conversation with {{name}}",
       "back": "Back to conversations",
-      "online": "Online",
-      "offline": "Offline",
       "details": "Customer details",
       "assign": "Assign conversation",
       "email": "Send email",
@@ -239,7 +229,6 @@
       "priority": "Priority conversation",
       "today": "Today",
       "noMessages": "No messages yet",
-      "empty": "No messages yet. Send the first one to start the conversation.",
       "read": "Read",
       "download": "Download {{name}}",
       "voice": "Voice message",
@@ -251,7 +240,13 @@
       "attach": "Attach file",
       "image": "Send image",
       "hint": "Press Enter to send",
-      "send": "Send"
+      "send": "Send",
+      "sendingSoon": "Sending messages is coming soon",
+      "assignTitle": "Assign this conversation",
+      "assignedToast": "Assigned to {{name}}",
+      "loading": "Loading messages…",
+      "loadingOlder": "Loading earlier messages…",
+      "loadError": "Couldn’t load the messages."
     },
     "customer": {
       "title": "Customer details",
@@ -311,11 +306,31 @@
       "required": "Required",
       "clear": "Clear",
       "cancel": "Cancel",
-      "start": "Start Conversation"
+      "start": "Start Conversation",
+      "noAccounts": "No connected account",
+      "unavailable": "Unavailable",
+      "searching": "Searching…",
+      "newNumberSoon": "Starting a conversation with a new number is coming soon – pick an existing customer for now."
     },
     "pageSubtitle": "Manage conversations across all your connected channels.",
     "listTitle": "Conversations",
-    "totalCount": "{{total}} total"
+    "totalCount": "{{total}} total",
+    "preview": {
+      "image": "Photo",
+      "video": "Video",
+      "audio": "Voice message",
+      "document": "File",
+      "sticker": "Sticker",
+      "location": "Location",
+      "contact": "Contact",
+      "other": "Message"
+    },
+    "showingOf": "{{count}} showing of {{total}}",
+    "loading": "Loading conversations…",
+    "loadingMore": "Loading more…",
+    "loadError": "Couldn’t load conversations.",
+    "retry": "Try again",
+    "you": "You: {{text}}"
   },
   "campaigns": {
     "title": "Campaigns",
@@ -644,7 +659,8 @@
         "pause": "Pause Channel",
         "resume": "Resume Channel",
         "delete": "Delete Channel"
-      }
+      },
+      "resume": "Resume"
     },
     "fields": {
       "name": "Full name",
@@ -698,13 +714,15 @@
       "wholeText_one": "{{name}} will handle the {{total}} customer of {{account}}.",
       "wholeText_other": "{{name}} will handle all {{total}} customers of {{account}}.",
       "search": "Search by name or phone number",
-      "sort": "Sort customers",
-      "sortRecent": "Last active",
-      "sortName": "Name A–Z",
       "selected": "{{count}} selected",
       "handledBy": "Handled now by",
       "markVip": "Mark {{name}} as VIP",
       "none": "No customers match your search.",
+      "group": "Group",
+      "loading": "Loading customers…",
+      "loadError": "Couldn’t load customers",
+      "retry": "Try again",
+      "subtitleLoading": "{{platform}} · {{address}}",
       "pages": "Customer pages",
       "range": "{{start}}–{{end}} of {{total}}",
       "cancel": "Cancel",
@@ -737,8 +755,8 @@
       "updated": "{{name}}’s details were updated",
       "invited": "Invite sent to {{email}}",
       "invitedNoEmail": "{{name}} was added, but no invite email was sent. Check your email (SMTP) settings.",
-      "paused": "{{name}} is paused",
-      "resumed": "{{name}} is active again",
+      "paused": "{{name}} paused",
+      "resumed": "{{name}} resumed",
       "deleted": "{{name}} was deleted",
       "customers_one": "{{count}} customer of {{name}} assigned",
       "customers_other": "{{count}} customers of {{name}} assigned",
@@ -747,7 +765,45 @@
       "saved": "Assignments saved"
     },
     "confirmRemove": "Remove {{name}}? Their account assignments will be cleared.",
-    "confirmDelete": "Delete the channel “{{name}}”? Agents will lose access to it."
+    "pause": {
+      "title": "Pause {{name}}?",
+      "subtitle": "{{platform}} · {{address}}",
+      "whatHappens": "What happens",
+      "agentsLose": "<b>{{names}}</b> stop seeing its conversations in their inbox.",
+      "stillArrive": "New messages still arrive. You still see them in your own inbox.",
+      "historyKept_one": "Conversation history ({{count}} conversation) and contacts are kept.",
+      "historyKept_other": "Conversation history ({{count}} conversations) and contacts are kept.",
+      "resumeAnyTime": "You can resume it any time and agents get it back.",
+      "loading": "Checking what this affects…",
+      "reason": "Reason",
+      "reasonHint": "— saved in History",
+      "reasonRequired": "Choose a reason.",
+      "reasons": {
+        "unused": "No longer used",
+        "seasonal": "Seasonal — we’ll bring it back",
+        "moving": "Moving to another number",
+        "other": "Other"
+      },
+      "note": "Add a note",
+      "optional": "(optional)",
+      "cancel": "Cancel",
+      "confirm": "Pause channel"
+    },
+    "delete": {
+      "title": "Delete {{name}} permanently",
+      "subtitle": "{{platform}} · {{address}}",
+      "warning_one": "<b>This can’t be undone.</b> The account is disconnected and removed from {{names}}. Its {{count}} conversation stays in your inbox, but you can’t reply from this account any more.",
+      "warning_other": "<b>This can’t be undone.</b> The account is disconnected and removed from {{names}}. Its {{count}} conversations stay in your inbox, but you can’t reply from this account any more.",
+      "warningNoAgents_one": "<b>This can’t be undone.</b> The account is disconnected. Its {{count}} conversation stays in your inbox, but you can’t reply from this account any more.",
+      "warningNoAgents_other": "<b>This can’t be undone.</b> The account is disconnected. Its {{count}} conversations stay in your inbox, but you can’t reply from this account any more.",
+      "pauseTitle": "Just want to stop using it for now?",
+      "pauseText": "Pausing keeps the history and lets you bring it back.",
+      "pauseInstead": "Pause instead",
+      "confirmLabel": "Type “{{name}}” to confirm",
+      "cannotDelete": "This account can’t be deleted right now.",
+      "cancel": "Cancel",
+      "confirm": "Delete account"
+    }
   },
   "auth": {
     "backToWebsite": "Back to website",
@@ -1093,10 +1149,7 @@
       "title": "Task title",
       "contact": "Contact",
       "contactPlaceholder": "Choose a contact",
-      "conversation": "Related conversation",
       "optional": "(optional)",
-      "conversationHint": "Opening the task takes the agent straight to this conversation.",
-      "noConversation": "No conversation",
       "agent": "Assign to",
       "date": "Due date",
       "time": "Time",
@@ -1124,18 +1177,8 @@
         "created": "Created"
       },
       "createdBy": "{{when}} · by {{name}}",
-      "viewContact": "View contact",
       "note": "Note · Internal",
-      "activityTitle": "Activity",
-      "activity": {
-        "created": "{{name}} created the task",
-        "createdFrom": "{{name}} created the task from a {{platform}} conversation",
-        "assigned": "Assigned to {{agent}}",
-        "unassigned": "Unassigned",
-        "due": "Due date set to {{due}}",
-        "completed": "{{name}} marked the task as completed",
-        "reopened": "{{name}} reopened the task"
-      }
+      "activityTitle": "Activity"
     },
     "pages": "Task pages"
   },
@@ -3350,7 +3393,8 @@
       "waiting": "Waiting for scan… The code refreshes in {{time}}. Keep your phone connected to the internet after linking.",
       "expired": "Code expired",
       "generate": "Generate new code",
-      "expiredNote": "The code expired before it was scanned. Generate a new one and scan it within {{seconds}} seconds."
+      "expiredNote": "The code expired before it was scanned. Generate a new one and scan it within {{seconds}} seconds.",
+      "generating": "Generating code…"
     },
     "meta": {
       "title": "Connect with Meta",

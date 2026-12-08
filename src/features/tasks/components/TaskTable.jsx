@@ -5,7 +5,8 @@
 // (Mark as open when done – T-08) | Reassign › · Change due date ·
 // Open conversation | Delete task
 //   Reassign → agents with their open tasks, ✓ on the current one
-//   Open conversation → /inbox only (T-04)
+//   Open conversation → that conversation in the inbox (/inbox?chat=…); off
+//   for a task without one
 // The title (and View task) opens the details drawer (D-01).
 // Agent cell / unassigned circle are shared with Contacts (same names, same look).
 // =============================================================
@@ -17,7 +18,7 @@ import IconTile from '@/shared/components/IconTile/IconTile'
 import Pill from '@/shared/components/Pill/Pill'
 import { useFormat } from '@/shared/hooks/useFormat'
 import { AgentCell } from '@/features/contacts/components/ContactTable'
-import { findById, fullName } from '@/features/contacts/contacts.utils'
+import { findById } from '@/features/contacts/contacts.utils'
 import { STATUS_TONES, getStatus } from '../tasks.utils'
 import { useReassignItem } from './useReassignItem'
 
@@ -26,7 +27,7 @@ function TaskTable({ rows, store, text, empty, onView, onEdit, onChangeDate, onT
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { time } = useFormat()
-  const { agents, contacts } = store
+  const { agents } = store
   const reassignItem = useReassignItem(store, onReassign)
 
   const menuItems = (row) => [
@@ -39,7 +40,12 @@ function TaskTable({ rows, store, text, empty, onView, onEdit, onChangeDate, onT
     },
     reassignItem(row, { divider: true }),
     { id: 'date', label: t('tasks.actions.changeDate'), onSelect: () => onChangeDate(row) },
-    { id: 'conversation', label: t('tasks.actions.openConversation'), onSelect: () => navigate('/inbox') },
+    {
+      id: 'conversation',
+      label: t('tasks.actions.openConversation'),
+      disabled: !row.chatId,
+      onSelect: () => navigate(`/inbox?chat=${encodeURIComponent(row.chatId)}`),
+    },
     { id: 'delete', divider: true, danger: true, label: t('tasks.actions.delete'), onSelect: () => onDelete(row) },
   ]
 
@@ -67,16 +73,14 @@ function TaskTable({ rows, store, text, empty, onView, onEdit, onChangeDate, onT
       key: 'contact',
       header: t('tasks.table.contact'),
       width: '15%',
-      render: (row) => {
-        const contact = findById(contacts, row.contactId)
-        return <bdi className="omni-task-cell__value">{contact ? fullName(contact) : '—'}</bdi>
-      },
+      render: (row) => <bdi className="omni-task-cell__value">{row.contact.name || '—'}</bdi>,
     },
     {
       key: 'agent',
       header: t('tasks.table.agent'),
       width: '16%',
-      render: (row) => <AgentCell agent={findById(agents, row.agentId)} />,
+      // The task carries its agent's name – also when that agent isn't listed
+      render: (row) => <AgentCell agent={findById(agents, row.agentId) ?? (row.agentName ? { name: row.agentName } : null)} />,
     },
     {
       key: 'due',
@@ -107,7 +111,8 @@ function TaskTable({ rows, store, text, empty, onView, onEdit, onChangeDate, onT
       header: <span className="visually-hidden">{t('tasks.table.actions')}</span>,
       width: '15%',
       render: (row) => (
-        <Menu size="lg" placement="auto" label={t('tasks.actions.more', { title: row.title })} items={menuItems(row)} />
+        // floating: on the window, so the table / toolbar can neither clip nor cover it
+        <Menu size="lg" placement="auto" floating label={t('tasks.actions.more', { title: row.title })} items={menuItems(row)} />
       ),
     },
   ]

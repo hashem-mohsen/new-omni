@@ -1,43 +1,56 @@
 // =============================================================
 // Left column: "Conversations" header (+ new, filters), search, platform/account filters,
-// status chips, "7 showing · Newest ⌄" and the conversation rows.
-// Filtering itself happens in InboxPage – this only edits `filters`.
+// status chips, "30 showing of 31 · Newest ⌄" and the conversation rows.
+// Filtering / sorting happen on the server (InboxPage) – this only edits `filters`.
+// Platform only narrows the account choices (the API filters by account).
+// Scrolling near the end of the rows calls `onLoadMore` (next page).
 // =============================================================
 import { useTranslation } from 'react-i18next'
 import Icon from '@/shared/components/Icon/Icon'
 import { useFormat } from '@/shared/hooks/useFormat'
 import { usePersistentState } from '@/shared/hooks/usePersistentState'
 import Select from '@/shared/components/Select/Select'
+import Button from '@/shared/components/Button/Button'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
 import ConversationItem from './ConversationItem'
-import { PLATFORMS } from '../inbox.mock'
+import { PLATFORMS } from '@/features/channels/channels.utils'
 
-const STATUS_FILTERS = ['all', 'unread', 'open', 'pending', 'resolved']
+// `view` values of /omni_inbox/chats (mine = "Unassigned" – GAP-IN02 / IN03)
+const STATUS_FILTERS = ['all', 'unread', 'needs_reply', 'open', 'pending', 'resolved', 'mine']
+const SORTS = ['newest', 'oldest', 'unread', 'priority']
+// Load the next page when the list is scrolled this close to its end
+const LOAD_MORE_PX = 120
 
-function ConversationList({ conversations, totals, filters, onFiltersChange, selectedId, onSelect, onNewConversation }) {
+function ConversationList({ conversations, accounts, total, totals, loadState, filters, onFiltersChange, selectedId, onSelect, onLoadMore, onRetry, onNewConversation }) {
   const { t } = useTranslation()
   const format = useFormat()
   const [filtersOpen, setFiltersOpen] = usePersistentState('omni-inbox-filters-open', true)
 
+  // Platforms that have at least one connected account
+  const platforms = PLATFORMS.filter((id) => accounts.some((account) => account.platform === id))
   const platformOptions = [
     { value: 'all', label: t('inbox.allPlatforms') },
-    ...PLATFORMS.map((platform) => ({ value: platform.id, label: t(`inbox.platforms.${platform.id}`), prefix: <PlatformMark platform={platform.id} size={15} /> })),
+    ...platforms.map((id) => ({ value: id, label: t(`inbox.platforms.${id}`), prefix: <PlatformMark platform={id} size={15} /> })),
   ]
 
   // Accounts of the chosen platform (or every account when "All Platforms")
   const accountOptions = [
     { value: 'all', label: t('inbox.allAccounts') },
-    ...PLATFORMS.filter((platform) => filters.platform === 'all' || platform.id === filters.platform).flatMap((platform) =>
-      platform.accounts.map((account) => ({ value: account.id, label: account.name, prefix: <PlatformMark platform={platform.id} size={15} /> })),
-    ),
+    ...accounts
+      .filter((account) => filters.platform === 'all' || account.platform === filters.platform)
+      .map((account) => ({ value: account.key, label: account.name, prefix: <PlatformMark platform={account.platform} size={15} /> })),
   ]
 
   // Changing platform resets an account that no longer belongs to it
-  const changePlatform = (platform) =>
-    onFiltersChange({
-      platform,
-      account: platform === 'all' || filters.account.startsWith(`${platform}:`) ? filters.account : 'all',
-    })
+  const changePlatform = (platform) => {
+    const current = accounts.find((account) => account.key === filters.account)
+    onFiltersChange({ platform, account: platform === 'all' || current?.platform === platform ? filters.account : 'all' })
+  }
+
+  const handleScroll = (event) => {
+    const list = event.currentTarget
+    if (list.scrollHeight - list.scrollTop - list.clientHeight < LOAD_MORE_PX) onLoadMore()
+  }
 
   return (
     <section className="omni-inbox__list" aria-label={t('inbox.list')}>
@@ -112,28 +125,25 @@ function ConversationList({ conversations, totals, filters, onFiltersChange, sel
           >
             {t(`inbox.filters.${status}`)}
             {/* Figma shows chip counts without separators ("1248") */}
-            <span className="omni-inbox-chip__count">{totals[status]}</span>
+            <span className="omni-inbox-chip__count">{totals[status] ?? 0}</span>
           </button>
         ))}
       </div>
 
       <div className="omni-inbox-list__bar">
-        <span>{t('inbox.showing', { count: conversations.length })}</span>
+        <span>{t('inbox.showingOf', { count: conversations.length, total: format.number(total) })}</span>
         <Select
           variant="link"
           align="end"
           label={t('inbox.sort.label')}
           value={filters.sort}
-          options={[
-            { value: 'newest', label: t('inbox.sort.newest') },
-            { value: 'oldest', label: t('inbox.sort.oldest') },
-          ]}
+          options={SORTS.map((value) => ({ value, label: t(`inbox.sort.${value}`) }))}
           onChange={(sort) => onFiltersChange({ sort })}
         />
       </div>
 
       {conversations.length > 0 ? (
-        <ul className="omni-inbox-list__items">
+        <ul className="omni-inbox-list__items" onScroll={handleScroll} aria-busy={loadState === 'loadingMore'}>
           {conversations.map((conversation) => (
             <ConversationItem
               key={conversation.id}
@@ -142,9 +152,20 @@ function ConversationList({ conversations, totals, filters, onFiltersChange, sel
               onSelect={() => onSelect(conversation.id)}
             />
           ))}
+          {loadState === 'loadingMore' && <li className="omni-inbox-list__empty">{t('inbox.loadingMore')}</li>}
         </ul>
       ) : (
-        <p className="omni-inbox-list__empty">{t('inbox.empty')}</p>
+        <p className="omni-inbox-list__empty" role={loadState === 'error' ? 'alert' : undefined}>
+          {t(loadState === 'loading' ? 'inbox.loading' : loadState === 'error' ? 'inbox.loadError' : 'inbox.empty')}
+          {loadState === 'error' && (
+            <>
+              {' '}
+              <Button variant="link" size="sm" onClick={onRetry}>
+                {t('inbox.retry')}
+              </Button>
+            </>
+          )}
+        </p>
       )}
     </section>
   )

@@ -10,7 +10,9 @@ import Avatar from '@/shared/components/Avatar/Avatar'
 import Icon from '@/shared/components/Icon/Icon'
 import { useFormat } from '@/shared/hooks/useFormat'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
-import { findAccount, isToday } from '../inbox.utils'
+import { useApiData } from '@/shared/hooks/useApiData'
+import { getChatActivity } from '../inbox.api'
+import { isToday } from '../inbox.utils'
 
 function Section({ title, action, children }) {
   return (
@@ -32,12 +34,27 @@ function TextAction({ children }) {
   )
 }
 
+// API activity event → timeline item. Known kinds use our translations; the
+// API's English `text` is the fallback for kinds we don't know yet.
+const EVENT_ICONS = { resolved: 'check', reopened: 'clock', open: 'clock', pending: 'clock' }
+const toTimelineItem = (event) => ({
+  id: `api-${event.id}`,
+  type: event.type,
+  icon: EVENT_ICONS[event.type] ?? 'message-square',
+  fallback: event.text,
+  at: event.at,
+})
+
 function CustomerPanel({ conversation, onClose, onAddNote }) {
   const { t } = useTranslation()
   const format = useFormat()
   const [note, setNote] = useState('')
-  const { contact, assignee, activity } = conversation
-  const { platform } = findAccount(conversation.accountId)
+  const { contact, assignee, platform } = conversation
+  // Activity history + "Customer since" (first message) come from the API;
+  // notes added here stay on this page for now (phase I-2)
+  const { data: history } = useApiData(getChatActivity, { chatId: conversation.id })
+  const since = contact.since ?? history?.firstMessageAt
+  const activity = [...conversation.activity, ...(history?.events ?? []).map(toTimelineItem)]
   const dash = '—'
 
   const when = (date) =>
@@ -67,11 +84,9 @@ function CustomerPanel({ conversation, onClose, onAddNote }) {
 
       <div className="omni-customer__scroll">
         <div className="omni-customer__profile">
-          <Avatar name={contact.name} color={contact.color} size={48} />
+          <Avatar name={contact.name} src={contact.photo} color={contact.color} size={48} />
           <p className="omni-customer__name">{contact.name}</p>
-          {contact.since && (
-            <p className="omni-customer__since">{t('inbox.customer.since', { date: format.monthYear(contact.since) })}</p>
-          )}
+          {since && <p className="omni-customer__since">{t('inbox.customer.since', { date: format.monthYear(since) })}</p>}
           <div className="omni-customer__quick">
             {['calls', 'mail', 'external-link'].map((icon, index) => {
               const label = t(`inbox.customer.${['call', 'email', 'open'][index]}`)
@@ -88,7 +103,7 @@ function CustomerPanel({ conversation, onClose, onAddNote }) {
           <dl className="omni-customer__fields">
             <dt>{t('inbox.customer.phone')}</dt>
             <dd>
-              <bdi dir="ltr">{contact.phone ?? dash}</bdi>
+              <bdi dir="ltr">{contact.phone || dash}</bdi>
             </dd>
             <dt>{t('inbox.customer.emailLabel')}</dt>
             <dd>{contact.email ?? dash}</dd>
@@ -96,8 +111,8 @@ function CustomerPanel({ conversation, onClose, onAddNote }) {
             <dd>{contact.customerId ?? dash}</dd>
             <dt>{t('inbox.customer.source')}</dt>
             <dd className="omni-customer__source">
-              <PlatformMark platform={platform.id} size={16} />
-              {t(`inbox.platforms.${platform.id}`)}
+              <PlatformMark platform={platform} size={16} />
+              {t(`inbox.platforms.${platform}`)}
             </dd>
           </dl>
         </Section>
@@ -162,7 +177,9 @@ function CustomerPanel({ conversation, onClose, onAddNote }) {
                   <Icon name={item.icon} size={13} />
                 </span>
                 <span className="omni-timeline__text">
-                  <span className="omni-timeline__title">{t(`inbox.customer.activityTypes.${item.type}`, item.params)}</span>
+                  <span className="omni-timeline__title">
+                    {t(`inbox.customer.activityTypes.${item.type}`, { ...item.params, defaultValue: item.fallback ?? item.type })}
+                  </span>
                   {item.text && <span className="omni-timeline__note" dir="auto">{item.text}</span>}
                   <time dateTime={item.at.toISOString()}>{when(item.at)}</time>
                 </span>

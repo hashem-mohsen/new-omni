@@ -34,10 +34,12 @@ function ChannelDrawer({ channel, onRename, onReconnect, onDisconnect, onClose }
     whatsapp ? ['phone', channel.identifier, true] : ['account', channel.identifier, true],
     ['method', t(`channels.methods.${channel.method}.tag`)],
     whatsapp && channel.businessAccount && ['businessAccount', channel.businessAccount],
-    ['connected', <Joined key="on" parts={[text.date(channel.connectedAt), t('channels.drawer.by', { name: channel.connectedBy })]} />],
+    // Not in the API for listed accounts – shown only when known (GAP-CH10/11)
+    channel.connectedAt && ['connected', <Joined key="on" parts={[text.date(channel.connectedAt), t('channels.drawer.by', { name: channel.connectedBy })]} />],
     ['agents', agentsSummary(channel.agents) ?? t('channels.drawer.noAgents')],
-    whatsapp && ['templates', t('channels.drawer.approved', { count: channel.templates ?? 0, value: number(channel.templates ?? 0) })],
-    ['conversations', number(channel.openConversations)],
+    // QR numbers have no message templates (GAP-CH12)
+    whatsapp && channel.method !== 'qr' && ['templates', t('channels.drawer.approved', { count: channel.templates ?? 0, value: number(channel.templates ?? 0) })],
+    channel.openConversations !== undefined && ['conversations', number(channel.openConversations)],
   ].filter(Boolean)
 
   return (

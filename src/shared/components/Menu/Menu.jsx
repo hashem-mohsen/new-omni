@@ -15,6 +15,9 @@
 //   trigger={<Avatar …/>}  custom button content instead of the "⋯" icon
 //                      (`label` stays the accessible name)
 //   size="lg"          Figma "Row actions": 220px wide, radius 12, 36px items
+//   floating           the list is placed on the window (position: fixed), so a
+//                      scrolling parent (e.g. a list with overflow) can't clip it.
+//                      Works with every placement; scrolling / resizing closes it.
 //   item.onSelect      may be omitted – the item then only closes the menu
 //   item.divider       thin line above the item
 //   item.meta          muted text on the end side ("18 open")
@@ -27,7 +30,7 @@
 // Empty `items` → the button is rendered disabled (keeps rows aligned).
 // Keyboard: opens focused on the first item, ↑/↓/Home/End, Esc closes.
 // =============================================================
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import Icon from '@/shared/components/Icon/Icon'
 import Button from '@/shared/components/Button/Button'
 import { handleListKeys, usePopover } from '@/shared/hooks/usePopover'
@@ -61,16 +64,38 @@ function Flyout({ children }) {
   )
 }
 
-function MenuList({ placement, className, children, ...rest }) {
+// Floating list: fixed to the window next to the button (`align` side), below
+// it – or above for placement "top", and for "auto" when it doesn't fit below.
+function placeOnWindow(element, placement, align) {
+  const anchor = element.parentElement.getBoundingClientRect()
+  const rtl = document.documentElement.dir === 'rtl'
+  const toRight = (align === 'end') !== rtl // lined up with the button's right edge
+  const height = element.offsetHeight
+  const up =
+    placement === 'top' ||
+    (placement === 'auto' && window.innerHeight - anchor.bottom < height + EDGE && anchor.top > height + EDGE)
+  Object.assign(element.style, {
+    left: toRight ? 'auto' : `${anchor.left}px`,
+    right: toRight ? `${window.innerWidth - anchor.right}px` : 'auto',
+    top: up ? 'auto' : `${anchor.bottom + 4}px`,
+    bottom: up ? `${window.innerHeight - anchor.top + 4}px` : 'auto',
+  })
+}
+
+function MenuList({ placement, floating, align, className, children, ...rest }) {
   const ref = useRef(null)
   useKeepOnScreen(ref, (element) => {
-    if (placement !== 'auto') return
+    if (floating || placement !== 'auto') return
     // Only flip when it fits above the button
     const above = element.parentElement.getBoundingClientRect().top
     if (above > element.offsetHeight + EDGE) element.classList.replace('omni-menu__list--bottom', 'omni-menu__list--top')
   })
+  useLayoutEffect(() => {
+    if (floating && ref.current) placeOnWindow(ref.current, placement, align)
+  })
+  const side = placement === 'top' ? 'top' : 'bottom'
   return (
-    <div ref={ref} className={`${className} omni-menu__list--${placement === 'top' ? 'top' : 'bottom'}`} {...rest}>
+    <div ref={ref} className={`${className} omni-menu__list--${floating ? 'floating' : side}`} {...rest}>
       {children}
     </div>
   )
@@ -163,9 +188,24 @@ function MenuItems({ items, onRun }) {
   })
 }
 
-function Menu({ label, items, icon = 'more', align = 'end', placement = 'bottom', size = 'md', header, trigger, className = '' }) {
-  const { open, toggle, close, rootRef, triggerRef } = usePopover({ focusSelector: '[role^="menuitem"]' })
+function Menu({ label, items, icon = 'more', align = 'end', placement = 'bottom', size = 'md', floating = false, header, trigger, className = '' }) {
+  const { open, setOpen, toggle, close, rootRef, triggerRef } = usePopover({ focusSelector: '[role^="menuitem"]' })
   const menuId = useId()
+
+  // A floating list would drift away from its button – scrolling or resizing closes it
+  useEffect(() => {
+    if (!open || !floating) return undefined
+    const dismiss = (event) => {
+      if (event.type === 'scroll' && rootRef.current?.contains(event.target)) return
+      setOpen(false)
+    }
+    window.addEventListener('scroll', dismiss, true)
+    window.addEventListener('resize', dismiss)
+    return () => {
+      window.removeEventListener('scroll', dismiss, true)
+      window.removeEventListener('resize', dismiss)
+    }
+  }, [open, floating, rootRef, setOpen])
 
   const run = (item) => {
     close()
@@ -195,6 +235,8 @@ function Menu({ label, items, icon = 'more', align = 'end', placement = 'bottom'
         <MenuList
           id={menuId}
           placement={placement}
+          floating={floating}
+          align={align}
           className={`omni-menu__list omni-menu__list--${align}`}
           role="menu"
           aria-label={label}

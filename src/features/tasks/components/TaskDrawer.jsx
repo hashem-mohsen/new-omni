@@ -3,12 +3,13 @@
 //   status pill · ✕ / title
 //   Mark as completed (Mark as open when done – D-06) · Edit · Open conversation · ⋮
 //   Assigned to · Due · Created (· by …)
-//   contact card (avatar · name · VIP · channel + phone · "View contact")
+//   contact card (avatar · name · channel + phone)
 //   Note · Internal (only when there is a note – D-07)
-//   Activity timeline, oldest first (D-03)
+//   Activity timeline, oldest first (D-03) – the API's own (English) text (GAP-TK09)
 // ⋮ → Reassign › · Change due date · Delete task (D-05)
-// "View contact" opens that contact on the Contacts page (D-04);
-// "Open conversation" goes to /inbox only (T-04).
+// A task only knows its contact's name / number (not the contact's key), so
+// there is no "View contact" and no VIP chip. "Open conversation" opens that
+// conversation in the inbox (/inbox?chat=…); off without one.
 // =============================================================
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -17,11 +18,10 @@ import Drawer from '@/shared/components/Drawer/Drawer'
 import Button from '@/shared/components/Button/Button'
 import Menu from '@/shared/components/Menu/Menu'
 import Pill from '@/shared/components/Pill/Pill'
-import Chip from '@/shared/components/Chip/Chip'
 import Avatar from '@/shared/components/Avatar/Avatar'
 import { useFormat } from '@/shared/hooks/useFormat'
 import { AgentCell } from '@/features/contacts/components/ContactTable'
-import { findById, fullName } from '@/features/contacts/contacts.utils'
+import { findById } from '@/features/contacts/contacts.utils'
 import { STATUS_TONES, getStatus } from '../tasks.utils'
 import { useReassignItem } from './useReassignItem'
 
@@ -33,25 +33,9 @@ function TaskDrawer({ task, store, text, onClose, onEdit, onToggleDone, onReassi
   const reassignItem = useReassignItem(store, onReassign)
 
   const status = getStatus(task)
-  const contact = findById(store.contacts, task.contactId)
-  const platform = contact ? text.platformOf(contact) : null
-  const vip = contact?.labels.includes('vip')
+  const { contact } = task
+  const agent = findById(store.agents, task.agentId) ?? (task.agentName ? { name: task.agentName } : null)
   const dueText = (iso) => `${text.day(iso)}, ${time(iso)}`
-
-  const activityText = (entry) => {
-    switch (entry.type) {
-      case 'created':
-        return entry.source && entry.source !== 'manual'
-          ? t('tasks.drawer.activity.createdFrom', { name: entry.by, platform: t(`contacts.platforms.${entry.source}`) })
-          : t('tasks.drawer.activity.created', { name: entry.by })
-      case 'assigned':
-        return t('tasks.drawer.activity.assigned', { agent: findById(store.agents, entry.agentId)?.name ?? '' })
-      case 'due':
-        return t('tasks.drawer.activity.due', { due: dueText(entry.dueAt) })
-      default:
-        return t(`tasks.drawer.activity.${entry.type}`, { name: entry.by })
-    }
-  }
 
   return (
     <Drawer labelledBy={titleId} onClose={onClose} className="omni-task-drawer">
@@ -72,7 +56,9 @@ function TaskDrawer({ task, store, text, onClose, onEdit, onToggleDone, onReassi
           {t(task.completed ? 'tasks.actions.markOpen' : 'tasks.actions.markDone')}
         </Button>
         <Button onClick={() => onEdit(task)}>{t('tasks.drawer.edit')}</Button>
-        <Button onClick={() => navigate('/inbox')}>{t('tasks.actions.openConversation')}</Button>
+        <Button disabled={!task.chatId} onClick={() => navigate(`/inbox?chat=${encodeURIComponent(task.chatId)}`)}>
+          {t('tasks.actions.openConversation')}
+        </Button>
         <Menu
           size="lg"
           placement="auto"
@@ -92,7 +78,7 @@ function TaskDrawer({ task, store, text, onClose, onEdit, onToggleDone, onReassi
           <div>
             <dt>{t('tasks.drawer.fields.agent')}</dt>
             <dd>
-              <AgentCell agent={findById(store.agents, task.agentId)} />
+              <AgentCell agent={agent} />
             </dd>
           </div>
           <div>
@@ -109,21 +95,19 @@ function TaskDrawer({ task, store, text, onClose, onEdit, onToggleDone, onReassi
           </div>
         </dl>
 
-        {contact && (
+        {contact.name && (
           <div className="omni-task-contact">
-            <Avatar name={fullName(contact)} size={34} color="navy" />
+            <Avatar name={contact.name} size={34} color="navy" />
             <span className="omni-task-contact__text">
               <span className="omni-task-contact__name">
-                <bdi>{fullName(contact)}</bdi>
-                {vip && <Chip tone="amber">VIP</Chip>}
+                <bdi>{contact.name}</bdi>
               </span>
-              <span className="omni-task-contact__sub">
-                {t(`contacts.platforms.${platform}`)} · <bdi dir={contact.phone ? 'ltr' : undefined}>{text.subtitle(contact)}</bdi>
-              </span>
+              {(contact.platform || contact.phone) && (
+                <span className="omni-task-contact__sub">
+                  {[contact.platform && t(`contacts.platforms.${contact.platform}`), contact.phone].filter(Boolean).join(' · ')}
+                </span>
+              )}
             </span>
-            <Button variant="link" className="omni-task-drawer__link" onClick={() => navigate(`/contacts?contact=${contact.id}`)}>
-              {t('tasks.drawer.viewContact')}
-            </Button>
           </div>
         )}
 
@@ -139,7 +123,7 @@ function TaskDrawer({ task, store, text, onClose, onEdit, onToggleDone, onReassi
           <ol>
             {(task.activity ?? []).map((entry) => (
               <li key={entry.id}>
-                <span className="omni-task-activity__text">{activityText(entry)}</span>
+                <span className="omni-task-activity__text">{entry.text}</span>
                 <span className="omni-task-activity__time">{text.dayTime(entry.at)}</span>
               </li>
             ))}

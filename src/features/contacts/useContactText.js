@@ -20,6 +20,7 @@ export function useContactText(channelAccounts) {
     new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso))
 
   const lastSeen = (iso) => {
+    if (!iso) return '—'
     const minutes = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60_000))
     if (minutes < 1) return t('contacts.time.now')
     if (minutes < 60) return t('contacts.time.minutes', { count: minutes })
@@ -39,11 +40,14 @@ export function useContactText(channelAccounts) {
   const dayTime = (iso) => (daysAgo(iso) === 0 ? t('contacts.time.todayAt', { time: clock(iso) }) : shortDate(iso))
 
   const account = (contact) => findById(channelAccounts, contact.channelAccountId)
-  const platformOf = (contact) => account(contact)?.platform
+  // API contacts carry their platform; mock ones only their account
+  const platformOf = (contact) => contact.platform ?? account(contact)?.platform
 
   const channelLabel = (contact) => {
     const item = account(contact)
-    return item ? `${t(`contacts.platforms.${item.platform}`)} · ${item.name}` : ''
+    if (item) return `${t(`contacts.platforms.${item.platform}`)} · ${item.name}`
+    const platform = platformOf(contact)
+    return platform ? t(`contacts.platforms.${platform}`) : ''
   }
 
   const subtitle = (contact) =>

@@ -8,9 +8,12 @@
 // Overlays: Add contact · Edit contact · Delete (confirm) · Contact details drawer ·
 // Create task (the Tasks dialog, saved to the shared tasks store).
 // /contacts?contact=<id> opens that contact's details (from Tasks – decision D-04).
-// Data is mock for now (contacts.api.js – decision GAP-27).
+// Data (phase C-1): the list comes from the API – filtered, searched and paged
+// on the server, 10 a page. The actions are still mock (GAP-CT05).
+// The loading / error screen shows only until the first page arrives; later
+// pages keep the table on screen while they load.
 // =============================================================
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import TopBar from '@/layout/TopBar/TopBar'
@@ -23,9 +26,7 @@ import ConfirmDialog from '@/shared/components/ConfirmDialog/ConfirmDialog'
 import { useToast } from '@/shared/components/Toast/toastStore'
 import { useApiData } from '@/shared/hooks/useApiData'
 import Pagination from '@/shared/components/Pagination/Pagination'
-import { usePagination } from '@/shared/hooks/usePagination'
 import { useFormat } from '@/shared/hooks/useFormat'
-import { useSession } from '@/shared/session/sessionStore'
 import TaskFormModal from '@/features/tasks/components/TaskFormModal'
 import { useTasksStore } from '@/features/tasks/tasksStore'
 import { useTaskCreatedToast } from '@/features/tasks/useTaskCreatedToast'
@@ -37,16 +38,43 @@ import ContactDrawer from './components/ContactDrawer'
 import { ContactsEmpty, ContactsNoResults } from './components/ContactsEmpty'
 import { useContacts } from './useContacts'
 import { useContactText } from './useContactText'
-import { getContacts } from './contacts.api'
-import { PLATFORMS } from './contacts.mock'
-import { TABS, findById, fullName, matchesQuery, matchesTab } from './contacts.utils'
+import { CONTACTS_PAGE_SIZE, getChannelAccounts, getContact, getContacts } from './contacts.api'
+import { PLATFORMS } from '@/features/channels/channels.utils'
+import { TABS, findById, fullName } from './contacts.utils'
 import './Contacts.scss'
+
+const DEFAULT_FILTERS = { tab: 'all', query: '', channel: 'all', page: 1 }
+// Wait this long after the last keystroke before searching
+const SEARCH_DELAY_MS = 300
 
 function ContactsPage() {
   const { t } = useTranslation()
-  const { data, error, reload } = useApiData(getContacts)
+  const [filters, setFilters] = useState(DEFAULT_FILTERS)
+  const [q, setQ] = useState('') // filters.query after the search delay
 
-  if (data) return <Contacts initial={data} />
+  useEffect(() => {
+    const timer = setTimeout(() => setQ(filters.query), SEARCH_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [filters.query])
+
+  const params = { tab: filters.tab, q, channel: filters.channel === 'all' ? '' : filters.channel, page: filters.page }
+  const { data, error, reload } = useApiData(getContacts, params)
+  const { data: channelAccounts } = useApiData(getChannelAccounts)
+
+  // Any filter change goes back to page 1
+  const changeFilters = (changes) => setFilters((current) => ({ ...current, page: 1, ...changes }))
+
+  if (data) {
+    return (
+      <Contacts
+        initial={{ ...data, channelAccounts: channelAccounts ?? [] }}
+        filters={filters}
+        onFiltersChange={changeFilters}
+        onPageChange={(page) => setFilters((current) => ({ ...current, page }))}
+        onListChange={reload}
+      />
+    )
+  }
 
   // Loading / error – no Figma state (same pattern as Agents)
   return (
@@ -65,22 +93,19 @@ function ContactsPage() {
   )
 }
 
-function Contacts({ initial }) {
+function Contacts({ initial, filters, onFiltersChange, onPageChange, onListChange }) {
   const { t } = useTranslation()
   const toast = useToast()
   const { number } = useFormat()
-  const { user } = useSession()
   const [params, setParams] = useSearchParams()
-  const store = useContacts(initial)
+  const store = useContacts(initial, { onListChange })
   const { contacts, counts } = store
   const text = useContactText(store.channelAccounts)
   const navigate = useNavigate()
-  const tasksStore = useTasksStore()
-  const showTaskCreated = useTaskCreatedToast(tasksStore.agents, text)
+  const tasks = useTasksStore()
+  const showTaskCreated = useTaskCreatedToast(store.agents, text)
 
-  const [tab, setTab] = useState('all')
-  const [query, setQuery] = useState('')
-  const [channel, setChannel] = useState('all')
+  const { tab, query, channel, page } = filters
   const [adding, setAdding] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [deleting, setDeleting] = useState(null) // contact
@@ -89,28 +114,29 @@ function Contacts({ initial }) {
   // Opened from another page via ?contact=<id> (e.g. a task's "View contact")
   const [viewingId, setViewingId] = useState(() => params.get('contact'))
 
-  const editing = findById(contacts, editingId)
-  const viewing = findById(contacts, viewingId)
+  // Edit opens once the contact is loaded – the list row has one `name`, the
+  // dialog needs first / last name (getContact splits them)
+  const { data: editDetail } = useApiData(getContact, { key: editingId })
+  const editing = editingId && editDetail?.id === editingId ? editDetail : null
+  // The drawer loads the contact itself – it may not be on this page (e.g. just added)
+  const { data: viewedDetail } = useApiData(getContact, { key: viewingId })
+  const viewed = findById(contacts, viewingId)
+  const viewing = viewingId ? (viewedDetail?.id === viewingId ? { ...viewedDetail, agentId: viewed?.agentId ?? viewedDetail.agentId } : viewed) : null
 
-  const rows = contacts.filter(
-    (contact) =>
-      matchesTab(contact, tab) && (channel === 'all' || store.platformOf(contact) === channel) && matchesQuery(contact, query),
-  )
+  // The server already filtered / searched / paged the rows
+  const rows = contacts
+  const { total } = initial
+  const pageCount = Math.max(1, Math.ceil(total / CONTACTS_PAGE_SIZE))
+  const from = (page - 1) * CONTACTS_PAGE_SIZE + 1
 
-  // 10 per page (decision P-02); back to page 1 when the filters change
-  const pager = usePagination(rows, 10, [tab, query, channel])
-
-  // TEMPORARY: /contacts?demo=empty previews the first-time state
-  const isEmpty = contacts.length === 0 || params.get('demo') === 'empty'
+  // No contacts at all (not just none for the current filters) – GAP-CT07
+  const isEmpty = (counts.tabs.all ?? 0) === 0
   const searching = query.trim().length > 0
 
-  // Total behind the current filters (the list is one page of the workspace)
-  const total =
-    channel === 'all' ? counts.tabs[tab] : tab === 'all' ? counts.platforms[channel] : rows.length
   const footer = searching
-    ? t('contacts.results', { count: rows.length })
+    ? t('contacts.results', { count: total })
     : rows.length
-      ? t('contacts.showing', { from: pager.from, to: pager.to, total: number(total) })
+      ? t('contacts.showing', { from: number(from), to: number(from + rows.length - 1), total: number(total) })
       : t('contacts.results', { count: 0 })
 
   // A contact named in another dialog (duplicate number, toast) → open its details
@@ -120,55 +146,67 @@ function Contacts({ initial }) {
     setViewingId(contact.id)
   }
 
-  const add = async ({ note, ...values }) => {
-    const created = await store.addContact({
-      ...values,
-      firstName: values.firstName.trim(),
-      lastName: values.lastName.trim(),
-      email: values.email.trim(),
-      notes: note.trim()
-        ? [{ id: crypto.randomUUID(), text: note.trim(), author: user?.name ?? '', at: new Date().toISOString(), internal: true }]
-        : [],
-    })
+  // The dialog stays open (and shows nothing new) when the API refuses – the toast says why
+  const add = async (values) => {
+    let created
+    try {
+      created = await store.addContact(values)
+    } catch (failure) {
+      toast(failure.message, { tone: 'danger' })
+      throw failure
+    }
     setAdding(false)
-    const agent = findById(store.agents, created.agentId)
     toast(t('contacts.add.toastTitle'), {
       tone: 'dark',
-      description: agent
-        ? t('contacts.add.toastAssigned', { name: fullName(created), agent: agent.name })
-        : t('contacts.add.toastAdded', { name: fullName(created) }),
+      description: created.agentName
+        ? t('contacts.add.toastAssigned', { name: created.name, agent: created.agentName })
+        : t('contacts.add.toastAdded', { name: created.name }),
       action: { label: t('contacts.actions.view'), onClick: () => setViewingId(created.id) },
     })
   }
 
+  // The dialog stays open when the API refuses – the toast says why
   const save = async (values) => {
-    await store.updateContact(editingId, { ...values, phone: values.phone || null })
+    try {
+      await store.updateContact(editingId, { ...values, phone: values.phone || null })
+    } catch (failure) {
+      toast(failure.message, { tone: 'danger' })
+      throw failure
+    }
     setEditingId(null)
     toast(t('contacts.edit.saved'))
   }
 
+  // Saved on the server; a refusal keeps the dialog open with a toast
   const createTask = async (values) => {
-    const created = await tasksStore.addTask(values)
+    let created
+    try {
+      created = await tasks.addTask(values)
+    } catch (failure) {
+      toast(failure.message, { tone: 'danger' })
+      throw failure
+    }
     setTaskFor(null)
     // "View task" opens it on the Tasks page
-    showTaskCreated(created, () => navigate(`/tasks?task=${created.id}`))
+    showTaskCreated({ dueAt: values.dueAt, agentId: values.agentId }, () => navigate(`/tasks?task=${created.id}`))
   }
 
   const remove = async () => {
     setRemoving(true)
     try {
       await store.removeContact(deleting.id)
-      tasksStore.removeTasksForContact(deleting.id)
       if (viewingId === deleting.id) setViewingId(null)
       toast(t('contacts.deleted', { name: fullName(deleting) }))
       setDeleting(null)
+    } catch (failure) {
+      toast(failure.message, { tone: 'danger' })
     } finally {
       setRemoving(false)
     }
   }
 
   const empty = searching ? (
-    <ContactsNoResults query={query} onClear={() => setQuery('')} onAdd={() => setAdding(true)} />
+    <ContactsNoResults query={query} onClear={() => onFiltersChange({ query: '' })} onAdd={() => setAdding(true)} />
   ) : (
     t('contacts.emptyFiltered')
   )
@@ -195,15 +233,15 @@ function Contacts({ initial }) {
               <SegmentedTabs
                 label={t('contacts.filterBy')}
                 value={tab}
-                onChange={setTab}
-                items={TABS.map((key) => ({ value: key, label: t(`contacts.tabs.${key}`), count: counts.tabs[key] }))}
+                onChange={(value) => onFiltersChange({ tab: value })}
+                items={TABS.map((key) => ({ value: key, label: t(`contacts.tabs.${key}`), count: counts.tabs[key] ?? 0 }))}
               />
               <div className="omni-contacts__search">
-                <SearchInput value={query} onChange={setQuery} placeholder={t('contacts.search')} />
+                <SearchInput value={query} onChange={(value) => onFiltersChange({ query: value })} placeholder={t('contacts.search')} />
                 <Select
                   label={t('contacts.channelFilter')}
                   value={channel}
-                  onChange={setChannel}
+                  onChange={(value) => onFiltersChange({ channel: value })}
                   align="end"
                   menuSize="lg"
                   options={[
@@ -219,7 +257,7 @@ function Contacts({ initial }) {
             </div>
 
             <ContactTable
-              rows={pager.rows}
+              rows={rows}
               store={store}
               text={text}
               empty={empty}
@@ -231,9 +269,9 @@ function Contacts({ initial }) {
 
             <Pagination
               className="omni-contacts__footer"
-              page={pager.page}
-              pageCount={pager.pageCount}
-              onChange={pager.setPage}
+              page={page}
+              pageCount={pageCount}
+              onChange={onPageChange}
               label={t('contacts.pages')}
               summary={footer}
             />
@@ -265,8 +303,7 @@ function Contacts({ initial }) {
         <TaskFormModal
           mode="create"
           contactId={taskFor}
-          store={{ contacts, agents: tasksStore.agents }}
-          text={text}
+          store={{ contacts, agents: store.agents }}
           onClose={() => setTaskFor(null)}
           onSave={createTask}
         />

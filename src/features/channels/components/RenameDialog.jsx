@@ -19,14 +19,18 @@ function RenameDialog({ channel, onSaved, onClose }) {
   const [name, setName] = useState(channel.name)
   const [attempted, setAttempted] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [serverError, setServerError] = useState(null)
   const error = attempted ? nameError(name) : null
 
   const save = async () => {
     setAttempted(true)
     if (nameError(name)) return
     setSaving(true)
+    setServerError(null)
     try {
-      onSaved(await renameChannel(channel.id, name.trim()))
+      onSaved(await renameChannel(channel, name.trim()))
+    } catch (failure) {
+      setServerError(failure)
     } finally {
       setSaving(false)
     }
@@ -50,7 +54,7 @@ function RenameDialog({ channel, onSaved, onClose }) {
         </>
       }
     >
-      <FormField label={t('channels.rename.label')} hint={t('channels.rename.hint')} error={error ? t(`channels.errors.${error}`, { max: NAME_MAX }) : undefined}>
+      <FormField label={t('channels.rename.label')} hint={t('channels.rename.hint')} error={error ? t(`channels.errors.${error}`, { max: NAME_MAX }) : serverError?.message}>
         {(id, describedBy) => (
           <TextInput
             id={id}

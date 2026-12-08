@@ -847,6 +847,20 @@ $inbox-narrow: 767.98px; // below: list OR chat
   }
 }
 
+// Picture message (not in Figma – GAP-IN17): the image itself, full size on click
+.omni-msg__image {
+  display: block;
+  margin-bottom: 4px;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+}
+
 .omni-msg__text {
   margin: 0;
   text-align: start; // follows dir="auto" (English text in Arabic UI stays LTR)
@@ -1371,6 +1385,16 @@ $inbox-narrow: 767.98px; // below: list OR chat
   &:focus-visible {
     outline: 2px solid var(--omni-link);
     outline-offset: 2px;
+  }
+
+  // No connected account on this platform
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+
+    &:hover {
+      border-color: var(--omni-border);
+    }
   }
 
   &[aria-checked='true'] {

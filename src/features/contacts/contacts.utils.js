@@ -22,25 +22,6 @@ export function formatPhone(phone) {
 
 export const findById = (list, id) => list.find((item) => item.id === id) ?? null
 
-export function matchesTab(contact, tab) {
-  if (tab === 'vip') return contact.labels.includes('vip')
-  if (tab === 'followup') return contact.labels.includes('followup')
-  if (tab === 'unassigned') return !contact.agentId
-  return true
-}
-
-// Name, phone (any spacing) or handle
-export function matchesQuery(contact, query) {
-  const text = query.trim().toLowerCase()
-  if (!text) return true
-  const digits = text.replace(/\D/g, '')
-  return (
-    fullName(contact).toLowerCase().includes(text) ||
-    (contact.handle ?? '').toLowerCase().includes(text) ||
-    (digits.length > 0 && (contact.phone ?? '').replace(/\D/g, '').includes(digits))
-  )
-}
-
 // Another contact with the same number (null if none)
 export const findDuplicate = (contacts, phone, exceptId) =>
   (phone && contacts.find((contact) => contact.id !== exceptId && contact.phone === phone)) || null

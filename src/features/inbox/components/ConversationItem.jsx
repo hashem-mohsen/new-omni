@@ -7,16 +7,12 @@
 import { useTranslation } from 'react-i18next'
 import Avatar from '@/shared/components/Avatar/Avatar'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
-import { findAccount, lastMessage, messagePreview, timeAgo } from '../inbox.utils'
+import { minutesSince, previewText, timeAgo } from '../inbox.utils'
 
 function ConversationItem({ conversation, selected, onSelect }) {
   const { t } = useTranslation()
-  const { contact, status, priority, unread, assignee, minutesAgo } = conversation
-  const { platform, account } = findAccount(conversation.accountId)
-
-  const message = lastMessage(conversation)
-  const text = messagePreview(message, t)
-  const preview = message?.from === 'agent' ? t('inbox.you', { text }) : text
+  const { contact, platform, account, status, priority, unread, assignee, updatedAt } = conversation
+  const preview = previewText(conversation.preview, t)
 
   return (
     <li>
@@ -27,8 +23,8 @@ function ConversationItem({ conversation, selected, onSelect }) {
         onClick={onSelect}
       >
         <span className="omni-convo__avatar">
-          <Avatar name={contact.name} color={contact.color} size={42} />
-          <PlatformMark platform={platform.id} size={16} className="omni-convo__platform" />
+          <Avatar name={contact.name} src={contact.photo} color={contact.color} size={42} />
+          <PlatformMark platform={platform} size={16} className="omni-convo__platform" />
         </span>
 
         <span className="omni-convo__body">
@@ -36,7 +32,7 @@ function ConversationItem({ conversation, selected, onSelect }) {
             <span className="omni-convo__name">
               <bdi>{contact.name}</bdi>
             </span>
-            <span className="omni-convo__time">{timeAgo(minutesAgo, t)}</span>
+            {updatedAt && <span className="omni-convo__time">{timeAgo(minutesSince(updatedAt), t)}</span>}
           </span>
           <span className="omni-convo__preview">
             <bdi>{preview || t('inbox.chat.noMessages')}</bdi>

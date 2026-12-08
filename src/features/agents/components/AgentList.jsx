@@ -97,7 +97,10 @@ function AgentList({
                         <strong>{count}</strong>
                         <small>{t('agents.accountsWord', { count })}</small>
                       </span>
+                      {/* floating: the list scrolls, so the menu must not be clipped by it */}
                       <Menu
+                        floating
+                        placement="auto"
                         label={t('agents.menu.label', { name: agent.name })}
                         icon="more"
                         items={[

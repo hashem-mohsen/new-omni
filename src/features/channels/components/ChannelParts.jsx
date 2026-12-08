@@ -5,14 +5,12 @@
 //   <MethodTag method="qr" />              grey tag "QR code" / "Meta Embedded Signup"
 //   <DialogTitle platform title subtitle /> logo + title + small grey line (dialogs)
 //   <NumberedSteps items={[…]} />          1 · 2 · 3 list (22px circles, #E7EBF6)
-//   <QrArt seed expired />                 decorative QR picture (C-12)
 // =============================================================
-import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import Icon from '@/shared/components/Icon/Icon'
 import Pill from '@/shared/components/Pill/Pill'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
-import { isConnected, qrCells } from '../channels.utils'
+import { isConnected } from '../channels.utils'
 
 // platform="widget" → the website-widget tile (browser window icon)
 export function ChannelLogo({ platform, size = 36, logo = 20 }) {
@@ -62,16 +60,5 @@ export function NumberedSteps({ items, className = '' }) {
         </li>
       ))}
     </ol>
-  )
-}
-
-export function QrArt({ seed, expired = false }) {
-  const { size, cells } = useMemo(() => qrCells(seed), [seed])
-  return (
-    <svg className={`omni-ch-qr__art ${expired ? 'is-expired' : ''}`} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" shapeRendering="crispEdges">
-      {cells.map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />
-      ))}
-    </svg>
   )
 }

@@ -7,13 +7,12 @@
 //     Website widget ("Set up widget" → /channels/widget – Figma update)
 // Dialogs: Connect flow (ConnectDialog) · Rename · Disconnect (confirm, C-10/11)
 // Drawer: channel details (ChannelDrawer)
-// ?demo=attention – "Sales line" logged out · ?demo=expired – the QR code runs
-// out instead of being scanned (both TEMPORARY, for review).
-// Data: channels.api.js (mock). After every change the page reloads it.
+// Data: channels.api.js – the list is /agent_accounts/overview; rename and
+// disconnect are real. After every change the page reloads it.
 // =============================================================
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import TopBar from '@/layout/TopBar/TopBar'
 import Button from '@/shared/components/Button/Button'
 import EmptyState from '@/shared/components/EmptyState/EmptyState'
@@ -37,9 +36,7 @@ function ChannelsPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const toast = useToast()
-  const [params] = useSearchParams()
-  const demo = params.get('demo')
-  const { data, error, reload } = useApiData(getChannels, { demo: demo === 'attention' ? 'attention' : null })
+  const { data, error, reload } = useApiData(getChannels)
 
   // { type: 'connect', start } | { type: 'rename', channel } | { type: 'disconnect', channel }
   const [dialog, setDialog] = useState(null)
@@ -98,11 +95,13 @@ function ChannelsPage() {
     const { channel } = dialog
     setRemoving(true)
     try {
-      await disconnectChannel(channel.id)
+      await disconnectChannel(channel)
       setDialog(null)
       setDrawerId(null)
       reload()
       toast(t('channels.toast.disconnected', { name: channel.name }), { tone: 'neutral' })
+    } catch (failure) {
+      toast(failure.message, { tone: 'danger' })
     } finally {
       setRemoving(false)
     }
@@ -167,7 +166,7 @@ function ChannelsPage() {
         />
       )}
 
-      {dialog?.type === 'connect' && data && <ConnectDialog start={dialog.start} data={data} demo={demo} onDone={connected} onWidget={openWidget} onClose={closeDialog} />}
+      {dialog?.type === 'connect' && data && <ConnectDialog start={dialog.start} data={data} onDone={connected} onWidget={openWidget} onClose={closeDialog} />}
       {dialog?.type === 'rename' && <RenameDialog channel={dialog.channel} onSaved={renamed} onClose={closeDialog} />}
       {disconnecting && (
         <ConfirmDialog

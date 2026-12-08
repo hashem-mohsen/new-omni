@@ -32,8 +32,7 @@ export function useTaskForm(initial) {
     submitted,
     shown: (field) => (touched[field] || submitted) && errors[field],
     set: (field) => (value) => setValues((current) => ({ ...current, [field]: value })),
-    // Picking another contact clears the conversation (decision T-11)
-    setContact: (contactId) => setValues((current) => ({ ...current, contactId, conversationId: null })),
+    setContact: (contactId) => setValues((current) => ({ ...current, contactId })),
     touch: (field) => () => setTouched((current) => ({ ...current, [field]: true })),
     submit: () => setSubmitted(true),
   }

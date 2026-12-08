@@ -5,10 +5,12 @@
 //   tabs: Overview | Conversations n | Tasks n | Notes n
 //   Overview: details list · Internal notes (+ Add note) · Open tasks ·
 //             Recent conversations ("View all" → the matching tab)
-// Decisions: Open conversation → /inbox only (GAP-20); Create task → the
+// Decisions: Open conversation → that conversation in the inbox (/inbox?chat=…,
+// off for manual contacts – they have no conversation); Create task → the
 // Create task dialog for this contact (`onCreateTask`); ⋮ and "+ Add" next to
 // the labels have no action yet (GAP-19 / GAP-31);
-// Tasks come from the shared tasks store – the same list as the Tasks page;
+// Tasks: the contact's tasks from omni_contacts/get – empty until their shape
+// is known (GAP-TK10);
 // the other tabs list the same items as Overview (GAP-18); "+ Add note"
 // opens an inline box (GAP-22).
 // =============================================================
@@ -23,7 +25,6 @@ import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
 import { TextArea } from '@/shared/components/FormField/FormField'
 import { useFormat } from '@/shared/hooks/useFormat'
 import { useSession } from '@/shared/session/sessionStore'
-import { useTasksStore } from '@/features/tasks/tasksStore'
 import { LabelChips } from './ContactTable'
 import { daysAgo, findById, formatPhone, fullName } from '../contacts.utils'
 
@@ -56,8 +57,7 @@ function ContactDrawer({ contact, store, text, onClose, onEdit, onAddNote, onCre
   const platform = text.platformOf(contact)
   const name = fullName(contact)
   const vipOnly = contact.labels.filter((id) => id === 'vip')
-  const tasksStore = useTasksStore()
-  const contactTasks = tasksStore.tasks.filter((task) => task.contactId === contact.id)
+  const contactTasks = []
   const openTasks = contactTasks.filter((task) => !task.completed)
 
   const saveNote = async (event) => {
@@ -102,7 +102,7 @@ function ContactDrawer({ contact, store, text, onClose, onEdit, onAddNote, onCre
               {daysAgo(item.dueAt) === 0
                 ? t('contacts.drawer.dueToday', { time: time(item.dueAt) })
                 : t('contacts.drawer.due', { date: text.day(item.dueAt) })}{' '}
-              · {findById(tasksStore.agents, item.agentId)?.name ?? t('contacts.unassigned')}
+              · {findById(store.agents, item.agentId)?.name ?? t('contacts.unassigned')}
               {item.completed && ` · ${t('tasks.status.completed')}`}
             </span>
           </li>
@@ -169,7 +169,7 @@ function ContactDrawer({ contact, store, text, onClose, onEdit, onAddNote, onCre
       </header>
 
       <div className="omni-contact-drawer__actions">
-        <Button variant="primary" onClick={() => navigate('/inbox')}>
+        <Button variant="primary" disabled={!contact.chatId} onClick={() => navigate(`/inbox?chat=${encodeURIComponent(contact.chatId)}`)}>
           {t('contacts.actions.openConversation')}
         </Button>
         <Button onClick={() => onEdit(contact)}>{t('contacts.drawer.edit')}</Button>

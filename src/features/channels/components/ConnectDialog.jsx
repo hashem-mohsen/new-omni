@@ -277,7 +277,7 @@ function TelegramStep({ reconnect, backLabel, onBack, onDone, onClose }) {
 }
 
 // ---------- Controller ----------
-function ConnectDialog({ start, data, demo, onDone, onWidget, onClose }) {
+function ConnectDialog({ start, data, onDone, onWidget, onClose }) {
   const [step, setStep] = useState(start.step)
   const [platform, setPlatform] = useState(start.platform ?? 'whatsapp')
   const [method, setMethod] = useState(start.method ?? 'embedded')
@@ -308,7 +308,6 @@ function ConnectDialog({ start, data, demo, onDone, onWidget, onClose }) {
       return (
         <QrStep
           reconnect={reconnect}
-          expireOnly={demo === 'expired'}
           backLabel={backLabel}
           onBack={back}
           onConnected={(channel) => {

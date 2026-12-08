@@ -3,6 +3,7 @@
 //   (W) Replying from WhatsApp — Customer Support
 //   ┌ Message Olivia Martin…                                  ┐
 //   └ 😊 📎 🖼                     Press Enter to send  [Send] ┘
+// `disabled` – sending is not available yet (Socket.IO – phase I-3).
 // Enter sends, Shift+Enter adds a new line. Mounted with key=conversation
 // id, so the draft resets when another conversation is opened.
 // =============================================================
@@ -11,10 +12,10 @@ import { useTranslation } from 'react-i18next'
 import Icon from '@/shared/components/Icon/Icon'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
 
-function Composer({ contactName, platform, channel, onSend }) {
+function Composer({ contactName, platform, channel, disabled = false, onSend }) {
   const { t } = useTranslation()
   const [text, setText] = useState('')
-  const canSend = text.trim() !== ''
+  const canSend = !disabled && text.trim() !== ''
 
   const send = () => {
     if (!canSend) return
@@ -47,8 +48,9 @@ function Composer({ contactName, platform, channel, onSend }) {
           value={text}
           rows={2}
           dir={text ? 'auto' : undefined} // English typed in the Arabic UI stays LTR
-          placeholder={t('inbox.chat.placeholder', { name: contactName })}
+          placeholder={disabled ? t('inbox.chat.sendingSoon') : t('inbox.chat.placeholder', { name: contactName })}
           aria-label={t('inbox.chat.placeholder', { name: contactName })}
+          disabled={disabled}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={handleKeyDown}
         />

@@ -18,22 +18,6 @@ export function getStatus(task) {
   return 'open'
 }
 
-export const matchesTab = (task, tab) => tab === 'all' || getStatus(task) === tab
-
-// 'all' · 'me' (agent id of the signed-in user) · 'none' (unassigned) · agent id
-export function matchesAgent(task, filter, myAgentId) {
-  if (filter === 'all') return true
-  if (filter === 'none') return !task.agentId
-  if (filter === 'me') return Boolean(myAgentId) && task.agentId === myAgentId
-  return task.agentId === filter
-}
-
-// Task title or contact name
-export function matchesQuery(task, contactName, query) {
-  const text = query.trim().toLowerCase()
-  return !text || task.title.toLowerCase().includes(text) || contactName.toLowerCase().includes(text)
-}
-
 // "2026-11-22" + "10:00" (local) → ISO; and back
 export function toDueAt(date, time) {
   const [year, month, day] = date.split('-').map(Number)

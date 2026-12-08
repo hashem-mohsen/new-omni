@@ -2,8 +2,10 @@
 // Connected Channels strip
 //   [W] WhatsApp   5,842        | [T] Telegram  3,168 | …
 //       ● Connected  conversations
+// "Manage channels" → /channels
 // =============================================================
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import Panel, { PanelLink } from '@/shared/components/Panel/Panel'
 import IconTile from '@/shared/components/IconTile/IconTile'
 import { useFormat } from '@/shared/hooks/useFormat'
@@ -11,11 +13,12 @@ import { useFormat } from '@/shared/hooks/useFormat'
 function ConnectedChannels({ channels }) {
   const { t } = useTranslation()
   const format = useFormat()
+  const navigate = useNavigate()
 
   return (
     <Panel
       title={t('dashboard.channels.title')}
-      action={<PanelLink>{t('dashboard.channels.manage')}</PanelLink>}
+      action={<PanelLink onClick={() => navigate('/channels')}>{t('dashboard.channels.manage')}</PanelLink>}
     >
       <ul className="omni-channels">
         {channels.map((channel) => (

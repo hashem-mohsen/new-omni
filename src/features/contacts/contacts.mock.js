@@ -1,11 +1,12 @@
 // =============================================================
-// Contacts – mock data (Figma "Contacts") until the API is ready
+// Contacts – mock data (Figma "Contacts"). The Contacts page loads its list from
+// the API now; Tasks, Forms and Templates still use these until they are wired
 // -------------------------------------------------------------
 // Shapes match what contacts.api.js returns, so swapping the mock for real
 // calls only touches that file.
 //   contact.phone   E.164 ("+971504128890") or null (Instagram / Messenger users)
 //   contact.handle  "@miles.chen" – shown under the name when there is no phone
-//   contact.labels  label ids (LABELS)
+//   contact.labels  label ids
 //   contact.agentId agent id (AGENTS) or null = unassigned
 //   times           ISO strings; "last interaction" is relative to now
 // A contact's tasks are not here – they come from the shared tasks store.
@@ -22,14 +23,6 @@ export const AGENTS = [
   { id: 'a5', name: 'Sara Hassan', title: 'Admin', open: 6 },
 ]
 
-// Labels – `tone` colours the chip (amber = VIP, neutral = the rest)
-export const LABELS = [
-  { id: 'vip', name: 'VIP', tone: 'amber' },
-  { id: 'interested', name: 'Interested Customer', tone: 'neutral' },
-  { id: 'quote', name: 'Quote Requested', tone: 'neutral' },
-  { id: 'followup', name: 'Needs Follow-up', tone: 'neutral' },
-]
-
 // Connected channel accounts – where new conversations start
 export const CHANNEL_ACCOUNTS = [
   { id: 'wa-support', platform: 'whatsapp', name: 'Customer Support' },
@@ -38,8 +31,6 @@ export const CHANNEL_ACCOUNTS = [
   { id: 'fb-main', platform: 'messenger', name: 'Nile Retail' },
   { id: 'tg-main', platform: 'telegram', name: 'Nile Retail Bot' },
 ]
-
-export const PLATFORMS = ['whatsapp', 'instagram', 'messenger', 'telegram']
 
 const minutesAgo = (minutes) => new Date(Date.now() - minutes * 60_000).toISOString()
 // Today at hh:mm (for notes / conversations)
@@ -178,10 +169,3 @@ export const CONTACTS = [
 ]
 
 // Workspace totals (the list is one page of them) – Figma tab / filter counts
-export const SUMMARY = {
-  total: 1248,
-  vip: 86,
-  followup: 42,
-  unassigned: 117,
-  platforms: { whatsapp: 812, instagram: 236, messenger: 144, telegram: 56 },
-}

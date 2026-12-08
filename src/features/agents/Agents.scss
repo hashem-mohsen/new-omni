@@ -413,3 +413,36 @@
   flex-wrap: wrap;
   gap: 4px;
 }
+
+// ---------- "Pause <account>?" dialog (Figma) ----------
+.omni-pause__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.omni-pause__reasons {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+    float: none;
+  }
+}
+
+// Reasons: 2 columns (Figma), 1 on phones
+.omni-pause__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

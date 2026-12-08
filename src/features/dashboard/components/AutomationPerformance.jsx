@@ -2,25 +2,32 @@
 // Automation Performance
 //   [ chart: successful (area) + failed (dashed) per day ] | summary
 // Chart head: "Workflow executions" + legend. Summary column has a divider.
+// One point per day (the API's last 7 days – GAP-DB04). "View workflows" →
+// /automation/flows.
 // =============================================================
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import Panel, { PanelLink } from "@/shared/components/Panel/Panel";
 import TrendChart from "@/shared/components/charts/TrendChart";
 import { useFormat } from "@/shared/hooks/useFormat";
 
-// Monday 2024-01-01 → date for day index 0..6 (0.5 = Monday 12:00)
-const weekdayDate = (day) => new Date(2024, 0, 1, day * 24);
+// "2026-12-02" → that day (local midnight, so the weekday is right)
+const dayDate = (iso) => {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Date(year, month - 1, day);
+};
 
 function AutomationPerformance({ data }) {
   const { t } = useTranslation();
   const format = useFormat();
+  const navigate = useNavigate();
   const { summary, daily } = data;
 
   const weekday = new Intl.DateTimeFormat(format.locale, { weekday: "short" });
-  const dayTime = new Intl.DateTimeFormat(format.locale, {
+  const fullDay = new Intl.DateTimeFormat(format.locale, {
     weekday: "short",
-    hour: "numeric",
-    minute: "2-digit",
+    month: "short",
+    day: "numeric",
   });
   const series = [
     {
@@ -40,7 +47,11 @@ function AutomationPerformance({ data }) {
     <Panel
       className="omni-automation"
       title={t("dashboard.automation.title")}
-      action={<PanelLink>{t("dashboard.automation.viewWorkflows")}</PanelLink>}
+      action={
+        <PanelLink onClick={() => navigate("/automation/flows")}>
+          {t("dashboard.automation.viewWorkflows")}
+        </PanelLink>
+      }
     >
       <div className="omni-automation__body">
         <div className="omni-automation__chart">
@@ -64,11 +75,8 @@ function AutomationPerformance({ data }) {
           <TrendChart
             data={daily}
             series={series}
-            // Samples every 12h → label only the whole days
-            xLabel={(row) =>
-              Number.isInteger(row.day) ? weekday.format(weekdayDate(row.day)) : null
-            }
-            tooltipLabel={(row) => dayTime.format(weekdayDate(row.day))}
+            xLabel={(row) => weekday.format(dayDate(row.date))}
+            tooltipLabel={(row) => fullDay.format(dayDate(row.date))}
             formatValue={format.number}
             formatTick={format.compact}
             height={300}

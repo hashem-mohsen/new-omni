@@ -42,6 +42,10 @@
     top: auto;
     bottom: calc(100% + 4px);
   }
+  // `floating` – placed on the window by Menu.jsx (inline top/left/right/bottom)
+  &--floating {
+    position: fixed;
+  }
 }
 
 .omni-menu__header {

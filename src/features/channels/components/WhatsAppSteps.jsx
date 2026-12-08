@@ -4,8 +4,8 @@
 //                   QR box 220 × 220 (radius 14, border, always white – C-27) ·
 //                   "On your phone" 1-2-3 · grey note with the 1:00 countdown;
 //                   at 0 → faded code + "Code expired" + "Generate new code" and an
-//                   amber note. Mock: the code is "scanned" after 8 s (C-12);
-//                   ?demo=expired lets it run out instead.
+//                   amber note. Real API: gen_qr starts an instance, get_all is
+//                   polled until it has a QR (shown) and turns ACTIVE (→ connected).
 //   <MetaStep />    "Embedded Signup · 4a. Before you start" → "Continue with
 //                   Facebook" → "4b" waiting dialog (no fake Facebook window –
 //                   C-15) → connected after ~3 s. Cancel goes back to 4a.
@@ -26,13 +26,14 @@ import Icon from '@/shared/components/Icon/Icon'
 import FormField, { TextInput } from '@/shared/components/FormField/FormField'
 import CopyButton from '@/features/integrations/components/CopyButton'
 import { SecretInput } from '@/features/integrations/components/AppSettingsDialog'
-import { connectWhatsApp, renameChannel } from '../channels.api'
+import { useSession } from '@/shared/session/sessionStore'
+import { connectWhatsApp, getQrInstance, renameAccount, startQr } from '../channels.api'
 import { NAME_MAX, QR_SECONDS, cloudErrors, nameError } from '../channels.utils'
-import { DialogTitle, NumberedSteps, QrArt } from './ChannelParts'
+import { DialogTitle, NumberedSteps } from './ChannelParts'
 
-const SCAN_AFTER = 8000
+// How often the QR instance is checked while waiting for the scan
+const QR_POLL_MS = 3000
 const META_AFTER = 3000
-const newSeed = () => Math.floor(Math.random() * 1_000_000) + 1
 const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 
 function useStepTitle(method, reconnect) {
@@ -41,10 +42,26 @@ function useStepTitle(method, reconnect) {
 }
 
 // ---------- QR code ----------
-export function QrStep({ reconnect, expireOnly, backLabel, onBack, onConnected, onClose }) {
+// "Generate new code" starts a new instance (decision GAP-CH04); closing the
+// dialog only stops polling (GAP-CH06).
+const qrChannel = (number) => ({
+  id: `qr:${number}`,
+  key: `qr:${number}`, // account key – the name is saved with renameAccount
+  platform: 'whatsapp',
+  method: 'qr',
+  name: '', // Figma: Account name starts empty
+  identifier: `+${number}`,
+})
+
+export function QrStep({ reconnect, backLabel, onBack, onConnected, onClose }) {
   const { t } = useTranslation()
   const subtitle = useStepTitle('qr', reconnect)
-  const [seed, setSeed] = useState(newSeed)
+  const { user } = useSession()
+  const ownerUid = user?.uid
+  const [attempt, setAttempt] = useState(0) // +1 = new code
+  const [uniqueId, setUniqueId] = useState(null)
+  const [qr, setQr] = useState(null)
+  const [failure, setFailure] = useState(null)
   const [left, setLeft] = useState(QR_SECONDS)
   const expired = left === 0
 
@@ -53,26 +70,59 @@ export function QrStep({ reconnect, expireOnly, backLabel, onBack, onConnected, 
     if (expired) return undefined
     const timer = setInterval(() => setLeft((value) => Math.max(0, value - 1)), 1000)
     return () => clearInterval(timer)
-  }, [seed, expired])
+  }, [attempt, expired])
 
-  // Mock "scan" (C-12) – a new code starts the wait again
-  const scanned = useEffectEvent((channel) => onConnected(channel))
+  // Start an instance – one tick later, so StrictMode's double mount sends it once
   useEffect(() => {
-    if (expireOnly) return undefined
+    if (!ownerUid) return undefined
     let alive = true
     const timer = setTimeout(async () => {
-      const channel = await connectWhatsApp('qr', { reconnectId: reconnect?.id })
-      if (alive) scanned(channel)
-    }, SCAN_AFTER)
+      try {
+        const id = await startQr(ownerUid)
+        if (alive) setUniqueId(id)
+      } catch (error) {
+        if (alive) setFailure(error)
+      }
+    })
     return () => {
       alive = false
       clearTimeout(timer)
     }
-  }, [seed, expireOnly, reconnect])
+  }, [ownerUid, attempt])
+
+  // Poll the instance until it is linked (stops while the code is expired)
+  const linked = useEffectEvent((number) => onConnected(qrChannel(number)))
+  useEffect(() => {
+    if (!uniqueId || expired) return undefined
+    let alive = true
+    let timer
+    const poll = async () => {
+      try {
+        const instance = await getQrInstance(uniqueId)
+        if (!alive) return
+        if (instance?.status === 'ACTIVE' && instance.number) {
+          linked(instance.number)
+          return
+        }
+        if (instance?.qr) setQr(instance.qr)
+      } catch {
+        // A failed check is retried on the next tick
+      }
+      if (alive) timer = setTimeout(poll, QR_POLL_MS)
+    }
+    timer = setTimeout(poll, QR_POLL_MS)
+    return () => {
+      alive = false
+      clearTimeout(timer)
+    }
+  }, [uniqueId, expired])
 
   const regenerate = () => {
-    setSeed(newSeed())
+    setUniqueId(null)
+    setQr(null)
+    setFailure(null)
     setLeft(QR_SECONDS)
+    setAttempt((count) => count + 1)
   }
 
   return (
@@ -85,23 +135,30 @@ export function QrStep({ reconnect, expireOnly, backLabel, onBack, onConnected, 
     >
       <div className="omni-ch-qr">
         <div className={`omni-ch-qr__box ${expired ? 'is-expired' : ''}`}>
-          <QrArt seed={seed} expired={expired} />
-          {expired && (
+          {qr ? (
+            <img src={qr} alt={t('channels.qr.label')} className={`omni-ch-qr__art ${expired ? 'is-expired' : ''}`} />
+          ) : (
+            !failure && !expired && <span className="omni-int-note">{t('channels.qr.generating')}</span>
+          )}
+          {(expired || failure) && (
             <div className="omni-ch-qr__expired">
-              <strong>{t('channels.qr.expired')}</strong>
+              {expired && <strong>{t('channels.qr.expired')}</strong>}
               <Button variant="primary" onClick={regenerate}>
                 {t('channels.qr.generate')}
               </Button>
             </div>
           )}
-          {!expired && <span className="visually-hidden">{t('channels.qr.label')}</span>}
         </div>
         <div className="omni-ch-qr__help">
           <h3>{t('channels.qr.onPhone')}</h3>
           <NumberedSteps items={t('channels.qr.steps', { returnObjects: true })} />
         </div>
       </div>
-      {expired ? (
+      {failure ? (
+        <p className="omni-int-note omni-ch-note--warning" role="alert">
+          {failure.message}
+        </p>
+      ) : expired ? (
         <p className="omni-int-note omni-ch-note--warning" role="status">
           {t('channels.qr.expiredNote', { seconds: QR_SECONDS })}
         </p>
@@ -264,9 +321,11 @@ export function SuccessStep({ channel, reconnect, onDone }) {
   const [name, setName] = useState(reconnect?.name ?? channel.name)
   const [attempted, setAttempted] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [serverError, setServerError] = useState(null)
   const error = attempted ? nameError(name) : null
 
-  // Saves the name (when it changed) and hands the channel back to the page
+  // Saves the name (when it changed) and hands the channel back to the page.
+  // QR accounts are real (account/rename, channel.key); the rest is still mock.
   const finish = async (navigateTo, { force = false } = {}) => {
     const invalid = nameError(name)
     if (invalid && !force) {
@@ -277,7 +336,19 @@ export function SuccessStep({ channel, reconnect, onDone }) {
     const value = name.trim()
     if (!invalid && value !== channel.name) {
       setBusy(true)
-      saved = await renameChannel(channel.id, value)
+      setServerError(null)
+      try {
+        // Mock connections (no key) are not saved anywhere yet
+        if (channel.key) await renameAccount(channel.key, value)
+        saved = { ...channel, name: value }
+      } catch (failure) {
+        setBusy(false)
+        // ✕ still closes; Done keeps the dialog open with the message
+        if (!force) {
+          setServerError(failure)
+          return
+        }
+      }
     }
     onDone(saved, { navigateTo })
   }
@@ -324,10 +395,20 @@ export function SuccessStep({ channel, reconnect, onDone }) {
         label={t('channels.accountName')}
         required
         hint={qr ? t('channels.success.nameHint') : undefined}
-        error={error ? t(`channels.errors.${error}`, { max: NAME_MAX }) : undefined}
+        error={error ? t(`channels.errors.${error}`, { max: NAME_MAX }) : serverError?.message}
       >
         {(id, describedBy) => (
-          <TextInput id={id} aria-describedby={describedBy} aria-invalid={Boolean(error) || undefined} dir="auto" value={name} onChange={(event) => setName(event.target.value)} />
+          <TextInput
+            id={id}
+            aria-describedby={describedBy}
+            aria-invalid={Boolean(error || serverError) || undefined}
+            dir="auto"
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value)
+              setServerError(null)
+            }}
+          />
         )}
       </FormField>
       {qr ? (

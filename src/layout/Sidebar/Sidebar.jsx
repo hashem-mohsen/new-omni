@@ -4,7 +4,8 @@
 // Builds the sidebar from:
 //   sidebarMenu.js   → which items exist (structure)
 //   useSession()     → workspace + signed-in user (API)
-//   sidebar.mock.js  → counts (temporary data)
+//   sidebar.api.js   → badge counts (unread chats, connected channels) –
+//                      loaded again on every route change
 // State:
 //   collapsed → saved in localStorage (remembered after reload)
 //   activeId  → the item whose `path` matches the current route; items
@@ -20,7 +21,8 @@ import { STORAGE_KEYS } from '@/config/app.config'
 import { usePersistentState } from '@/shared/hooks/usePersistentState'
 import { useSession } from '@/shared/session/sessionStore'
 import { ALL_MENU_ITEMS, SIDEBAR_MENU, getParentId } from './sidebarMenu'
-import { MOCK_COUNTS } from './sidebar.mock'
+import { useApiData } from '@/shared/hooks/useApiData'
+import { getSidebarCounts } from './sidebar.api'
 import { filterSidebarMenu, getFirstMenuId } from './filterSidebarMenu'
 import SidebarHeader, { SidebarToggle } from './SidebarHeader'
 import SidebarSearch from './SidebarSearch'
@@ -40,6 +42,8 @@ function Sidebar() {
   const [collapsed, setCollapsed] = usePersistentState(STORAGE_KEYS.sidebarCollapsed, false)
   const { pathname } = useLocation()
   const navigate = useNavigate()
+  // Badge counts – the route is a param, so leaving the inbox (chats read) refreshes them
+  const { data: counts } = useApiData(getSidebarCounts, { pathname })
   // Local pick for items without a page; only valid on the route where it was made
   const [picked, setPicked] = useState(null)
   // "/campaigns/new" still highlights "Campaigns" ("/" only matches exactly)
@@ -128,7 +132,7 @@ function Sidebar() {
                 <SidebarItem
                   key={item.id}
                   item={item}
-                  count={MOCK_COUNTS[item.id]}
+                  count={counts?.[item.id]}
                   collapsed={collapsed}
                   open={isSearching || openId === item.id}
                   activeId={activeId}

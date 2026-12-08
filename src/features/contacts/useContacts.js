@@ -1,58 +1,45 @@
 // =============================================================
 // useContacts – state of the Contacts page
 // -------------------------------------------------------------
-// `initial` = what getContacts() loaded. The list is one page of the
-// workspace, so tab / channel counts come from the API `summary` and follow
-// local changes (add / delete / assign / labels):
-//   count = summary value − matches in the loaded page + matches now
-// Every action calls the API first and updates the page on success.
+// `initial` = what getContacts() loaded for the current filters / page, plus
+// the channel accounts. Tab / channel counts are the API's (`counts`).
+// A new page (filters / page change) replaces the rows; actions (still mock
+// until phase C-2) call the API first and update the loaded rows on success.
 // =============================================================
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import * as contactsApi from './contacts.api'
-import { TABS, findById, matchesTab } from './contacts.utils'
 
-const countBy = (list, test) => list.filter(test).length
-
-export function useContacts(initial) {
-  const { summary, agents, labels, channelAccounts } = initial
+export function useContacts(initial, { onListChange }) {
+  const { counts, agents, labels, channelAccounts } = initial
   const [contacts, setContacts] = useState(initial.contacts)
 
-  const platformOf = (contact) => findById(channelAccounts, contact.channelAccountId)?.platform
+  // A newly loaded page replaces the rows (state from props, React docs pattern)
+  const [loaded, setLoaded] = useState(initial.contacts)
+  if (loaded !== initial.contacts) {
+    setLoaded(initial.contacts)
+    setContacts(initial.contacts)
+  }
 
-  const counts = useMemo(() => {
-    const base = { all: summary.total, vip: summary.vip, followup: summary.followup, unassigned: summary.unassigned }
-    const tabs = Object.fromEntries(
-      TABS.map((tab) => {
-        const test = (contact) => matchesTab(contact, tab)
-        return [tab, base[tab] - countBy(initial.contacts, test) + countBy(contacts, test)]
-      }),
-    )
-    const platforms = Object.fromEntries(
-      Object.entries(summary.platforms).map(([platform, total]) => {
-        const test = (contact) => findById(channelAccounts, contact.channelAccountId)?.platform === platform
-        return [platform, total - countBy(initial.contacts, test) + countBy(contacts, test)]
-      }),
-    )
-    return { tabs, platforms }
-  }, [contacts, initial.contacts, summary, channelAccounts])
+  const platformOf = (contact) => contact.platform
 
   const patch = (id, changes) =>
     setContacts((list) => list.map((contact) => (contact.id === id ? { ...contact, ...changes } : contact)))
 
+  // Add / delete change the server's list (order, counts, pages) – it reloads
   const addContact = async (values) => {
     const created = await contactsApi.createContact(values)
-    setContacts((list) => [created, ...list])
+    onListChange()
     return created
   }
 
   const updateContact = async (id, values) => {
     await contactsApi.updateContact(id, values)
-    patch(id, values)
+    onListChange()
   }
 
   const removeContact = async (id) => {
     await contactsApi.deleteContact(id)
-    setContacts((list) => list.filter((contact) => contact.id !== id))
+    onListChange()
   }
 
   const assignAgent = async (id, agentId) => {

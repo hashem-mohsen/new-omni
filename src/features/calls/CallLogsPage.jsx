@@ -22,7 +22,7 @@ import { usePagination } from '@/shared/hooks/usePagination'
 import { useContactText } from '@/features/contacts/useContactText'
 import { formatPhone } from '@/features/contacts/contacts.utils'
 import TaskFormModal from '@/features/tasks/components/TaskFormModal'
-import { useTasksStore } from '@/features/tasks/tasksStore'
+import { AGENTS, CHANNEL_ACCOUNTS, CONTACTS } from '@/features/contacts/contacts.mock'
 import { useTaskCreatedToast } from '@/features/tasks/useTaskCreatedToast'
 import CallLogTable from './components/CallLogTable'
 import CallDrawer from './components/CallDrawer'
@@ -40,10 +40,10 @@ function CallLogsPage() {
   const { number } = useFormat()
   const [params] = useSearchParams()
   const calls = useCallsStore()
-  const tasksStore = useTasksStore()
-  // Channel accounts → the task dialog can name the contact's conversations
-  const text = useContactText(tasksStore.channelAccounts)
-  const showTaskCreated = useTaskCreatedToast(tasksStore.agents, text)
+  // Calls are still mock (mock contacts) – a task created here is not sent to
+  // the API, so no made-up contact ends up in the real task list
+  const text = useContactText(CHANNEL_ACCOUNTS)
+  const showTaskCreated = useTaskCreatedToast(AGENTS, text)
 
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
@@ -88,9 +88,8 @@ function CallLogsPage() {
   }
 
   const createTask = async (values) => {
-    const created = await tasksStore.addTask(values)
     setTaskFor(null)
-    showTaskCreated(created, () => navigate(`/tasks?task=${created.id}`))
+    showTaskCreated({ dueAt: values.dueAt, agentId: values.agentId }, () => navigate('/tasks'))
   }
 
   const viewing = findById(logs, viewingId)
@@ -190,12 +189,11 @@ function CallLogsPage() {
         />
       )}
 
-      {taskFor && tasksStore.contacts.length > 0 && (
+      {taskFor && (
         <TaskFormModal
           mode="create"
           contactId={taskFor}
-          store={{ contacts: tasksStore.contacts, agents: tasksStore.agents }}
-          text={text}
+          store={{ contacts: CONTACTS, agents: AGENTS }}
           onClose={() => setTaskFor(null)}
           onSave={createTask}
         />

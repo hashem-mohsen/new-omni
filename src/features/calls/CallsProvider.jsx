@@ -1,7 +1,7 @@
 // =============================================================
 // <CallsProvider /> – loads the calls data once and shares it (see callsStore.js)
 // Flows and settings are kept locally after the first change, so the lists
-// simply follow the loaded data until then (same pattern as useTasks).
+// simply follow the loaded data until then.
 // "Last edited by" is the signed-in user.
 // =============================================================
 import { useCallback, useMemo, useState } from 'react'

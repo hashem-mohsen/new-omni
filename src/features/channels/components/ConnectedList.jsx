@@ -26,7 +26,8 @@ function ChannelRow({ channel, highlighted, onAction }) {
     { id: 'details', label: t('channels.menu.details'), onSelect: () => onAction('details', channel) },
     { id: 'rename', label: t('channels.menu.rename'), onSelect: () => onAction('rename', channel) },
     { id: 'reconnect', label: t('channels.menu.reconnect'), onSelect: () => onAction('reconnect', channel) },
-    ...(whatsapp ? [{ id: 'templates', label: t('channels.menu.templates'), meta: String(channel.templates ?? 0), onSelect: () => onAction('templates', channel) }] : []),
+    // QR numbers have no message templates (GAP-CH12)
+    ...(whatsapp && channel.method !== 'qr' ? [{ id: 'templates', label: t('channels.menu.templates'), meta: String(channel.templates ?? 0), onSelect: () => onAction('templates', channel) }] : []),
     { id: 'disconnect', label: t('channels.menu.disconnect'), danger: true, divider: true, onSelect: () => onAction('disconnect', channel) },
   ]
 

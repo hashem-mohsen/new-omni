@@ -4,6 +4,7 @@
 //   search · All / Assigned / Unassigned
 //   2-column grid of account cards: ☐ Dubai · 070 4531 9507 [Unassigned] ⋯
 //   pagination (12 per page)
+// A paused account is greyed out with [↻ Resume] next to its ⋯ (Figma).
 // Locked (dashed box + lock) until at least one agent is selected.
 // A card is checked when every selected agent has the account,
 // "–" (indeterminate) when only some of them do.
@@ -170,6 +171,11 @@ function AccountPanel({
                       trailing={
                         <>
                           <AccountStatus account={account} assigned={assigned.has(account.id)} />
+                          {account.paused && (
+                            <Button size="sm" icon="refresh" onClick={() => onPause(account)}>
+                              {t('agents.accounts.resume')}
+                            </Button>
+                          )}
                           <Menu
                             label={t('agents.accounts.menu.label', { name: account.name })}
                             items={[

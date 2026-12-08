@@ -14,6 +14,7 @@ import Menu from '@/shared/components/Menu/Menu'
 import Avatar from '@/shared/components/Avatar/Avatar'
 import Chip from '@/shared/components/Chip/Chip'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
+import { useToast } from '@/shared/components/Toast/toastStore'
 import { findById, fullName } from '../contacts.utils'
 
 // Contact labels as chips – "—" when there are none
@@ -57,12 +58,20 @@ export function AgentCell({ agent }) {
 function ContactTable({ rows, store, text, empty, onView, onEdit, onDelete, onCreateTask }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { agents, labels, assignAgent } = store
+  const toast = useToast()
+  const { agents, labels } = store
+  // Saved on the server – a refusal shows as a toast and the row stays as it was
+  const assignAgent = (id, agentId) => store.assignAgent(id, agentId).catch((failure) => toast(failure.message, { tone: 'danger' }))
 
   const menuItems = (row) => [
     { id: 'view', label: t('contacts.actions.view'), onSelect: () => onView(row) },
-    // Goes to the inbox only – no specific conversation yet (decision GAP-20)
-    { id: 'conversation', label: t('contacts.actions.openConversation'), onSelect: () => navigate('/inbox') },
+    // Opens this contact's conversation in the inbox; manual contacts have none (off)
+    {
+      id: 'conversation',
+      label: t('contacts.actions.openConversation'),
+      disabled: !row.chatId,
+      onSelect: () => navigate(`/inbox?chat=${encodeURIComponent(row.chatId)}`),
+    },
     { id: 'edit', label: t('contacts.actions.edit'), onSelect: () => onEdit(row) },
     {
       id: 'assign',
@@ -139,7 +148,8 @@ function ContactTable({ rows, store, text, empty, onView, onEdit, onDelete, onCr
       header: <span className="visually-hidden">{t('contacts.table.actions')}</span>,
       width: '12%',
       render: (row) => (
-        <Menu size="lg" placement="auto" label={t('contacts.actions.more', { name: fullName(row) })} items={menuItems(row)} />
+        // floating: on the window, so the table / toolbar can neither clip nor cover it
+        <Menu size="lg" placement="auto" floating label={t('contacts.actions.more', { name: fullName(row) })} items={menuItems(row)} />
       ),
     },
   ]

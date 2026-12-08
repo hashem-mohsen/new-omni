@@ -1,12 +1,16 @@
 // =============================================================
 // Task dialog (Figma "Create task" / "Edit task") – 520 wide, plain dialog
 //   mode="create" · "edit" (details are shown in <TaskDrawer /> – decision D-01)
-// Fields: Task title* · Contact* · Related conversation (optional, the picked
-// contact's conversations) · Assign to · Due date* + Time · Note (optional)
+// Fields: Task title* · Contact* · Assign to · Due date* + Time · Note (optional)
+//   The task is linked to the contact's conversation (chat_id) – one per contact,
+//   so there is no conversation field (decision GAP-TK06).
+//   `store.contacts` – the contacts to pick from (Contacts' shape); when editing,
+//   the task's own contact is added if it isn't among them.
 //   Date: native date input, time: 30-minute steps (decision T-09)
 // `focusDate` – "Change due date" opens Edit with the date focused (T-03).
 // `contactId` – Create with this contact already picked (from Contacts).
-// `onSave(values)` resolves with the task fields; the page closes the dialog.
+// `onSave(values)` gets { title, contact: { name, mobile, chatId, origin, lastAt },
+// agentId, dueAt, note } and resolves when saved; the page closes the dialog.
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -15,7 +19,6 @@ import Button from '@/shared/components/Button/Button'
 import Select from '@/shared/components/Select/Select'
 import Avatar from '@/shared/components/Avatar/Avatar'
 import Icon from '@/shared/components/Icon/Icon'
-import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
 import FormField, { TextArea, TextInput } from '@/shared/components/FormField/FormField'
 import { useFormat } from '@/shared/hooks/useFormat'
 import { formatPhone, fullName, findById } from '@/features/contacts/contacts.utils'
@@ -24,26 +27,49 @@ import { today } from '@/shared/utils/date'
 import { TIME_SLOTS, fromDueAt, toDueAt } from '../tasks.utils'
 
 const NONE = 'none'
+// The edited task's own contact (it may not be in `store.contacts`)
+const TASK_CONTACT = 'task-contact'
 
-function TaskFormModal({ mode, task, store, text, focusDate = false, contactId, onClose, onSave }) {
+// A task's contact as a picker entry (Contacts' shape)
+const fromTaskContact = (contact) => ({
+  id: TASK_CONTACT,
+  firstName: contact.name,
+  lastName: '',
+  phone: contact.phone,
+  handle: null,
+  mobile: contact.mobile,
+  chatId: contact.chatId,
+  origin: contact.origin,
+  platform: contact.platform,
+})
+
+// The picked contact as the API wants it on a task
+const toTaskContact = (contact) => ({
+  name: fullName(contact),
+  mobile: contact.mobile ?? (contact.phone ?? '').replace(/\D/g, ''),
+  chatId: contact.chatId ?? null,
+  origin: contact.origin ?? contact.channelAccountId?.split(':')[0] ?? null,
+  lastAt: contact.lastInteractionAt ?? null,
+})
+
+function TaskFormModal({ mode, task, store, focusDate = false, contactId, onClose, onSave }) {
   const { t } = useTranslation()
   const { locale } = useFormat()
   const [saving, setSaving] = useState(false)
   // New tasks are due today by default
   const due = task ? fromDueAt(task.dueAt) : { date: today(), time: '10:00' }
 
+  const contacts = task ? [fromTaskContact(task.contact), ...store.contacts] : store.contacts
   const form = useTaskForm({
     title: task?.title ?? '',
-    contactId: task?.contactId ?? (findById(store.contacts, contactId) ? contactId : ''),
-    conversationId: task?.conversationId ?? null,
+    contactId: task ? TASK_CONTACT : findById(contacts, contactId) ? contactId : '',
     agentId: task?.agentId ?? null,
     date: due.date,
     time: due.time,
     note: task?.note ?? '',
   })
   const { values, shown, set, touch } = form
-  const contact = findById(store.contacts, values.contactId)
-  const platform = contact ? text.platformOf(contact) : null
+  const contact = findById(contacts, values.contactId)
 
   const save = async () => {
     form.submit()
@@ -52,10 +78,7 @@ function TaskFormModal({ mode, task, store, text, focusDate = false, contactId, 
     try {
       await onSave({
         title: values.title.trim(),
-        contactId: values.contactId,
-        conversationId: values.conversationId,
-        // Linked conversation → its platform, else "Created manually"
-        source: values.conversationId && platform ? platform : 'manual',
+        contact: toTaskContact(contact),
         agentId: values.agentId,
         dueAt: toDueAt(values.date, values.time),
         note: values.note.trim(),
@@ -123,32 +146,11 @@ function TaskFormModal({ mode, task, store, text, focusDate = false, contactId, 
                 touch('contactId')()
               }}
               menuSize="lg"
-              options={store.contacts.map((item) => ({
+              options={contacts.map((item) => ({
                 value: item.id,
                 label: [fullName(item), formatPhone(item.phone) || item.handle].filter(Boolean).join(' · '),
                 prefix: <Avatar name={fullName(item)} size={22} color="navy" />,
               }))}
-            />
-          )}
-        </FormField>
-
-        <FormField label={t('tasks.form.conversation')} optional={t('tasks.form.optional')} hint={t('tasks.form.conversationHint')}>
-          {(id) => (
-            <Select
-              id={id}
-              label={t('tasks.form.conversation')}
-              disabled={!contact}
-              value={values.conversationId ?? NONE}
-              onChange={(next) => set('conversationId')(next === NONE ? null : next)}
-              menuSize="lg"
-              options={[
-                { value: NONE, label: t('tasks.form.noConversation') },
-                ...(contact?.conversations ?? []).map((conversation) => ({
-                  value: conversation.id,
-                  label: `${t(`contacts.platforms.${platform}`)} · ${text.lastSeen(conversation.at)}`,
-                  prefix: <PlatformMark platform={platform} variant="social" size={16} />,
-                })),
-              ]}
             />
           )}
         </FormField>

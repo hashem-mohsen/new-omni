@@ -1,6 +1,7 @@
 // =============================================================
 // Step 3 "Review & save" – what changes per agent before saving
 //   (AM) Arwa Mostafa      [+ Dubai] [+ Riyadh] [− Cairo HQ]
+// `saving` → the Save button shows a spinner and is disabled.
 // =============================================================
 import { useTranslation } from 'react-i18next'
 import Modal from '@/shared/components/Modal/Modal'
@@ -8,7 +9,7 @@ import Button from '@/shared/components/Button/Button'
 import Avatar from '@/shared/components/Avatar/Avatar'
 import Pill from '@/shared/components/Pill/Pill'
 
-function ReviewModal({ changes, changeCount, accountName, onClose, onSave }) {
+function ReviewModal({ changes, changeCount, accountName, saving = false, onClose, onSave }) {
   const { t } = useTranslation()
 
   return (
@@ -20,7 +21,7 @@ function ReviewModal({ changes, changeCount, accountName, onClose, onSave }) {
       footer={
         <>
           <Button onClick={onClose}>{t('agents.review.back')}</Button>
-          <Button type="submit" variant="primary" icon="check">
+          <Button type="submit" variant="primary" icon="check" loading={saving}>
             {t('agents.review.save')}
           </Button>
         </>

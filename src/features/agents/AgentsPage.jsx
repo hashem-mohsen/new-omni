@@ -6,11 +6,12 @@
 //   card: 01 agents (left)  |  02 channels & accounts (right, locked until
 //                              an agent is picked)
 //   <ActionBar />  "3 agents selected"  [Discard changes] [Review & save]
-// Modals: edit agent, invite agent, pick customers, review changes.
+// Modals: edit agent, invite agent, pick customers, review changes, pause / delete account.
 // <AgentsPage> loads the agents (API) and shows loading / error states;
 // <AgentManagement> is the page itself – its state lives in
 // useAgentManagement (saved vs draft assignments).
-// Invite / edit / remove call the API first and update the page on success.
+// Invite / edit / remove / "Review & save" call the API first and update the
+// page on success.
 // =============================================================
 import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -27,6 +28,8 @@ import EditAgentModal from './components/EditAgentModal'
 import InviteAgentModal from './components/InviteAgentModal'
 import CustomerPickerModal from './components/CustomerPickerModal'
 import ReviewModal from './components/ReviewModal'
+import PauseAccountModal from './components/PauseAccountModal'
+import DeleteAccountModal from './components/DeleteAccountModal'
 import { useAgentManagement } from './useAgentManagement'
 import * as agentsApi from './agents.api'
 import { apiErrorText, formatMobile, matchesAgentTab, matchesQuery, toApiMobile } from './agents.utils'
@@ -78,6 +81,9 @@ function AgentManagement({ initial }) {
   const [inviting, setInviting] = useState(false)
   const [picking, setPicking] = useState(null) // account
   const [reviewing, setReviewing] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [pausing, setPausing] = useState(null) // account
+  const [deleting, setDeleting] = useState(null) // account
   const searchRef = useRef(null)
 
   const counts = useMemo(() => Object.fromEntries(agents.map((agent) => [agent.id, draft[agent.id]?.length ?? 0])), [agents, draft])
@@ -140,15 +146,42 @@ function AgentManagement({ initial }) {
   }
 
   // ---------- account actions ----------
-  const togglePause = (account) => {
+  // Pause asks first (reason + impact); Resume calls the API straight away
+  const togglePause = async (account) => {
+    if (!account.paused) {
+      setPausing(account)
+      return
+    }
+    try {
+      await agentsApi.resumeAccount(account.id)
+    } catch (error) {
+      toast(apiErrorText(error, t), { tone: 'danger' })
+      return
+    }
     store.togglePause(account.id)
-    toast(t(account.paused ? 'agents.toast.resumed' : 'agents.toast.paused', { name: account.name }), { tone: 'neutral' })
+    toast(t('agents.toast.resumed', { name: account.name }))
   }
 
-  const deleteAccount = (account) => {
-    if (!window.confirm(t('agents.confirmDelete', { name: account.name }))) return
-    store.deleteAccount(account.id)
-    toast(t('agents.toast.deleted', { name: account.name }), { tone: 'neutral' })
+  // The modal shows API errors itself, so this lets them throw
+  const pauseAccount = async (details) => {
+    await agentsApi.pauseAccount(pausing.id, details)
+    store.togglePause(pausing.id)
+    toast(t('agents.toast.paused', { name: pausing.name }), { tone: 'neutral' })
+    setPausing(null)
+  }
+
+  // The modal shows API errors itself, so this lets them throw
+  const deleteAccount = async (confirm) => {
+    await agentsApi.deleteAccount(deleting.id, confirm)
+    store.deleteAccount(deleting.id)
+    toast(t('agents.toast.deleted', { name: deleting.name }), { tone: 'neutral' })
+    setDeleting(null)
+  }
+
+  // "Pause instead" in the delete dialog
+  const pauseInstead = () => {
+    setPausing(deleting)
+    setDeleting(null)
   }
 
   const openCustomers = (account) => {
@@ -167,7 +200,18 @@ function AgentManagement({ initial }) {
   }
 
   // ---------- save flow ----------
-  const saveAll = () => {
+  // Saved on the server first; on failure the modal stays open with the draft
+  const saveAll = async () => {
+    if (saving) return
+    setSaving(true)
+    try {
+      await agentsApi.saveAssignments(draft, initial.vip)
+    } catch (error) {
+      toast(apiErrorText(error, t), { tone: 'danger' })
+      return
+    } finally {
+      setSaving(false)
+    }
     store.commit()
     setReviewing(false)
     toast(t('agents.toast.saved'))
@@ -212,7 +256,7 @@ function AgentManagement({ initial }) {
               onToggle={(accountId, on) => store.setAccount(accountId, on, selectedIds)}
               onViewCustomers={openCustomers}
               onPause={togglePause}
-              onDelete={deleteAccount}
+              onDelete={setDeleting}
               onCreateChannel={() => toast(t('agents.toast.channelSoon'), { tone: 'neutral' })}
               onChooseAgents={() => searchRef.current?.focus()}
             />
@@ -246,11 +290,16 @@ function AgentManagement({ initial }) {
           onSave={saveCustomers}
         />
       )}
+      {pausing && <PauseAccountModal account={pausing} onClose={() => setPausing(null)} onPause={pauseAccount} />}
+      {deleting && (
+        <DeleteAccountModal account={deleting} onClose={() => setDeleting(null)} onDelete={deleteAccount} onPauseInstead={pauseInstead} />
+      )}
       {reviewing && (
         <ReviewModal
           changes={store.changes}
           changeCount={store.changeCount}
           accountName={accountName}
+          saving={saving}
           onClose={() => setReviewing(false)}
           onSave={saveAll}
         />

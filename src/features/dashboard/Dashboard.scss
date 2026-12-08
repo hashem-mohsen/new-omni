@@ -412,15 +412,44 @@
   list-style: none;
 }
 
+// Each item is a button (opens its conversation) inside an <li>
+.omni-activity__list > li + li {
+  border-top: 0.8px solid var(--omni-border);
+}
+
 .omni-activity__item {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
   padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
 
-  & + & {
-    border-top: 0.8px solid var(--omni-border);
+  &:hover:not(:disabled) .omni-activity__title {
+    text-decoration: underline;
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.omni-activity__empty {
+  margin: 0;
+  padding: 24px 0;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+  text-align: center;
 }
 
 .omni-activity__text {

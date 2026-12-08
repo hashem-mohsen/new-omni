@@ -6,6 +6,8 @@
 // level, e.g. in a feature's *.api.js) that returns a promise.
 // Changing `params` (compared by value) loads again; the previous request
 // is cancelled. While loading, `data` keeps the last result.
+// The request starts one tick after the effect runs, so React StrictMode's
+// dev-only mount → unmount → mount sends it once instead of twice.
 // =============================================================
 import { useCallback, useEffect, useState } from 'react'
 
@@ -18,14 +20,19 @@ export function useApiData(fetcher, params = null) {
 
   useEffect(() => {
     const controller = new AbortController()
-    fetcher(JSON.parse(key), { signal: controller.signal })
-      .then((data) => {
-        if (!controller.signal.aborted) setResult({ id, data, error: null })
-      })
-      .catch((error) => {
-        if (!controller.signal.aborted) setResult((current) => ({ id, data: current.data, error }))
-      })
-    return () => controller.abort()
+    const timer = setTimeout(() => {
+      fetcher(JSON.parse(key), { signal: controller.signal })
+        .then((data) => {
+          if (!controller.signal.aborted) setResult({ id, data, error: null })
+        })
+        .catch((error) => {
+          if (!controller.signal.aborted) setResult((current) => ({ id, data: current.data, error }))
+        })
+    })
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
   }, [fetcher, key, id])
 
   const reload = useCallback(() => setAttempt((count) => count + 1), [])

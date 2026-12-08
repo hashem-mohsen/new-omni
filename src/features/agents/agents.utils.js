@@ -30,6 +30,9 @@ export const matchesQuery = (text, ...fields) => {
   return !query || fields.some((field) => field?.toLowerCase().includes(query))
 }
 
+// Whole minutes since an ISO date (never negative)
+export const minutesSince = (iso) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 60000))
+
 // "2m ago" / "3h ago" / "Yesterday" / "4d ago" – translation keys + params
 export function agoKey(minutes) {
   if (minutes < 60) return ['agents.customers.ago.minutes', { count: minutes }]

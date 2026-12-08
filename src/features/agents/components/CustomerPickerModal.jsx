@@ -2,19 +2,22 @@
 // "Dubai · specific customers" (Figma G2) – opened from an account's ⋯
 //   Assigning to Jerome Bell                                  [✦ VIP]
 //   [Whole account | Specific customers]
-//   search · Last active ⌄
+//   search
 //   ☐ 2 selected                                     Handled now by
 //   ☐ (KA) Khalid Al Mansoori · +971… · 2m ago   Assigned  [✦ VIP]
 //   1–8 of 1,204 ‹ ›                                   [Cancel] [Save]
 // "Whole account" gives the agent(s) every customer of the account.
+// Customers come from the API (getCustomers): searched and paged on the
+// server, most recently active first – no sort control (decision GAP-C20).
+// WhatsApp groups show "Group" instead of a number (GAP-C21).
+// Save / VIP stay on this page only until their API is known (GAP-C24).
 // =============================================================
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Modal from '@/shared/components/Modal/Modal'
 import Button from '@/shared/components/Button/Button'
 import SegmentedTabs from '@/shared/components/SegmentedTabs/SegmentedTabs'
 import SearchInput from '@/shared/components/SearchInput/SearchInput'
-import Select from '@/shared/components/Select/Select'
 import ChoiceCard from '@/shared/components/ChoiceCard/ChoiceCard'
 import Checkbox from '@/shared/components/Checkbox/Checkbox'
 import Avatar from '@/shared/components/Avatar/Avatar'
@@ -24,30 +27,38 @@ import Notice from '@/shared/components/Notice/Notice'
 import Pagination from '@/shared/components/Pagination/Pagination'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
 import { useFormat } from '@/shared/hooks/useFormat'
-import { CUSTOMERS_PER_PAGE, makeCustomers } from '../agents.mock'
-import { agoKey, matchesQuery } from '../agents.utils'
+import { useApiData } from '@/shared/hooks/useApiData'
+import { getCustomers } from '../agents.api'
+import { agoKey, apiErrorText, minutesSince } from '../agents.utils'
+
+// Wait this long after the last keystroke before searching
+const SEARCH_DELAY_MS = 300
 
 function CustomerPickerModal({ account, agents, pick, vipIds, onClose, onSave }) {
   const { t } = useTranslation()
   const format = useFormat()
-  const customers = useMemo(() => makeCustomers(account), [account])
   const [mode, setMode] = useState(pick && !pick.customerIds.length ? 'whole' : 'specific')
-  const [query, setQuery] = useState('')
-  const [sort, setSort] = useState('recent')
+  const [search, setSearch] = useState('') // what's typed
+  const [query, setQuery] = useState('') // what's searched (after the delay)
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState(() => new Set(pick?.customerIds ?? []))
   const [vip, setVip] = useState(() => new Set(vipIds))
   const handledBefore = useMemo(() => new Set(pick?.customerIds ?? []), [pick])
 
-  const list = useMemo(() => {
-    const filtered = customers.filter((customer) => matchesQuery(query, customer.name, customer.phone))
-    return sort === 'name' ? [...filtered].sort((a, b) => a.name.localeCompare(b.name)) : filtered
-  }, [customers, query, sort])
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setQuery(search)
+      setPage(1)
+    }, SEARCH_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [search])
 
-  const pageCount = Math.max(1, Math.ceil(list.length / CUSTOMERS_PER_PAGE))
-  const current = Math.min(page, pageCount)
-  const start = (current - 1) * CUSTOMERS_PER_PAGE
-  const rows = list.slice(start, start + CUSTOMERS_PER_PAGE)
+  // While a page loads, the previous one stays on screen
+  const { data, loading, error, reload } = useApiData(getCustomers, { key: account.id, q: query, page })
+  const rows = data?.rows ?? []
+  const total = data?.total
+  const pageCount = data ? Math.max(1, Math.ceil(data.total / data.size)) : 1
+  const start = data ? (data.page - 1) * data.size : 0
   const pageSelected = rows.filter((customer) => selected.has(customer.id)).length
 
   const toggleIn = (set, id, on) => {
@@ -72,11 +83,11 @@ function CustomerPickerModal({ account, agents, pick, vipIds, onClose, onSave })
           {t('agents.customers.title', { name: account.name })}
         </span>
       }
-      subtitle={t('agents.customers.subtitle', {
+      subtitle={t(total === undefined ? 'agents.customers.subtitleLoading' : 'agents.customers.subtitle', {
         platform: t(`agents.platforms.${account.platform}`),
         address: account.address,
-        count: account.customers,
-        total: format.number(account.customers),
+        count: total,
+        total: format.number(total ?? 0),
       })}
       onClose={onClose}
       onSubmit={() => canSave && onSave(mode === 'whole' ? [] : [...selected], vip)}
@@ -115,33 +126,16 @@ function CustomerPickerModal({ account, agents, pick, vipIds, onClose, onSave })
       />
 
       {mode === 'whole' ? (
-        <Notice>{t('agents.customers.wholeText', { name: assignee, count: account.customers, total: format.number(account.customers), account: account.name })}</Notice>
+        total !== undefined && (
+          <Notice>{t('agents.customers.wholeText', { name: assignee, count: total, total: format.number(total), account: account.name })}</Notice>
+        )
       ) : (
         <>
           <div className="omni-picker__filters">
-            <SearchInput
-              size="sm"
-              value={query}
-              onChange={(value) => {
-                setQuery(value)
-                setPage(1)
-              }}
-              placeholder={t('agents.customers.search')}
-            />
-            <Select
-              size="sm"
-              align="end"
-              label={t('agents.customers.sort')}
-              value={sort}
-              onChange={setSort}
-              options={[
-                { value: 'recent', label: t('agents.customers.sortRecent') },
-                { value: 'name', label: t('agents.customers.sortName') },
-              ]}
-            />
+            <SearchInput size="sm" value={search} onChange={setSearch} placeholder={t('agents.customers.search')} />
           </div>
 
-          <div className="omni-picker__list">
+          <div className="omni-picker__list" aria-busy={loading}>
             <div className="omni-picker__head">
               <Checkbox
                 checked={rows.length > 0 && pageSelected === rows.length}
@@ -153,7 +147,7 @@ function CustomerPickerModal({ account, agents, pick, vipIds, onClose, onSave })
             </div>
 
             {rows.map((customer) => {
-              const [agoText, agoParams] = agoKey(customer.minutesAgo)
+              const [agoText, agoParams] = customer.lastAt ? agoKey(minutesSince(customer.lastAt)) : []
               const isVip = vip.has(customer.id)
               return (
                 <ChoiceCard
@@ -165,7 +159,8 @@ function CustomerPickerModal({ account, agents, pick, vipIds, onClose, onSave })
                   title={customer.name}
                   description={
                     <>
-                      <span dir="ltr">{customer.phone}</span> · {t(agoText, agoParams)}
+                      {customer.group ? t('agents.customers.group') : <span dir="ltr">{customer.phone}</span>}
+                      {agoText && <> · {t(agoText, agoParams)}</>}
                     </>
                   }
                   trailing={
@@ -188,18 +183,27 @@ function CustomerPickerModal({ account, agents, pick, vipIds, onClose, onSave })
                 />
               )
             })}
-            {rows.length === 0 && <p className="omni-agents__none">{t('agents.customers.none')}</p>}
+            {error ? (
+              <p className="omni-agents__none">
+                {t('agents.customers.loadError')} – {apiErrorText(error, t)}{' '}
+                <Button variant="link" size="sm" onClick={reload}>
+                  {t('agents.customers.retry')}
+                </Button>
+              </p>
+            ) : (
+              rows.length === 0 && <p className="omni-agents__none">{t(loading ? 'agents.customers.loading' : 'agents.customers.none')}</p>
+            )}
           </div>
 
           <Pagination
-            page={current}
+            page={data?.page ?? page}
             pageCount={pageCount}
             onChange={setPage}
             label={t('agents.customers.pages')}
             summary={t('agents.customers.range', {
-              start: format.number(list.length ? start + 1 : 0),
+              start: format.number(rows.length ? start + 1 : 0),
               end: format.number(start + rows.length),
-              total: format.number(list.length),
+              total: format.number(total ?? 0),
             })}
           />
         </>
