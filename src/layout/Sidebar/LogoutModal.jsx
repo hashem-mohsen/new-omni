@@ -2,6 +2,7 @@
 // L2 · "Log out of OMNI?" confirmation
 // There is no logout API: the token is removed from this browser and the
 // user lands on the email screen with the "You've been logged out" notice (L3).
+// `text` / `onConfirm` replace the message and the action (admin panel log out).
 // =============================================================
 import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -11,7 +12,7 @@ import Modal from '@/shared/components/Modal/Modal'
 import { useSession } from '@/shared/session/sessionStore'
 import { AUTH_ROUTES } from '@/features/auth/auth.routes'
 
-function LogoutModal({ workspace, onClose }) {
+function LogoutModal({ workspace, text, onConfirm, onClose }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { signOut } = useSession()
@@ -33,16 +34,17 @@ function LogoutModal({ workspace, onClose }) {
       footer={
         <>
           <Button onClick={onClose}>{t('common.cancel')}</Button>
-          <Button variant="primary" icon="log-out" onClick={logOut}>
+          <Button variant="primary" icon="log-out" onClick={onConfirm ?? logOut}>
             {t('sidebar.logout.confirm')}
           </Button>
         </>
       }
     >
       <p className="omni-sidebar__logout-text">
-        {workspace?.name
-          ? t('sidebar.logout.text', { workspace: workspace.name })
-          : t('sidebar.logout.textNoWorkspace')}
+        {text ??
+          (workspace?.name
+            ? t('sidebar.logout.text', { workspace: workspace.name })
+            : t('sidebar.logout.textNoWorkspace'))}
       </p>
     </Modal>
   )

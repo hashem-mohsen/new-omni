@@ -5,6 +5,8 @@
 // Collapsed: the avatar itself is the menu button (same menu, opens to the side).
 // Settings opens /settings; My profile has no page yet – it only closes the menu (GAP-021).
 // `user.role` is get_me's role (e.g. "user"); unknown roles show as-is, null hides the line.
+// links={false} → the menu only has Log out (admin panel); `logout` = { text, onConfirm }
+// replaces the confirmation text / action (see LogoutModal).
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -13,14 +15,18 @@ import Avatar from '@/shared/components/Avatar/Avatar'
 import Menu from '@/shared/components/Menu/Menu'
 import LogoutModal from './LogoutModal'
 
-function SidebarUser({ user, workspace, collapsed = false }) {
+function SidebarUser({ user, workspace, links = true, logout, collapsed = false }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [confirming, setConfirming] = useState(false)
 
   const items = [
-    { id: 'profile', label: t('sidebar.account.profile'), icon: 'user-round' },
-    { id: 'settings', label: t('sidebar.account.settings'), icon: 'settings', onSelect: () => navigate('/settings') },
+    ...(links
+      ? [
+          { id: 'profile', label: t('sidebar.account.profile'), icon: 'user-round' },
+          { id: 'settings', label: t('sidebar.account.settings'), icon: 'settings', onSelect: () => navigate('/settings') },
+        ]
+      : []),
     { id: 'logout', label: t('sidebar.account.logout'), icon: 'log-out', danger: true, onSelect: () => setConfirming(true) },
   ]
 
@@ -51,7 +57,7 @@ function SidebarUser({ user, workspace, collapsed = false }) {
           </div>
         }
       />
-      {confirming && <LogoutModal workspace={workspace} onClose={() => setConfirming(false)} />}
+      {confirming && <LogoutModal workspace={workspace} {...logout} onClose={() => setConfirming(false)} />}
     </div>
   )
 }

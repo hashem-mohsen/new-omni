@@ -1,0 +1,735 @@
+// =============================================================
+// Admin panel (Figma "Admin login" + "Overview")
+// Colours come only from theme tokens (_theme.scss); shared components
+// keep their own styles – only sizes / spacing are adjusted here.
+// =============================================================
+
+// ---------- Login / forgot password (inside the shared <AuthLayout />) ----------
+// Page: white, 4px gold line on top. Card: 448 wide, radius 16, border 1px,
+// padding 32 / 24 / 24, gap 28.
+.omni-auth--admin {
+  border-top: 4px solid var(--omni-auth-gold);
+
+  .omni-auth__main {
+    padding-top: 48px;
+  }
+
+  .omni-auth__card {
+    gap: 28px;
+    width: 448px;
+    padding: 32px 24px 24px;
+    border: 1px solid var(--omni-auth-border);
+    border-radius: 16px;
+  }
+
+  .omni-auth-heading {
+    gap: 14px;
+  }
+
+  .omni-auth-heading__title {
+    font-size: 46px;
+    line-height: 52px;
+  }
+
+  .omni-auth-heading__highlight {
+    padding: 0 12px;
+    border-radius: 4px;
+  }
+
+  .omni-auth-heading__subtitle {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .omni-auth-form {
+    width: 100%;
+  }
+
+  .omni-field__label {
+    font-size: 12px;
+  }
+}
+
+.omni-admin-auth__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .omni-input__affix {
+    color: var(--omni-auth-placeholder);
+  }
+}
+
+.omni-admin-auth__eye {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--omni-auth-ink);
+  cursor: pointer;
+
+  &:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+// Password + "Forgot password?" under it on the end side
+.omni-admin-auth__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.omni-admin-auth__forgot,
+.omni-admin-auth__back,
+.omni-admin-auth__link {
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+}
+
+.omni-admin-auth__forgot {
+  align-self: flex-end;
+}
+
+.omni-admin-auth__back {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+}
+
+.omni-admin-auth__submit {
+  width: 100%;
+}
+
+.omni-admin-auth__note,
+.omni-admin-auth__alert {
+  border-radius: 8px;
+}
+
+.omni-admin-auth__note {
+  align-items: center;
+  border-color: transparent;
+}
+
+// "Check your email" – round mail badge + "Didn't get it? Resend link"
+.omni-admin-auth__sent-icon {
+  border-radius: 50%;
+  margin-bottom: -12px;
+}
+
+.omni-admin-auth__resend {
+  margin: 0;
+  color: var(--omni-auth-placeholder);
+  font-size: 12px;
+  text-align: center;
+}
+
+.omni-admin-auth__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--omni-auth-navy);
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--omni-auth-placeholder);
+    cursor: default;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .omni-auth--admin .omni-auth__card {
+    width: 100%;
+    padding: 24px 16px;
+  }
+}
+
+// ---------- Sidebar (Figma "OMNI Admin Sidebar") ----------
+// 253 wide, padding 16 / 12. Only the admin look differs from the shared
+// sidebar; colours come from the --omni-sidebar-admin-* tokens.
+.omni-sidebar--admin {
+  &:not(.is-collapsed) {
+    width: 253px;
+    padding: 16px 12px;
+  }
+
+  // Workspace switcher: hug 38px, padding 2 / 2 / 2 / 4, gap 10
+  .omni-sidebar__workspace {
+    height: auto;
+    min-height: 38px;
+    padding: 2px 2px 2px 4px;
+  }
+
+  // Gold square (32px, radius 8) with a navy "O"
+  .omni-brand-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--omni-sidebar-admin-logo-fg);
+    font-size: 16px;
+  }
+
+  // "OMNI Admin" IBM Plex Sans 600 14/18 · "Platform control" 400 12/16
+  .omni-sidebar__workspace-text {
+    font-family: var(--bs-font-sans-serif);
+  }
+
+  .omni-sidebar__app-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  .omni-sidebar__workspace-name {
+    color: var(--omni-sidebar-admin-subtitle);
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+// ---------- Overview page ----------
+.omni-admin-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1440px;
+  padding: 24px;
+  color: var(--omni-text);
+  font-size: 13px;
+
+  :where(h2, p, ul) {
+    margin: 0;
+  }
+
+  :where(ul) {
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.omni-admin-overview__range {
+  min-width: 150px;
+}
+
+.omni-admin-overview__refresh {
+  width: 34px;
+  height: 34px;
+  border: 0.8px solid var(--omni-border);
+  border-radius: 8px;
+  background: var(--omni-surface);
+  color: var(--omni-text);
+}
+
+.omni-admin-overview__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.omni-admin-overview__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// wide card | 360px card;  --halves: two equal cards
+.omni-admin-overview__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+
+  &--halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 1199.98px) {
+    &,
+    &--halves {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+// ---------- Cards (radius 16, border 1px, padding 24, gap 18) ----------
+.omni-admin-card,
+.omni-admin-kpi {
+  display: flex;
+  flex-direction: column;
+  border-width: 1px;
+  border-radius: 16px;
+}
+
+.omni-admin-card {
+  gap: 18px;
+  padding: 24px;
+}
+
+.omni-admin-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.omni-admin-card__title {
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.omni-admin-card__subtitle {
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.omni-admin-card__link {
+  color: var(--omni-text-strong);
+  font-weight: 600;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+    text-decoration: none;
+  }
+}
+
+// KPI (padding 20, gap 14)
+.omni-admin-kpi {
+  gap: 14px;
+  padding: 20px;
+}
+
+.omni-admin-kpi__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.omni-admin-kpi__label {
+  color: var(--omni-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.omni-admin-kpi__value {
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-admin-kpi__caption {
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+// ---------- Charts ----------
+.omni-admin-chart-card {
+  min-height: 300px;
+}
+
+.omni-admin-chart .omni-bars__bar.is-dimmed {
+  opacity: 0.55;
+}
+
+.omni-admin-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--omni-text-muted);
+  font-size: 12px;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.omni-admin-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--omni-primary);
+
+  &--accent {
+    background: var(--omni-warning);
+  }
+}
+
+// Message types: name + share, 6px bar under them
+.omni-admin-types {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.omni-admin-types__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  color: var(--omni-text-strong);
+  font-size: 13px;
+}
+
+.omni-admin-types__share {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-admin-types__bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--omni-primary) 4%, var(--omni-surface-solid));
+
+  &--soft {
+    --omni-progress-fill: color-mix(in srgb, var(--omni-primary) 55%, var(--omni-surface-solid));
+  }
+}
+
+// ---------- Lists (new companies, recent activity) ----------
+.omni-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &--divided {
+    gap: 0;
+
+    .omni-admin-list__row {
+      padding: 12px 0;
+      border-top: 1px solid var(--omni-border);
+    }
+  }
+}
+
+.omni-admin-list__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.omni-admin-list__tile {
+  border-radius: 9px;
+}
+
+.omni-admin-list__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  > * {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.omni-admin-list__title {
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.omni-admin-list__detail {
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+// ---------- Empty states (Figma "Overview — Empty") ----------
+.omni-admin-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 150px;
+  text-align: center;
+
+  &--large {
+    gap: 6px;
+    min-height: 220px;
+
+    .omni-admin-empty__icon {
+      margin-bottom: 10px;
+      border-radius: 50%;
+    }
+
+    .omni-admin-empty__title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+  }
+}
+
+.omni-admin-empty__title {
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.omni-admin-empty__text {
+  color: var(--omni-text-muted);
+  font-size: 12px;
+}
+
+// ---------- Loading skeleton (Figma "Overview — Loading") ----------
+.omni-admin-bone {
+  display: block;
+  border-radius: 6px;
+  background: var(--omni-subtle-bg);
+  animation: omni-admin-pulse 1.4s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  &--label {
+    width: 45%;
+    height: 12px;
+  }
+  &--value {
+    width: 30%;
+    height: 26px;
+  }
+  &--caption {
+    width: 60%;
+    height: 10px;
+  }
+  &--chart {
+    height: 190px;
+    border-radius: 12px;
+  }
+  &--line {
+    height: 8px;
+  }
+  &--avatar {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+  &--name {
+    width: 120px;
+    height: 10px;
+    margin-bottom: 6px;
+  }
+  &--detail {
+    width: 80px;
+    height: 8px;
+  }
+}
+
+.omni-admin-skeleton__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.omni-admin-skeleton__people {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.omni-admin-skeleton__person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@keyframes omni-admin-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// ---------- Companies page (Figma "Companies · List") ----------
+.omni-admin-companies {
+  gap: 16px;
+  padding: 20px;
+}
+
+.omni-admin-companies__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.omni-admin-companies__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.omni-admin-companies__search {
+  width: 240px;
+}
+
+.omni-admin-companies__plan {
+  min-width: 140px;
+}
+
+.omni-admin-companies__refresh-error {
+  margin: 0;
+  color: var(--omni-negative);
+  font-size: 12px;
+}
+
+.omni-admin-companies__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 8px 4px;
+}
+
+.omni-admin-company {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-weight: 400;
+}
+
+.omni-admin-company__expired {
+  color: var(--omni-negative);
+}
+
+.omni-admin-company__actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.omni-admin-empty__actions {
+  margin-top: 10px;
+}
+
+// ---------- Edit company drawer (420 wide, header / body / footer) ----------
+.omni-admin-drawer__form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--omni-text);
+  font-size: 13px;
+}
+
+.omni-admin-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--omni-border);
+}
+
+.omni-admin-drawer__title {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.omni-admin-drawer__subtitle {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-size: 12px;
+}
+
+.omni-admin-drawer__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+.omni-admin-drawer__section {
+  margin: 4px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--omni-border);
+  color: var(--omni-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.omni-admin-drawer__select {
+  width: 100%;
+}
+
+.omni-admin-drawer__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--omni-border);
+}
+
+// ---------- Company dialogs (log in as / delete) ----------
+.omni-admin-dialog {
+  .omni-modal__badge {
+    border-radius: 50%;
+  }
+
+  .omni-modal__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .omni-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+.omni-admin-dialog--danger .omni-modal__badge {
+  border-color: transparent;
+  background: var(--omni-tone-red-bg);
+  color: var(--omni-danger-solid);
+}
+
+.omni-admin-dialog__text {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}

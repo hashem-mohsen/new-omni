@@ -70,14 +70,14 @@ export const SIDEBAR_MENU = [
   },
 ]
 
-// Every item and sub-item in one flat list
-export const ALL_MENU_ITEMS = SIDEBAR_MENU.flatMap((section) =>
-  section.items.flatMap((item) => [item, ...(item.children ?? [])]),
-)
+// Every item and sub-item of a menu in one flat list
+// (the admin panel passes its own menu – features/admin/adminMenu.js)
+export const flattenMenu = (menu) =>
+  menu.flatMap((section) => section.items.flatMap((item) => [item, ...(item.children ?? [])]))
 
 // The parent id of a sub-item (null for top-level items)
-export function getParentId(id) {
-  for (const section of SIDEBAR_MENU) {
+export function getParentId(id, menu = SIDEBAR_MENU) {
+  for (const section of menu) {
     const parent = section.items.find((item) => item.children?.some((child) => child.id === id))
     if (parent) return parent.id
   }

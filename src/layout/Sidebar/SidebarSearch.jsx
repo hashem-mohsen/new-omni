@@ -11,15 +11,16 @@ import { useTranslation } from 'react-i18next'
 import Icon from '@/shared/components/Icon/Icon'
 import IconButton from '@/shared/components/IconButton/IconButton'
 
-function SidebarSearch({ collapsed, value, onChange, onSubmit, onOpen, inputRef }) {
+function SidebarSearch({ collapsed, value, onChange, onSubmit, onOpen, inputRef, placeholder }) {
   const { t } = useTranslation()
+  const label = placeholder ?? t('sidebar.search')
 
   if (collapsed) {
     return (
       <IconButton
         icon="search"
         iconSize={18}
-        label={t('sidebar.search')}
+        label={label}
         className="omni-sidebar__icon-btn"
         onClick={onOpen}
       />
@@ -44,8 +45,8 @@ function SidebarSearch({ collapsed, value, onChange, onSubmit, onOpen, inputRef 
         role="searchbox"
         enterKeyHint="go"
         className="omni-sidebar__search-input"
-        placeholder={t('sidebar.search')}
-        aria-label={t('sidebar.search')}
+        placeholder={label}
+        aria-label={label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={handleKeyDown}

@@ -5,32 +5,40 @@
 //   clearAuthToken()      sign out, or the API answered 401
 //   getAuthToken()        token for the next request ('' = signed out)
 //   subscribeAuthToken(fn) → unsubscribe   (SessionProvider re-renders)
+// createTokenStore(key) makes another, separate token with the same API
+// (the admin panel keeps its own – features/admin/adminSession.js).
 // =============================================================
 import { STORAGE_KEYS } from '@/config/app.config'
 import { storage } from '@/shared/utils/storage'
 
-const listeners = new Set()
+export function createTokenStore(key) {
+  const listeners = new Set()
+  const get = () => storage.get(key, '')
+  const notify = () => {
+    const token = get()
+    listeners.forEach((listener) => listener(token))
+  }
 
-export function getAuthToken() {
-  return storage.get(STORAGE_KEYS.authToken, '')
+  return {
+    get,
+    set(token) {
+      storage.set(key, token)
+      notify()
+    },
+    clear() {
+      storage.remove(key)
+      notify()
+    },
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+  }
 }
 
-function notify() {
-  const token = getAuthToken()
-  listeners.forEach((listener) => listener(token))
-}
+const userToken = createTokenStore(STORAGE_KEYS.authToken)
 
-export function setAuthToken(token) {
-  storage.set(STORAGE_KEYS.authToken, token)
-  notify()
-}
-
-export function clearAuthToken() {
-  storage.remove(STORAGE_KEYS.authToken)
-  notify()
-}
-
-export function subscribeAuthToken(listener) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
-}
+export const getAuthToken = userToken.get
+export const setAuthToken = userToken.set
+export const clearAuthToken = userToken.clear
+export const subscribeAuthToken = userToken.subscribe

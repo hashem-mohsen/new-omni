@@ -8,6 +8,7 @@ export const STORAGE_KEYS = {
   language: 'omni-language',
   sidebarCollapsed: 'omni-sidebar-collapsed',
   authToken: 'omni-auth-token',
+  adminToken: 'omni-admin-token', // admin panel (/admin) – separate from the user's session
 }
 
 // Theme options the user can pick.

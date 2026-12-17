@@ -6,6 +6,8 @@
 //                └──────────────────────┘
 //        English ⌄ · Privacy Policy · Terms & Conditions
 // Always light (GAP-014): data-bs-theme="light" re-scopes the theme tokens.
+// backLink={false} hides "← Back to website" (admin login); className adds a
+// page variant (e.g. omni-auth--admin, styled in features/admin/Admin.scss).
 // =============================================================
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -15,16 +17,18 @@ import wordmark from '@/assets/icons/Official OMNI wordmark.svg'
 import { LegalLink } from './AuthParts'
 import '../Auth.scss'
 
-function AuthLayout({ children }) {
+function AuthLayout({ backLink = true, className = '', children }) {
   const { t } = useTranslation()
 
   return (
-    <div className="omni-auth" data-bs-theme="light">
+    <div className={`omni-auth ${className}`} data-bs-theme="light">
       <header className="omni-auth__top">
-        <Link to="/" className="omni-auth__back">
-          <Icon name="arrow-left" size={14} flipRtl />
-          {t('auth.backToWebsite')}
-        </Link>
+        {backLink && (
+          <Link to="/" className="omni-auth__back">
+            <Icon name="arrow-left" size={14} flipRtl />
+            {t('auth.backToWebsite')}
+          </Link>
+        )}
         <Link to="/" className="omni-auth__logo">
           <img src={wordmark} alt={t('app.name')} width={168} height={40} />
         </Link>

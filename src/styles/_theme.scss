@@ -32,7 +32,7 @@
   --omni-sidebar-search-border: rgba(255, 255, 255, 0.5);
   --omni-sidebar-kbd-border: #{$omni-slate-blue-300};
   --omni-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
-  --omni-sidebar-active-bg: #{$omni-indigo};
+  --omni-sidebar-active-bg: rgba(255, 255, 255, 0.075); // active item (Figma white 7.5%)
   --omni-sidebar-rail-active-bg: rgba(255, 255, 255, 0.1); // active icon (collapsed)
   --omni-sidebar-active-text: #{$omni-white};
   --omni-sidebar-indicator: #{$omni-amber}; // gold marker on the active row
@@ -48,6 +48,9 @@
   --omni-sidebar-badge-ring: #{$omni-sidebar-bg}; // ring around collapsed icon badges
   --omni-sidebar-avatar-bg: #{$omni-slate-700}; // user avatar
   --omni-sidebar-avatar-fg: #{$omni-white};
+  // Admin sidebar (Figma "OMNI Admin Sidebar" – features/admin/Admin.scss)
+  --omni-sidebar-admin-subtitle: #{$omni-slate-blue-450}; // "Platform control"
+  --omni-sidebar-admin-logo-fg: #{$omni-navy-800}; // navy "O" on the gold square
   --omni-avatar-bg: #{$omni-l-indigo-100};
   --omni-avatar-fg: #{$omni-l-indigo-800};
 

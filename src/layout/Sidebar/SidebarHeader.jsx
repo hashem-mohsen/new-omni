@@ -1,6 +1,7 @@
 // =============================================================
 // Sidebar header
-//   expanded : [logo  Omni / workspace  ⇅]  [toggle]
+//   expanded : [logo  title / subtitle  ⇅]  [toggle]
+//              (Omni / workspace name – the admin panel: OMNI Admin / Platform control)
 //   collapsed: [logo] only – the toggle moves to the footer (Sidebar.jsx)
 // The workspace switcher is a button with no action yet.
 // =============================================================
@@ -24,7 +25,7 @@ export function SidebarToggle({ collapsed, onToggle }) {
   )
 }
 
-function SidebarHeader({ collapsed, onToggle, workspace }) {
+function SidebarHeader({ collapsed, onToggle, title, subtitle }) {
   const { t } = useTranslation()
 
   if (collapsed) {
@@ -40,9 +41,9 @@ function SidebarHeader({ collapsed, onToggle, workspace }) {
       <button type="button" className="omni-sidebar__workspace" aria-label={t('sidebar.switchWorkspace')}>
         <BrandLogo size={26} />
         <span className="omni-sidebar__workspace-text">
-          <span className="omni-sidebar__app-name">{t('app.name')}</span>
+          <span className="omni-sidebar__app-name">{title}</span>
           {/* Hidden while loading or when the workspace has no name yet */}
-          {workspace?.name && <span className="omni-sidebar__workspace-name">{workspace.name}</span>}
+          {subtitle && <span className="omni-sidebar__workspace-name">{subtitle}</span>}
         </span>
         <Icon name="chevrons-up-down" size={14} />
       </button>

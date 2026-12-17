@@ -4,6 +4,10 @@
 //               /recovery-user/:token – only while signed out (GuestOnly)
 //   the rest  → the app frame (sidebar + content) – AppShell,
 //               only while signed in (RequireAuth)
+//   /admin/*  → admin panel, its own session (AdminSessionProvider):
+//               /admin/login, /admin/forgot-password while signed out,
+//               /admin/overview, /admin/companies (AdminShell) while signed in;
+//               /admin → overview
 // <ToastProvider> lets any page show a toast (useToast).
 // Add a <Route> inside AppShell (and a `path` in sidebarMenu.js)
 // for each new app screen.
@@ -53,6 +57,14 @@ import WidgetPage from '@/features/channels/WidgetPage'
 import SettingsPage from '@/features/settings/SettingsPage'
 import RoleEditorPage from '@/features/settings/RoleEditorPage'
 import ToastProvider from '@/shared/components/Toast/ToastProvider'
+import AdminSessionProvider from '@/features/admin/AdminSessionProvider'
+import { AdminGuestOnly, RequireAdmin } from '@/features/admin/AdminGuards'
+import AdminShell from '@/features/admin/AdminShell'
+import AdminLoginPage from '@/features/admin/pages/AdminLoginPage'
+import AdminForgotPasswordPage from '@/features/admin/pages/AdminForgotPasswordPage'
+import AdminOverviewPage from '@/features/admin/pages/AdminOverviewPage'
+import AdminCompaniesPage from '@/features/admin/pages/AdminCompaniesPage'
+import { ADMIN_ROUTES } from '@/features/admin/admin.routes'
 
 // Sidebar + content frame shared by every app screen
 function AppShell() {
@@ -131,6 +143,20 @@ function App() {
             <Route path="/automation/comment-to-dm" element={<CommentRulesPage />} />
             <Route path="/automation/templates" element={<TemplateLibraryPage />} />
           </Route>
+        </Route>
+        <Route path={ADMIN_ROUTES.root} element={<AdminSessionProvider />}>
+          <Route index element={<Navigate to={ADMIN_ROUTES.overview} replace />} />
+          <Route element={<AdminGuestOnly />}>
+            <Route path={ADMIN_ROUTES.login} element={<AdminLoginPage />} />
+            <Route path={ADMIN_ROUTES.forgotPassword} element={<AdminForgotPasswordPage />} />
+          </Route>
+          <Route element={<RequireAdmin />}>
+            <Route element={<AdminShell />}>
+              <Route path={ADMIN_ROUTES.overview} element={<AdminOverviewPage />} />
+              <Route path={ADMIN_ROUTES.companies} element={<AdminCompaniesPage />} />
+            </Route>
+          </Route>
+          <Route path="*" element={<Navigate to={ADMIN_ROUTES.root} replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

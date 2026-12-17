@@ -15,7 +15,8 @@
 //     false (the backend also reports errors as HTTP 200 + success:false)
 // Pass { signal } to cancel a request (AbortController).
 // Pass { token } to send another Bearer token for this one call
-// (e.g. the password-recovery token from the email link).
+// (e.g. the password-recovery token from the email link, the admin token);
+// { token: '' } sends none. A 401 then never signs the user out.
 // =============================================================
 import { API_BASE_URL } from '@/config/app.config'
 import { clearAuthToken, getAuthToken } from '@/shared/session/authToken'
@@ -35,7 +36,8 @@ async function request(method, path, { query, body, signal, token: customToken }
     if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value)
   })
 
-  const sessionToken = customToken ? null : getAuthToken()
+  // { token: '' } = send no token at all (and never touch the user session)
+  const sessionToken = customToken === undefined ? getAuthToken() : null
   const token = customToken ?? sessionToken
   const headers = { Accept: 'application/json' }
   if (token) headers.Authorization = `Bearer ${token}`

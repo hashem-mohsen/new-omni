@@ -13,6 +13,9 @@
 //                (date range, "Create campaign", a <Stepper />…)
 // The plan pill shows the subscription of the signed-in workspace
 // (session `plan.title`), "Growth" until the API returns one. The bell has no action yet.
+//   home         first breadcrumb item (default "Dashboard" → /dashboard);
+//                the admin panel passes { label: 'Admin', to: '/admin' }
+//   showPlan     false hides the plan pill (admin panel)
 // =============================================================
 import { useTranslation } from 'react-i18next'
 import Icon from '@/shared/components/Icon/Icon'
@@ -24,14 +27,14 @@ import { useSession } from '@/shared/session/sessionStore'
 import { HOME_ROUTE } from '@/features/auth/auth.routes'
 import './TopBar.scss'
 
-function TopBar({ breadcrumb = [], title, subtitle, actions, className = '' }) {
+function TopBar({ breadcrumb = [], title, subtitle, actions, home, showPlan = true, className = '' }) {
   const { t } = useTranslation()
   const { plan } = useSession()
   // TEMPORARY: "Growth" until get_me returns the account's plan (decision 2026-11-28).
   // Some plan titles already end with "plan" – don't repeat it.
   const planName = plan?.title || 'Growth'
   const planLabel = /\bplan\b/i.test(planName) ? planName : t('topbar.plan', { name: planName })
-  const items = [{ label: t('topbar.home'), to: HOME_ROUTE, icon: 'house' }, ...breadcrumb]
+  const items = [{ label: t('topbar.home'), to: HOME_ROUTE, ...home, icon: 'house' }, ...breadcrumb]
 
   return (
     <div className={`omni-topbar ${className}`}>
@@ -39,7 +42,7 @@ function TopBar({ breadcrumb = [], title, subtitle, actions, className = '' }) {
         <Breadcrumb items={items} label={t('topbar.breadcrumb')} />
 
         <div className="omni-topbar__tools" role="group" aria-label={t('topbar.tools')}>
-          {planLabel && (
+          {showPlan && planLabel && (
             <span className="omni-topbar__plan">
               <Icon name="gem" size={13} />
               <bdi>{planLabel}</bdi>

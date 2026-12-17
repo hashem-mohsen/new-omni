@@ -24,7 +24,9 @@
     "userMenu": "User menu",
     "sections": {
       "engage": "Engage",
-      "configure": "Configure"
+      "configure": "Configure",
+      "billingChannels": "Billing & channels",
+      "contentSystem": "Content & system"
     },
     "nav": {
       "home": "Home",
@@ -49,7 +51,12 @@
       "ads": "Ads",
       "messageTemplates": "Message templates",
       "templateLibrary": "Template library",
-      "integrations": "Integrations"
+      "integrations": "Integrations",
+      "overview": "Overview",
+      "companies": "Companies",
+      "billing": "Billing",
+      "flowTemplates": "Flow templates",
+      "website": "Website"
     },
     "account": {
       "profile": "My profile",
@@ -67,7 +74,8 @@
   "roles": {
     "user": "User",
     "owner": "Owner",
-    "agent": "Agent"
+    "agent": "Agent",
+    "admin": "Super admin"
   },
   "language": {
     "label": "Language"
@@ -3513,6 +3521,218 @@
       "preview": "Preview",
       "previewLabel": "Preview of the website widget",
       "chatOn": "Chat on {{name}}"
+    }
+  },
+  "admin": {
+    "brand": {
+      "title": "OMNI Admin",
+      "subtitle": "Platform control"
+    },
+    "search": "Search admin...",
+    "breadcrumb": "Admin",
+    "backToSignIn": "Back to sign in",
+    "account": {
+      "fallbackName": "Admin"
+    },
+    "logout": {
+      "text": "You’ll need to sign in again to get back to the admin panel."
+    },
+    "login": {
+      "titleTop": "WELCOME",
+      "titleHighlight": "BACK!",
+      "subtitle": "Good to see you again. Let’s pick up where you left off.",
+      "email": "Email",
+      "emailPlaceholder": "you@company.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "failedTitle": "Couldn’t sign you in",
+      "failedText": "Check your password and try again.",
+      "onlyAdmins": "Only platform administrators can sign in here.",
+      "errors": {
+        "emailRequired": "Enter your email.",
+        "emailInvalid": "Enter a valid email address.",
+        "passwordRequired": "Enter your password."
+      }
+    },
+    "reset": {
+      "titleTop": "RESET",
+      "titleHighlight": "PASSWORD.",
+      "subtitle": "We’ll email you a link to set a new password.",
+      "submit": "Send reset link",
+      "submitting": "Sending…",
+      "resent": "We sent another reset link to {{email}}."
+    },
+    "sent": {
+      "titleTop": "CHECK YOUR",
+      "titleHighlight": "EMAIL.",
+      "subtitle": "We sent a reset link to {{email}}. It expires in 30 minutes.",
+      "notReceived": "Didn’t get it?",
+      "resend": "Resend link",
+      "resendIn": "Resend link ({{seconds}}s)"
+    },
+    "overview": {
+      "title": "Overview",
+      "subtitle": "Activity across all companies on the platform.",
+      "range": {
+        "label": "Period",
+        "last12": "Last 12 months"
+      },
+      "refresh": "Refresh",
+      "loading": "Loading the overview…",
+      "loadError": "We couldn’t load the overview.",
+      "refreshError": "We couldn’t refresh the numbers. Showing the last ones loaded.",
+      "retry": "Try again",
+      "viewAll": "View all",
+      "comingSoon": "Coming soon",
+      "kpis": {
+        "label": "Platform totals",
+        "activeChats": "Active chats",
+        "activeChatsCaption": "Open conversations right now",
+        "aiAgents": "AI agents",
+        "aiAgentsCaption": "Active across companies",
+        "completedTasks": "Completed tasks",
+        "completedTasksCaption": "Resolved this period",
+        "whatsappAccounts": "WhatsApp accounts",
+        "whatsappAccountsCaption": "Connected numbers"
+      },
+      "signups": {
+        "title": "Company signups",
+        "subtitle": "New companies per month",
+        "paid": "Paid",
+        "trial": "Free trial",
+        "empty": "No signups yet"
+      },
+      "types": {
+        "title": "Message types",
+        "subtitle": "Share of all messages",
+        "empty": "No messages yet",
+        "names": {
+          "text": "Text",
+          "image": "Image",
+          "document": "Document",
+          "audio": "Audio",
+          "video": "Video",
+          "template": "Template",
+          "other": "Other"
+        }
+      },
+      "volume": {
+        "title": "Message volume",
+        "subtitle": "Messages sent and received per month",
+        "messages": "Messages",
+        "empty": "No messages yet"
+      },
+      "agents": {
+        "title": "Top agents",
+        "subtitle": "Tasks completed",
+        "empty": "No completed tasks yet"
+      },
+      "companies": {
+        "title": "New companies",
+        "noPlan": "No plan",
+        "empty": "No companies yet",
+        "emptyText": "New sign-ups will show here."
+      },
+      "activity": {
+        "title": "Recent activity",
+        "empty": "No activity yet",
+        "emptyText": "Orders, plan changes and sign-ups will show here."
+      }
+    },
+    "companies": {
+      "title": "Companies",
+      "subtitle": "Every company registered on the platform.",
+      "export": "Export",
+      "loading": "Loading companies…",
+      "loadError": "We couldn’t load the companies.",
+      "refreshError": "We couldn’t refresh the list. Showing the last one loaded.",
+      "search": "Search name, email or mobile",
+      "planFilter": "Plan",
+      "allPlans": "All plans",
+      "noPlan": "No plan",
+      "expired": "This plan has expired",
+      "pages": "Company pages",
+      "showing": "Showing {{from}}–{{to}} of {{count}} companies",
+      "tabs": {
+        "label": "Filter companies",
+        "all": "All",
+        "onPlan": "On a plan",
+        "noPlan": "No plan"
+      },
+      "columns": {
+        "company": "Company",
+        "mobile": "Mobile",
+        "plan": "Plan",
+        "expires": "Plan expires",
+        "timezone": "Timezone",
+        "actions": "Actions"
+      },
+      "actions": {
+        "edit": "Edit",
+        "more": "More actions for {{name}}",
+        "editCompany": "Edit company",
+        "login": "Log in as company",
+        "delete": "Delete company"
+      },
+      "csv": {
+        "company": "Company",
+        "email": "Email",
+        "mobile": "Mobile",
+        "plan": "Plan",
+        "expires": "Plan expires",
+        "timezone": "Timezone"
+      },
+      "empty": {
+        "title": "No companies yet",
+        "text": "Companies appear here as soon as they sign up on your website."
+      },
+      "noResults": {
+        "title": "No companies match “{{query}}”",
+        "titleFilters": "No companies match these filters",
+        "text": "Check the spelling or search by email or mobile number.",
+        "clear": "Clear search"
+      },
+      "edit": {
+        "title": "Edit company",
+        "name": "Company name",
+        "email": "Email",
+        "mobile": "Mobile number",
+        "timezone": "Timezone",
+        "subscription": "Subscription",
+        "plan": "Plan",
+        "choosePlan": "Choose a plan",
+        "planSaving": "Updating…",
+        "planUpdated": "Plan changed to {{plan}}",
+        "expires": "Plan expires",
+        "expiresHint": "The company keeps access until this date.",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "saved": "Changes saved"
+      },
+      "errors": {
+        "nameRequired": "Enter the company name.",
+        "emailRequired": "Enter an email address.",
+        "emailInvalid": "Enter a valid email address.",
+        "mobileInvalid": "Use numbers only (a leading + is fine)."
+      },
+      "login": {
+        "title": "Log in as {{name}}?",
+        "text": "You’ll open their workspace with full access. Everything you do is recorded as this company.",
+        "confirm": "Log in as company"
+      },
+      "delete": {
+        "title": "Delete {{name}}?",
+        "text": "Their workspace, contacts and conversations will be permanently removed. This can’t be undone.",
+        "typeName": "Type the company name to confirm",
+        "confirm": "Delete company"
+      },
+      "deleted": {
+        "title": "Company deleted",
+        "text": "{{name}} was removed."
+      }
     }
   }
 }

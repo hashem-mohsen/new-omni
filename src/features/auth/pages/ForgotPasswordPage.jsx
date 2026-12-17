@@ -2,7 +2,7 @@
 // R1 · Forgot password – /forgot-password  →  R2 · Check your email
 // "Resend email" waits 30s between sends (GAP-016).
 // =============================================================
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Button from '@/shared/components/Button/Button'
@@ -14,21 +14,7 @@ import { AUTH_ROUTES } from '../auth.routes'
 import { sendRecovery } from '../auth.api'
 import { requestErrorKey } from '../auth.errors'
 import { validateEmail } from '../auth.validation'
-
-const RESEND_SECONDS = 30
-
-// Seconds left before "Resend email" works again
-function useCooldown() {
-  const [seconds, setSeconds] = useState(0)
-
-  useEffect(() => {
-    if (!seconds) return undefined
-    const timer = setTimeout(() => setSeconds((value) => value - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [seconds])
-
-  return [seconds, () => setSeconds(RESEND_SECONDS)]
-}
+import { useCooldown } from '../useCooldown'
 
 function ForgotPasswordPage() {
   const { t } = useTranslation()

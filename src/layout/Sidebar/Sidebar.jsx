@@ -13,14 +13,22 @@
 //   openId    → the one submenu that is open (accordion). Follows the
 //               active route's parent until the user toggles a group.
 //   query     → search text; filters the menu while expanded
+// Props (all optional – the defaults are the workspace app):
+//   menu         menu structure (default sidebarMenu.js)
+//   brand        { title, subtitle } next to the logo (default Omni + workspace)
+//   account      { user, links, logout: { text, onConfirm } } for the footer
+//                (default: the signed-in user from useSession)
+//   getCounts    badge-count fetcher (default sidebar.api.js)
+//   searchLabel  search placeholder;  className  extra class on <aside>
+// The admin panel passes its own (features/admin/AdminShell.jsx).
 // =============================================================
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { STORAGE_KEYS } from '@/config/app.config'
 import { usePersistentState } from '@/shared/hooks/usePersistentState'
 import { useSession } from '@/shared/session/sessionStore'
-import { ALL_MENU_ITEMS, SIDEBAR_MENU, getParentId } from './sidebarMenu'
+import { SIDEBAR_MENU, flattenMenu, getParentId } from './sidebarMenu'
 import { useApiData } from '@/shared/hooks/useApiData'
 import { getSidebarCounts } from './sidebar.api'
 import { filterSidebarMenu, getFirstMenuId } from './filterSidebarMenu'
@@ -30,25 +38,27 @@ import SidebarItem from './SidebarItem'
 import SidebarUser from './SidebarUser'
 import './Sidebar.scss'
 
-// Every menu item (incl. sub-items) that owns a route
-const ROUTE_ITEMS = ALL_MENU_ITEMS.filter((item) => item.path)
-
-function Sidebar() {
+function Sidebar({ menu: fullMenu = SIDEBAR_MENU, brand, account, getCounts = getSidebarCounts, searchLabel, className = '' }) {
   const { t } = useTranslation()
   // null while loading / if loading failed – the header stays empty, the account block falls back
   const { user: sessionUser, workspace, isAuthenticated } = useSession()
   // The account block (with Log out) stays even when the profile couldn't load
-  const user = sessionUser ?? (isAuthenticated ? { name: t('sidebar.account.fallbackName'), role: null } : null)
+  const user = account
+    ? account.user
+    : (sessionUser ?? (isAuthenticated ? { name: t('sidebar.account.fallbackName'), role: null } : null))
+  const header = brand ?? { title: t('app.name'), subtitle: workspace?.name }
+  // Every menu item (incl. sub-items) that owns a route
+  const routeItems = useMemo(() => flattenMenu(fullMenu).filter((item) => item.path), [fullMenu])
   const [collapsed, setCollapsed] = usePersistentState(STORAGE_KEYS.sidebarCollapsed, false)
   const { pathname } = useLocation()
   const navigate = useNavigate()
   // Badge counts – the route is a param, so leaving the inbox (chats read) refreshes them
-  const { data: counts } = useApiData(getSidebarCounts, { pathname })
+  const { data: counts } = useApiData(getCounts, { pathname })
   // Local pick for items without a page; only valid on the route where it was made
   const [picked, setPicked] = useState(null)
   // "/campaigns/new" still highlights "Campaigns" ("/" only matches exactly)
   // Longest matching path wins ("/campaigns/ads" → Ads, not All campaigns)
-  const routeId = ROUTE_ITEMS.filter(
+  const routeId = routeItems.filter(
     (item) => item.path === pathname || (item.path !== '/' && pathname.startsWith(`${item.path}/`)),
   ).sort((a, b) => b.path.length - a.path.length)[0]?.id
   const activeId = picked?.pathname === pathname ? picked.id : routeId
@@ -57,11 +67,11 @@ function Sidebar() {
   // A manual toggle is remembered only until the active item changes.
   const [toggled, setToggled] = useState(null)
   // (`toggled &&` – on a path with no menu item activeId is undefined, like an unset toggle)
-  const openId = toggled && toggled.activeId === activeId ? toggled.openId : getParentId(activeId)
+  const openId = toggled && toggled.activeId === activeId ? toggled.openId : getParentId(activeId, fullMenu)
   const toggleGroup = (id) => setToggled({ activeId, openId: openId === id ? null : id })
 
   const selectItem = (id) => {
-    const target = ROUTE_ITEMS.find((item) => item.id === id)
+    const target = routeItems.find((item) => item.id === id)
     if (target) {
       setPicked(null)
       navigate(target.path)
@@ -75,7 +85,7 @@ function Sidebar() {
 
   // Search only applies to the expanded sidebar
   const isSearching = !collapsed && query.trim() !== ''
-  const menu = isSearching ? filterSidebarMenu(SIDEBAR_MENU, query, t) : SIDEBAR_MENU
+  const menu = isSearching ? filterSidebarMenu(fullMenu, query, t) : fullMenu
 
   // Expand (if needed) then focus the search box.
   // requestAnimationFrame waits for the expanded input to be rendered.
@@ -108,8 +118,8 @@ function Sidebar() {
   }, [openSearch])
 
   return (
-    <aside className={`omni-sidebar ${collapsed ? 'is-collapsed' : ''}`}>
-      <SidebarHeader collapsed={collapsed} onToggle={toggleCollapsed} workspace={workspace} />
+    <aside className={`omni-sidebar ${collapsed ? 'is-collapsed' : ''} ${className}`}>
+      <SidebarHeader collapsed={collapsed} onToggle={toggleCollapsed} title={header.title} subtitle={header.subtitle} />
 
       <SidebarSearch
         collapsed={collapsed}
@@ -118,6 +128,7 @@ function Sidebar() {
         onSubmit={jumpToFirstResult}
         onOpen={openSearch}
         inputRef={searchRef}
+        placeholder={searchLabel}
       />
 
       <nav className="omni-sidebar__nav" aria-label={t('sidebar.navigation')}>
@@ -150,11 +161,11 @@ function Sidebar() {
       {/* Collapsed: avatar + expand toggle pinned to the bottom */}
       {collapsed ? (
         <div className="omni-sidebar__footer">
-          {user && <SidebarUser user={user} workspace={workspace} collapsed />}
+          {user && <SidebarUser user={user} workspace={workspace} links={account?.links} logout={account?.logout} collapsed />}
           <SidebarToggle collapsed onToggle={toggleCollapsed} />
         </div>
       ) : (
-        user && <SidebarUser user={user} workspace={workspace} />
+        user && <SidebarUser user={user} workspace={workspace} links={account?.links} logout={account?.logout} />
       )}
     </aside>
   )
