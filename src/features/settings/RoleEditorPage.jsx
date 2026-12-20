@@ -8,7 +8,8 @@
 //     Module (+ text) · No access · View · Manage (radio 18px – S-18)
 //   custom roles: "Delete role" (S-14) → <DeleteRoleDialog />
 // Save → toast "Supervisor role saved · 3 members get the new permissions…"
-// and back to the roles table (S-16). Cancel with changes asks first.
+// and back to the roles table (S-16). Leaving with changes (Cancel, sidebar,
+// browser back…) asks first (useUnsavedChanges).
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -20,6 +21,7 @@ import EmptyState from '@/shared/components/EmptyState/EmptyState'
 import FormField, { TextInput } from '@/shared/components/FormField/FormField'
 import { useToast } from '@/shared/components/Toast/toastStore'
 import { useApiData } from '@/shared/hooks/useApiData'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import DeleteRoleDialog from './components/DeleteRoleDialog'
 import PermissionsTable from './components/PermissionsTable'
 import { getRoles, saveRole } from './settings.api'
@@ -35,15 +37,14 @@ function RoleEditor({ role, roles, isNew }) {
   const [values, setValues] = useState(initial)
   const [attempted, setAttempted] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [leaving, setLeaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
   const dirty = isNew || !sameValue(values, initial)
   const errorCode = roleNameError(values.name, roles, role.id)
   const shownError = errorCode && (errorCode === 'duplicate' || attempted) ? errorCode : null
+  const guard = useUnsavedChanges(dirty && !readOnly && !saving)
   const back = () => navigate('/settings/roles')
-
-  const cancel = () => (dirty && !readOnly ? setLeaving(true) : back())
+  const cancel = back
 
   const save = async () => {
     setAttempted(true)
@@ -52,7 +53,7 @@ function RoleEditor({ role, roles, isNew }) {
     try {
       const saved = await saveRole({ ...role, id: isNew ? undefined : role.id, ...values, name: values.name.trim(), description: values.description.trim() })
       toast(t('settings.toast.roleSaved', { name: saved.name }), { tone: 'dark', description: t('settings.toast.roleSavedText', { count: saved.members }) })
-      back()
+      guard.allow(back)
     } finally {
       setSaving(false)
     }
@@ -60,7 +61,7 @@ function RoleEditor({ role, roles, isNew }) {
 
   const deleted = (item) => {
     toast(t('settings.toast.roleDeleted', { name: item.name }), { tone: 'neutral' })
-    back()
+    guard.allow(back)
   }
 
   const crumb = t(isNew ? 'settings.roles.createCrumb' : readOnly ? 'settings.roles.viewCrumb' : 'settings.roles.editCrumb')
@@ -128,14 +129,14 @@ function RoleEditor({ role, roles, isNew }) {
         )}
       </section>
 
-      {leaving && (
+      {guard.blocked && (
         <ConfirmDialog
           tone="warning"
           title={t('settings.leave.title')}
           description={t('settings.leave.text')}
           confirmLabel={t('settings.leave.confirm')}
-          onConfirm={back}
-          onClose={() => setLeaving(false)}
+          onConfirm={guard.leave}
+          onClose={guard.stay}
         />
       )}
       {deleting && <DeleteRoleDialog role={role} roles={roles} onDeleted={deleted} onClose={() => setDeleting(false)} />}

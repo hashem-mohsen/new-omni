@@ -11,6 +11,7 @@
 //     12) with the chat popup (260, radius 14, header in the button colour) and
 //     the 52px round button.
 // Discard → last saved values (disabled when nothing changed) · Save → toast.
+// Leaving with unsaved changes asks first (useUnsavedChanges).
 // At least one channel must be on (C-23). The widget's corner is a physical
 // side of the customer's website, so it does not flip in Arabic.
 // =============================================================
@@ -26,8 +27,10 @@ import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
 import SegmentedTabs from '@/shared/components/SegmentedTabs/SegmentedTabs'
 import Switch from '@/shared/components/Switch/Switch'
 import FormField, { TextArea } from '@/shared/components/FormField/FormField'
+import UnsavedChangesDialog from '@/shared/components/UnsavedChangesDialog/UnsavedChangesDialog'
 import { useToast } from '@/shared/components/Toast/toastStore'
 import { useApiData } from '@/shared/hooks/useApiData'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import CopyButton from '@/features/integrations/components/CopyButton'
 import { Joined } from '@/features/integrations/components/IntegrationsParts'
 import { getChannels, saveWidget } from './channels.api'
@@ -84,6 +87,7 @@ function WidgetPage() {
   const widget = draft ?? base
   const dirty = Boolean(draft && base && !sameWidget(draft, base))
   const update = (changes) => setDraft({ ...widget, ...changes })
+  const guard = useUnsavedChanges(dirty && !saving)
 
   // First connected account of each platform the widget can show (C-22)
   const accounts = WIDGET_PLATFORMS.map((platform) => ({ platform, channel: data?.channels.find((channel) => channel.platform === platform && isConnected(channel)) })).filter(
@@ -242,6 +246,8 @@ function WidgetPage() {
           </section>
         </div>
       )}
+
+      {guard.blocked && <UnsavedChangesDialog onStay={guard.stay} onDiscard={guard.leave} />}
     </div>
   )
 }

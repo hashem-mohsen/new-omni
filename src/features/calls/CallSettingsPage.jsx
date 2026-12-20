@@ -9,6 +9,7 @@
 // "+ Add field" opens a small input; chips can be removed with ✕ (C-18).
 // "Save changes" is enabled once something changed; name and greeting are
 // required; saving shows the dark toast (C-19). Languages: Arabic, English (C-20).
+// Leaving with unsaved changes asks first (useUnsavedChanges).
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -20,8 +21,10 @@ import Chip from '@/shared/components/Chip/Chip'
 import Pill from '@/shared/components/Pill/Pill'
 import Icon from '@/shared/components/Icon/Icon'
 import FormField, { TextArea, TextInput } from '@/shared/components/FormField/FormField'
+import UnsavedChangesDialog from '@/shared/components/UnsavedChangesDialog/UnsavedChangesDialog'
 import { useToast } from '@/shared/components/Toast/toastStore'
 import { useFormat } from '@/shared/hooks/useFormat'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import { formatPhone } from '@/features/contacts/contacts.utils'
 import { CallsLoading } from './components/CallsParts'
 import { useCallsStore } from './callsStore'
@@ -75,6 +78,7 @@ function SettingsForm() {
   }
   const valid = !errors.agentName && !errors.greeting
   const dirty = JSON.stringify(values) !== JSON.stringify(initial)
+  const guard = useUnsavedChanges(dirty && !saving)
   const activeFlows = flows.filter((flow) => flow.status === 'active')
   const number_ = findById(numbers, values.numberId)
 
@@ -270,6 +274,8 @@ function SettingsForm() {
           </section>
         </div>
       </div>
+
+      {guard.blocked && <UnsavedChangesDialog onStay={guard.stay} onDiscard={guard.leave} />}
     </div>
   )
 }

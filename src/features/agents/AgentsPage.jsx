@@ -11,7 +11,7 @@
 // <AgentManagement> is the page itself – its state lives in
 // useAgentManagement (saved vs draft assignments).
 // Invite / edit / remove / "Review & save" call the API first and update the
-// page on success.
+// page on success. Leaving with unsaved assignments asks first (useUnsavedChanges).
 // =============================================================
 import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -20,8 +20,10 @@ import Stepper from '@/shared/components/Stepper/Stepper'
 import ActionBar from '@/shared/components/ActionBar/ActionBar'
 import Button from '@/shared/components/Button/Button'
 import EmptyState from '@/shared/components/EmptyState/EmptyState'
+import UnsavedChangesDialog from '@/shared/components/UnsavedChangesDialog/UnsavedChangesDialog'
 import { useToast } from '@/shared/components/Toast/toastStore'
 import { useApiData } from '@/shared/hooks/useApiData'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import AgentList from './components/AgentList'
 import AccountPanel from './components/AccountPanel'
 import EditAgentModal from './components/EditAgentModal'
@@ -218,6 +220,7 @@ function AgentManagement({ initial }) {
   }
 
   const step = reviewing ? 2 : selectedIds.length ? 1 : 0
+  const guard = useUnsavedChanges(store.changeCount > 0 && !saving)
 
   return (
     <div className="omni-agents">
@@ -304,6 +307,7 @@ function AgentManagement({ initial }) {
           onSave={saveAll}
         />
       )}
+      {guard.blocked && <UnsavedChangesDialog onStay={guard.stay} onDiscard={guard.leave} />}
     </div>
   )
 }

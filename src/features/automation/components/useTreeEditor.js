@@ -7,11 +7,14 @@
 //   editor.save(publish)  → Save draft (no checks, becomes a draft) /
 //                           Publish (only without issues – GAP-18 / GAP-19)
 // After saving: toast + back to the list (same as Calls).
+//   editor.guard  → useUnsavedChanges: leaving with changes (or an unsaved AI
+//                   draft) asks first – the dialog is in <EditorTopBar />
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/shared/components/Toast/toastStore'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import { useAutomation } from '../automationStore'
 import { clearAi, findNode, insertNode, newNode, removeNode, treeIssues, updateNode } from '../automation.utils'
 
@@ -31,6 +34,7 @@ export function useTreeEditor(kind, initial) {
   const issues = treeIssues(draft.tree)
   const issueOf = Object.fromEntries(issues.map((issue) => [issue.id, issue.kind]))
   const selected = selection?.nodeId ? findNode(draft.tree, selection.nodeId) : null
+  const guard = useUnsavedChanges((Boolean(initial.ai) || JSON.stringify(draft) !== JSON.stringify(initial)) && !saving)
 
   const setTree = (update) => setDraft((current) => ({ ...current, tree: update(current.tree) }))
 
@@ -61,11 +65,11 @@ export function useTreeEditor(kind, initial) {
         tree: clearAi(draft.tree),
       })
       toast(t(publish ? 'automation.editor.published' : 'automation.editor.savedDraft', { name: saved.name }))
-      navigate(`/automation/${kind}`)
+      guard.allow(() => navigate(`/automation/${kind}`))
     } finally {
       setSaving(null)
     }
   }
 
-  return { draft, selection, select: setSelection, selected, issues, issueOf, changeNode, addNode, deleteNode, save, saving }
+  return { draft, selection, select: setSelection, selected, issues, issueOf, changeNode, addNode, deleteNode, save, saving, guard }
 }

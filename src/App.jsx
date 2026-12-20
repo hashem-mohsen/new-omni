@@ -6,7 +6,8 @@
 //               only while signed in (RequireAuth)
 //   /admin/*  → admin panel, its own session (AdminSessionProvider):
 //               /admin/login, /admin/forgot-password while signed out,
-//               /admin/overview, /admin/companies (AdminShell) while signed in;
+//               /admin/overview, /admin/companies, /admin/billing/plans
+//               (+ /new, /:id/edit), /admin/billing/orders (AdminShell) while signed in;
 //               /admin → overview
 // <ToastProvider> lets any page show a toast (useToast).
 // Add a <Route> inside AppShell (and a `path` in sidebarMenu.js)
@@ -64,6 +65,9 @@ import AdminLoginPage from '@/features/admin/pages/AdminLoginPage'
 import AdminForgotPasswordPage from '@/features/admin/pages/AdminForgotPasswordPage'
 import AdminOverviewPage from '@/features/admin/pages/AdminOverviewPage'
 import AdminCompaniesPage from '@/features/admin/pages/AdminCompaniesPage'
+import AdminPlansPage from '@/features/admin/pages/AdminPlansPage'
+import AdminPlanEditorPage from '@/features/admin/pages/AdminPlanEditorPage'
+import AdminOrdersPage from '@/features/admin/pages/AdminOrdersPage'
 import { ADMIN_ROUTES } from '@/features/admin/admin.routes'
 
 // Sidebar + content frame shared by every app screen
@@ -154,6 +158,10 @@ function App() {
             <Route element={<AdminShell />}>
               <Route path={ADMIN_ROUTES.overview} element={<AdminOverviewPage />} />
               <Route path={ADMIN_ROUTES.companies} element={<AdminCompaniesPage />} />
+              <Route path={ADMIN_ROUTES.plans} element={<AdminPlansPage />} />
+              <Route path={ADMIN_ROUTES.newPlan} element={<AdminPlanEditorPage />} />
+              <Route path={ADMIN_ROUTES.editPlan} element={<AdminPlanEditorPage />} />
+              <Route path={ADMIN_ROUTES.orders} element={<AdminOrdersPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to={ADMIN_ROUTES.root} replace />} />

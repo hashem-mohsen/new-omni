@@ -14,6 +14,24 @@
   white-space: nowrap;
 }
 
+.omni-pagination__size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  white-space: nowrap;
+
+  + .omni-pagination__controls {
+    margin-inline-start: 0;
+  }
+}
+
+.omni-pagination__size-select {
+  min-width: 68px;
+}
+
 .omni-pagination__controls {
   display: inline-flex;
   flex-wrap: wrap;

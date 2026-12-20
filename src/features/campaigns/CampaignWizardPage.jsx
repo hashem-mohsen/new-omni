@@ -6,6 +6,7 @@
 //   /campaigns/:id/edit?step=review   "View" from the list
 // Layout: <TopBar /> (with the <Stepper />) · card: step content | side card · sticky footer.
 // The side card changes per step: summary → summary → coverage → ready.
+// Leaving with unsaved changes asks first (useUnsavedChanges).
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -21,6 +22,8 @@ import CampaignSummary from './components/wizard/CampaignSummary'
 import CoverageCard from './components/wizard/CoverageCard'
 import ReadyCard from './components/wizard/ReadyCard'
 import ActionBar from '@/shared/components/ActionBar/ActionBar'
+import UnsavedChangesDialog from '@/shared/components/UnsavedChangesDialog/UnsavedChangesDialog'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import { useCampaigns } from './campaignsStore'
 import { CAMPAIGN_TYPES } from './campaigns.mock'
 import {
@@ -55,6 +58,7 @@ function CampaignWizard({ initial, initialStep, isEdit }) {
   const [agentTab, setAgentTab] = useState('suggested')
 
   const update = (changes) => setCampaign((current) => ({ ...current, ...changes }))
+  const guard = useUnsavedChanges(JSON.stringify(campaign) !== JSON.stringify(initial))
   const stepId = STEPS[step]
   const pageTitle = t(isEdit ? 'campaigns.wizard.editTitle' : 'campaigns.wizard.title')
   const uncovered = uncoveredAccounts(campaign.accountIds, campaign.agentIds)
@@ -91,7 +95,7 @@ function CampaignWizard({ initial, initialStep, isEdit }) {
       endDate: campaign.endDate || null,
       draft: asDraft,
     })
-    navigate('/campaigns')
+    guard.allow(() => navigate('/campaigns'))
   }
 
   // ---------- footer text per step ----------
@@ -209,6 +213,8 @@ function CampaignWizard({ initial, initialStep, isEdit }) {
           </Button>
         )}
       </ActionBar>
+
+      {guard.blocked && <UnsavedChangesDialog onStay={guard.stay} onDiscard={guard.leave} />}
     </div>
   )
 }

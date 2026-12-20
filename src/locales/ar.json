@@ -7,12 +7,19 @@
     "pagination": {
       "previous": "السابق",
       "next": "التالي",
-      "page": "صفحة {{page}}"
+      "page": "صفحة {{page}}",
+      "rowsPerPage": "عدد الصفوف"
     },
     "showPassword": "إظهار كلمة المرور",
     "hidePassword": "إخفاء كلمة المرور",
     "country": "الدولة",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "unsaved": {
+      "title": "تجاهل التغييرات؟",
+      "text": "لم يتم حفظ تغييراتك.",
+      "stay": "متابعة التعديل",
+      "discard": "تجاهل"
+    }
   },
   "sidebar": {
     "navigation": "القائمة الرئيسية",
@@ -56,7 +63,10 @@
       "companies": "الشركات",
       "billing": "الفوترة",
       "flowTemplates": "قوالب التدفقات",
-      "website": "الموقع"
+      "website": "الموقع",
+      "plans": "الباقات",
+      "orders": "الطلبات",
+      "paymentGateways": "بوابات الدفع"
     },
     "account": {
       "profile": "ملفي الشخصي",
@@ -4046,6 +4056,215 @@
       "deleted": {
         "title": "تم حذف الشركة",
         "text": "تمت إزالة {{name}}."
+      }
+    },
+    "plans": {
+      "title": "الباقات",
+      "subtitle": "باقات الاشتراك التي يمكن للشركات شراؤها.",
+      "new": "باقة جديدة",
+      "paid": "مدفوعة",
+      "trial": "تجريبية",
+      "edit": "تعديل الباقة",
+      "actions": "إجراءات أخرى لـ {{name}}",
+      "notIncluded": "غير متاحة",
+      "forDays_zero": "لمدة {{count}} يوم",
+      "forDays_one": "لمدة يوم واحد",
+      "forDays_two": "لمدة يومين",
+      "forDays_few": "لمدة {{count}} أيام",
+      "forDays_many": "لمدة {{count}} يومًا",
+      "forDays_other": "لمدة {{count}} يوم",
+      "loading": "جارٍ تحميل الباقات…",
+      "loadError": "تعذّر تحميل الباقات",
+      "refreshError": "تعذّر تحديث الباقات. يتم عرض آخر قائمة تم تحميلها.",
+      "empty": {
+        "title": "لا توجد باقات بعد",
+        "text": "أنشئ باقة لتتمكن الشركات من الاشتراك من موقعك."
+      },
+      "sections": {
+        "core": "الأساسية",
+        "qr": "إضافة QR",
+        "instagram": "إضافة إنستجرام",
+        "telegram": "إضافة تيليجرام"
+      },
+      "features": {
+        "contactLimit": "حد جهات الاتصال",
+        "chatTags": "وسوم المحادثات",
+        "chatNotes": "ملاحظات المحادثات",
+        "chatbot": "روبوت واتساب",
+        "cloudApi": "Cloud API",
+        "waForms": "نماذج واتساب",
+        "qrAddon": "إضافة QR",
+        "qrAccounts": "حسابات QR",
+        "qrApi": "الوصول إلى QR API",
+        "waWarmer": "WhatsApp warmer",
+        "instagramInbox": "صندوق وارد إنستجرام",
+        "telegramInbox": "صندوق وارد تيليجرام"
+      },
+      "delete": {
+        "action": "حذف الباقة",
+        "title": "حذف باقة {{name}}؟",
+        "text": "سيتم حذفها من موقعك ولا يمكن استعادتها.",
+        "confirm": "حذف الباقة"
+      },
+      "deleted": {
+        "title": "تم حذف الباقة",
+        "text": "تم حذف {{name}} من موقعك."
+      },
+      "saved": {
+        "title": "تم حفظ الباقة",
+        "text": "{{name}} متاحة الآن على موقعك."
+      },
+      "discard": {
+        "text": "لم يتم حفظ التغييرات على {{name}}.",
+        "textNew": "لم يتم حفظ هذه الباقة."
+      },
+      "form": {
+        "newTitle": "باقة جديدة",
+        "editTitle": "تعديل الباقة",
+        "back": "العودة إلى الباقات",
+        "create": "إنشاء الباقة",
+        "save": "حفظ التغييرات",
+        "details": "تفاصيل الباقة",
+        "name": "اسم الباقة",
+        "namePlaceholder": "مثال: Premium",
+        "description": "الوصف",
+        "descriptionPlaceholder": "سطر قصير يظهر تحت اسم الباقة",
+        "type": "نوع الباقة",
+        "priceDuration": "السعر والمدة",
+        "duration": "المدة",
+        "price": "السعر",
+        "originalPrice": "السعر الأصلي",
+        "optional": "اختياري",
+        "originalHint": "يظهر مشطوبًا.",
+        "durationLabel": "المدة",
+        "currency": "ر.س",
+        "days": "يوم",
+        "features": "المزايا",
+        "contactLimitHint": "الحد الأقصى لجهات الاتصال لكل شركة",
+        "limitPlaceholder": "مثال: 1,000",
+        "addons": "الإضافات",
+        "addonsHint": "قنوات وأدوات إضافية ضمن هذه الباقة",
+        "qrHint": "ربط واتساب بمسح رمز QR",
+        "instagramHint": "إضافة إنستجرام",
+        "telegramHint": "إضافة تيليجرام",
+        "preview": "معاينة",
+        "previewNote": "هكذا ستظهر الباقة في صفحة الأسعار."
+      },
+      "errors": {
+        "summary_zero": "لا توجد حقول تحتاج إلى مراجعة",
+        "summary_one": "حقل واحد يحتاج إلى مراجعة",
+        "summary_two": "حقلان يحتاجان إلى مراجعة",
+        "summary_few": "{{count}} حقول تحتاج إلى مراجعة",
+        "summary_many": "{{count}} حقلًا تحتاج إلى مراجعة",
+        "summary_other": "{{count}} حقل تحتاج إلى مراجعة",
+        "fixToCreate": "صحّحها لإنشاء الباقة.",
+        "fixToSave": "صحّحها لحفظ الباقة.",
+        "createFailed": "تعذّر إنشاء الباقة",
+        "saveFailed": "تعذّر حفظ الباقة",
+        "titleRequired": "اسم الباقة مطلوب.",
+        "priceRequired": "أدخل السعر (0 للمجاني).",
+        "priceStrikeHigher": "أدخل سعرًا أصليًا أعلى من السعر، أو اتركه فارغًا.",
+        "durationRequired": "أدخل المدة بالأيام.",
+        "contactLimitRequired": "حدّد حد جهات الاتصال أو أوقفه.",
+        "qrAccountsRequired": "حدّد عدد حسابات QR أو أوقفه."
+      }
+    },
+    "orders": {
+      "title": "الطلبات",
+      "subtitle": "مشتريات الباقات التي تمت من خلال موقعك.",
+      "export": "تصدير",
+      "search": "ابحث باسم الشركة أو رقم الطلب",
+      "loading": "جارٍ تحميل الطلبات…",
+      "loadError": "تعذّر تحميل الطلبات",
+      "refreshError": "تعذّر تحديث الطلبات. يتم عرض آخر قائمة تم تحميلها.",
+      "pages": "صفحات الطلبات",
+      "showing": "عرض {{from}}–{{to}} من {{count}} طلب",
+      "deletedCompany": "شركة محذوفة",
+      "copied": "تم نسخ {{code}}",
+      "copyFailed": "تعذّر نسخ رقم الطلب",
+      "empty": {
+        "title": "لا توجد طلبات بعد",
+        "text": "تظهر الطلبات هنا عندما تشتري الشركات باقة."
+      },
+      "noResults": {
+        "title": "لا توجد طلبات تطابق “{{query}}”",
+        "titleFilters": "لا توجد طلبات تطابق هذه الفلاتر",
+        "text": "جرّب بحثًا آخر أو غيّر الفلاتر.",
+        "clear": "مسح الفلاتر"
+      },
+      "columns": {
+        "company": "الشركة",
+        "plan": "الباقة",
+        "amount": "المبلغ",
+        "method": "طريقة الدفع",
+        "status": "الحالة",
+        "date": "التاريخ",
+        "actions": "الإجراءات"
+      },
+      "status": {
+        "paid": "مدفوع"
+      },
+      "methods": {
+        "stripe": "Stripe",
+        "mercadopago": "MercadoPago",
+        "paypal": "PayPal",
+        "razorpay": "Razorpay",
+        "paystack": "Paystack",
+        "offline": "دفع يدوي"
+      },
+      "actions": {
+        "view": "عرض",
+        "details": "عرض التفاصيل",
+        "copy": "نسخ رقم الطلب",
+        "delete": "حذف الطلب",
+        "more": "إجراءات أخرى لـ {{code}}"
+      },
+      "filters": {
+        "button": "الفلاتر",
+        "method": "طريقة الدفع",
+        "date": "التاريخ",
+        "reset": "إعادة تعيين",
+        "apply": "تطبيق",
+        "ranges": {
+          "all": "كل الأوقات",
+          "7": "آخر 7 أيام",
+          "30": "آخر 30 يومًا",
+          "90": "آخر 90 يومًا"
+        }
+      },
+      "details": {
+        "title": "الطلب {{code}}",
+        "amount": "المبلغ",
+        "orderId": "رقم الطلب",
+        "company": "الشركة",
+        "plan": "الباقة",
+        "method": "طريقة الدفع",
+        "date": "التاريخ",
+        "planDays_zero": "{{plan}} · {{count}} يوم",
+        "planDays_one": "{{plan}} · يوم واحد",
+        "planDays_two": "{{plan}} · يومان",
+        "planDays_few": "{{plan}} · {{count}} أيام",
+        "planDays_many": "{{plan}} · {{count}} يومًا",
+        "planDays_other": "{{plan}} · {{count}} يوم",
+        "dateTime": "{{date}}، {{time}}"
+      },
+      "delete": {
+        "title": "حذف الطلب {{code}}؟",
+        "text": "سيتم حذف السجل من الطلبات. لن تتغير باقة الشركة."
+      },
+      "deleted": {
+        "title": "تم حذف الطلب",
+        "text": "تم حذف {{code}} من الطلبات."
+      },
+      "csv": {
+        "order": "رقم الطلب",
+        "company": "الشركة",
+        "email": "البريد الإلكتروني",
+        "plan": "الباقة",
+        "amount": "المبلغ (ر.س)",
+        "method": "طريقة الدفع",
+        "status": "الحالة",
+        "date": "التاريخ"
       }
     }
   }

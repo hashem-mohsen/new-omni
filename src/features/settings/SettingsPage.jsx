@@ -5,7 +5,8 @@
 //   nav card (240 wide) · section card
 // General / Notifications are saved as a whole: header "Save changes" (disabled
 // until something changes) + the "You have unsaved changes" bar (S-03).
-// Leaving one of them with unsaved changes asks first.
+// Leaving one of them with unsaved changes (another section, the sidebar,
+// browser back…) asks first (useUnsavedChanges); Discard drops the draft.
 // Labels / roles / subscription data are loaded here so the header buttons
 // can open their dialogs.
 // =============================================================
@@ -18,6 +19,7 @@ import ConfirmDialog from '@/shared/components/ConfirmDialog/ConfirmDialog'
 import EmptyState from '@/shared/components/EmptyState/EmptyState'
 import { useToast } from '@/shared/components/Toast/toastStore'
 import { useApiData } from '@/shared/hooks/useApiData'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import GeneralSection from './components/GeneralSection'
 import LabelsSection from './components/LabelsSection'
 import LabelDialog from './components/LabelDialog'
@@ -48,31 +50,30 @@ function SettingsPage() {
   const [attempted, setAttempted] = useState(false)
   // { type: 'label', label? } | { type: 'role' } | { type: 'sales', topic }
   const [dialog, setDialog] = useState(null)
-  const [pendingSection, setPendingSection] = useState(null)
   // Label row that was just added (soft background until the next action)
   const [newLabelId, setNewLabelId] = useState(null)
 
+  const form = section === 'general' ? general : section === 'notifications' ? notifications : null
+  const guard = useUnsavedChanges(Boolean(form?.dirty) && !form.saving)
+
   if (!SECTIONS.includes(section)) return <Navigate to="/settings/general" replace />
 
-  const form = section === 'general' ? general : section === 'notifications' ? notifications : null
   const generalErrors = attempted ? validateWorkspace(general.value ?? { name: '', url: '' }) : {}
 
   const go = (next) => {
     if (next === section) return
-    if (form?.dirty) {
-      setPendingSection(next)
-      return
+    if (!form?.dirty) {
+      setAttempted(false)
+      setNewLabelId(null)
     }
-    setAttempted(false)
-    setNewLabelId(null)
     navigate(`/settings/${next}`)
   }
 
   const discardAndGo = () => {
-    form.discard()
+    form?.discard()
     setAttempted(false)
-    navigate(`/settings/${pendingSection}`)
-    setPendingSection(null)
+    setNewLabelId(null)
+    guard.leave()
   }
 
   const discard = () => {
@@ -197,14 +198,14 @@ function SettingsPage() {
 
       {form?.dirty && <UnsavedBar saving={form.saving} onDiscard={discard} onSave={save} />}
 
-      {pendingSection && (
+      {guard.blocked && (
         <ConfirmDialog
           tone="warning"
           title={t('settings.leave.title')}
           description={t('settings.leave.text')}
           confirmLabel={t('settings.leave.confirm')}
           onConfirm={discardAndGo}
-          onClose={() => setPendingSection(null)}
+          onClose={guard.stay}
         />
       )}
       {dialog?.type === 'label' && (

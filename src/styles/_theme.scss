@@ -51,6 +51,9 @@
   // Admin sidebar (Figma "OMNI Admin Sidebar" – features/admin/Admin.scss)
   --omni-sidebar-admin-subtitle: #{$omni-slate-blue-450}; // "Platform control"
   --omni-sidebar-admin-logo-fg: #{$omni-navy-800}; // navy "O" on the gold square
+  --omni-plan-soft-bg: #{$omni-navy-50}; // admin plans: price box, QR options
+  --omni-plan-tag-bg: #{$omni-navy-100}; // admin plans: Paid tag, limit badges
+  --omni-plan-tag-fg: #{$omni-navy-800};
   --omni-avatar-bg: #{$omni-l-indigo-100};
   --omni-avatar-fg: #{$omni-l-indigo-800};
 
@@ -339,6 +342,10 @@
   --omni-qr-ink: #{$omni-wa-frame-from};
   // TikTok tile on dark cards needs a lighter navy to stay visible
   --omni-platform-tile-tiktok: #{$omni-slate-700};
+  // Admin plans: price box / QR options, Paid tag / limit badges
+  --omni-plan-soft-bg: rgba(255, 255, 255, 0.05);
+  --omni-plan-tag-bg: rgba(255, 255, 255, 0.1);
+  --omni-plan-tag-fg: var(--omni-text-strong);
 
   @each $tone in green, blue, pink, indigo, amber, red {
     --omni-tone-#{$tone}-bg: color-mix(

@@ -10,7 +10,8 @@
 // (C-10); step menu Move up / Move down / Duplicate / Delete (C-11); "save as"
 // lists the Call settings fields (C-12); activation needs a number and every
 // step complete, errors as in Figma "validation error" (C-13); a new flow starts
-// as a draft with Greeting + End (C-14); leaving doesn't ask to save (C-15).
+// as a draft with Greeting + End (C-14); leaving with unsaved changes asks first
+// (useUnsavedChanges – replaces C-15, decision 2026-12-19).
 // "Save draft" saves without checks and keeps / makes the flow a draft.
 // New flows get a name field above the number (no Figma spec – flagged).
 // =============================================================
@@ -26,7 +27,9 @@ import Notice from '@/shared/components/Notice/Notice'
 import Switch from '@/shared/components/Switch/Switch'
 import EmptyState from '@/shared/components/EmptyState/EmptyState'
 import FormField, { TextArea, TextInput } from '@/shared/components/FormField/FormField'
+import UnsavedChangesDialog from '@/shared/components/UnsavedChangesDialog/UnsavedChangesDialog'
 import { useToast } from '@/shared/components/Toast/toastStore'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import { formatPhone } from '@/features/contacts/contacts.utils'
 import { CallsLoading } from './components/CallsParts'
 import { useCallsStore } from './callsStore'
@@ -71,7 +74,7 @@ function Editor({ flow, isNew }) {
   const calls = useCallsStore()
   const { numbers, settings } = calls
 
-  const [draft, setDraft] = useState(
+  const [initial] = useState(
     () =>
       flow ?? {
         name: '',
@@ -81,10 +84,12 @@ function Editor({ flow, isNew }) {
         steps: [newStep('say', { title: t('calls.editor.greeting'), text: settings?.greeting ?? '' }), newStep('end', { text: t('calls.editor.goodbye') })],
       },
   )
+  const [draft, setDraft] = useState(initial)
   const [selected, setSelected] = useState(() => Math.min(1, (flow?.steps.length ?? 2) - 1))
   const [attempted, setAttempted] = useState(params.get('activate') === '1')
   const [saving, setSaving] = useState(false)
 
+  const guard = useUnsavedChanges(JSON.stringify(draft) !== JSON.stringify(initial) && !saving)
   const issues = flowIssues(draft)
   const count = issueCount(issues)
   const stepIssue = (index) => (attempted ? issues.steps.find((issue) => issue.index === index) : null)
@@ -157,7 +162,7 @@ function Editor({ flow, isNew }) {
       const steps = draft.steps.map((item) => (item.type === 'ask' ? { ...item, title: labelOf(item.field) } : item))
       const saved = await calls.saveFlow({ ...draft, steps, name: draft.name.trim() || t('calls.editor.untitled'), status })
       toast(t(activating ? (flow?.status === 'active' ? 'calls.editor.saved' : 'calls.editor.activated') : 'calls.editor.savedDraft', { name: saved.name }))
-      navigate('/calls/flows')
+      guard.allow(() => navigate('/calls/flows'))
     } finally {
       setSaving(false)
     }
@@ -330,6 +335,8 @@ function Editor({ flow, isNew }) {
           )}
         </aside>
       </div>
+
+      {guard.blocked && <UnsavedChangesDialog onStay={guard.stay} onDiscard={guard.leave} />}
     </>
   )
 }

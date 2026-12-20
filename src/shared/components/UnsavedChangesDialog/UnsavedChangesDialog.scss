@@ -1,0 +1,17 @@
+// Figma "Discard changes": amber "!" circle, text under the title, no body
+.omni-unsaved {
+  .omni-modal__badge {
+    border-color: transparent;
+    border-radius: 50%;
+    background: var(--omni-tone-amber-bg);
+    color: var(--omni-tone-amber-fg);
+  }
+
+  .omni-modal__body:empty {
+    display: none;
+  }
+
+  .omni-modal__footer {
+    padding-top: 16px;
+  }
+}

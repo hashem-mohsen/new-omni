@@ -1,8 +1,8 @@
 // =============================================================
 // Admin sidebar menu (same shape as layout/Sidebar/sidebarMenu.js)
 //   id → "sidebar.nav.<id>",  section title → "sidebar.sections.<title>"
-// Overview and Companies have pages; the others only highlight and have no
-// sub-items until their screens are designed (GAP-010).
+// Overview, Companies and Billing › Plans / Orders have pages; the others only
+// highlight until their screens are designed (GAP-010, GAP-P14).
 // =============================================================
 import { ADMIN_ROUTES } from './admin.routes'
 
@@ -18,7 +18,11 @@ export const ADMIN_MENU = [
     id: 'billingChannels',
     title: 'billingChannels',
     items: [
-      { id: 'billing', icon: 'credit-card' },
+      {
+        id: 'billing',
+        icon: 'credit-card',
+        children: [{ id: 'plans', path: ADMIN_ROUTES.plans }, { id: 'orders', path: ADMIN_ROUTES.orders }, { id: 'paymentGateways' }],
+      },
       { id: 'channels', icon: 'channels' },
       { id: 'flowTemplates', icon: 'automation' },
     ],

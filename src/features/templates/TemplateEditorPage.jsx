@@ -11,7 +11,8 @@
 // Errors as in Figma "validation error": shown after the first Submit, and
 // Submit stays disabled until they are fixed (project rule). Save draft only
 // needs a valid name (M-13). Submit → Pending, back to the list with a toast
-// and the row highlighted (M-08, S-07).
+// and the row highlighted (M-08, S-07). Leaving with unsaved changes asks
+// first (useUnsavedChanges).
 // =============================================================
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -23,7 +24,9 @@ import Pill from '@/shared/components/Pill/Pill'
 import EmptyState from '@/shared/components/EmptyState/EmptyState'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
 import FormField, { FieldLabel, TextInput } from '@/shared/components/FormField/FormField'
+import UnsavedChangesDialog from '@/shared/components/UnsavedChangesDialog/UnsavedChangesDialog'
 import { useToast } from '@/shared/components/Toast/toastStore'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import { ListLoading } from './components/ListParts'
 import BodyEditor from './components/BodyEditor'
 import TemplatePhone from './components/TemplatePhone'
@@ -81,13 +84,15 @@ function Editor({ template, source }) {
   const fileRef = useRef(null)
   const isNew = !template
 
-  const [draft, setDraft] = useState(() => template ?? (source ? copyTemplate(source) : emptyTemplate(store.accounts[0]?.id)))
+  const [initial] = useState(() => template ?? (source ? copyTemplate(source) : emptyTemplate(store.accounts[0]?.id)))
+  const [draft, setDraft] = useState(initial)
   const [attempt, setAttempt] = useState(null) // null | 'draft' | 'submit'
   const [saving, setSaving] = useState(null)
 
   const errors = attempt ? templateErrors(draft, { draft: attempt === 'draft' }) : {}
   const blocked = attempt === 'submit' && hasErrors(errors)
   const variables = variablesOf(draft.body)
+  const guard = useUnsavedChanges(JSON.stringify(draft) !== JSON.stringify(initial) && !saving)
 
   const set = (changes) => setDraft((current) => ({ ...current, ...changes }))
   const setHeader = (changes) => setDraft((current) => ({ ...current, header: { ...current.header, ...changes } }))
@@ -110,7 +115,7 @@ function Editor({ template, source }) {
       } else {
         toast(t('templates.editor.submittedTitle'), { tone: 'dark', description: t('templates.editor.submittedText', { name: saved.name }) })
       }
-      navigate('/campaigns/templates')
+      guard.allow(() => navigate('/campaigns/templates'))
     } finally {
       setSaving(null)
     }
@@ -328,6 +333,8 @@ function Editor({ template, source }) {
           <TemplatePhone template={draft} />
         </aside>
       </div>
+
+      {guard.blocked && <UnsavedChangesDialog onStay={guard.stay} onDiscard={guard.leave} />}
     </div>
   )
 }

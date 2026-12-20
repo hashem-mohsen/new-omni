@@ -11,7 +11,8 @@
 // Errors as in Figma "validation error" after the first Save & sync, which
 // stays disabled until they're fixed (W-04). Save draft only needs a name.
 // Saving an edited synced form makes it Not synced (W-06). Save & sync →
-// back to the list and "Syncing with Meta" starts (W-07).
+// back to the list and "Syncing with Meta" starts (W-07). Leaving with unsaved
+// changes asks first (useUnsavedChanges).
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -25,7 +26,9 @@ import Icon from '@/shared/components/Icon/Icon'
 import EmptyState from '@/shared/components/EmptyState/EmptyState'
 import PlatformMark from '@/shared/components/PlatformMark/PlatformMark'
 import FormField, { FieldError, FieldLabel, TextInput } from '@/shared/components/FormField/FormField'
+import UnsavedChangesDialog from '@/shared/components/UnsavedChangesDialog/UnsavedChangesDialog'
 import { useToast } from '@/shared/components/Toast/toastStore'
+import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
 import { ListLoading } from '@/features/templates/components/ListParts'
 import { templatesBreadcrumb } from '@/features/templates/templates.utils'
 import FieldCard from './components/FieldCard'
@@ -67,7 +70,8 @@ function Builder({ form }) {
   const store = useFormsStore()
   const isNew = !form
 
-  const [draft, setDraft] = useState(() => form ?? emptyForm(store.accounts[0]?.id, t('forms.builder.submitDefault')))
+  const [initial] = useState(() => form ?? emptyForm(store.accounts[0]?.id, t('forms.builder.submitDefault')))
+  const [draft, setDraft] = useState(initial)
   const [openId, setOpenId] = useState(null)
   const [attempt, setAttempt] = useState(null) // null | 'draft' | 'sync'
   const [saving, setSaving] = useState(null)
@@ -76,6 +80,7 @@ function Builder({ form }) {
   const errors = attempt ? formErrors(draft, { draft: attempt === 'draft' }) : {}
   const blocked = attempt === 'sync' && hasErrors(errors)
   const status = isNew ? 'draft' : draft.status
+  const guard = useUnsavedChanges(JSON.stringify(draft) !== JSON.stringify(initial) && !saving)
 
   const set = (changes) => setDraft((current) => ({ ...current, ...changes }))
   const setFields = (update) => setDraft((current) => ({ ...current, fields: update(current.fields) }))
@@ -111,7 +116,7 @@ function Builder({ form }) {
     setSaving(mode)
     try {
       const saved = await store.saveForm({ ...draft, name: draft.name.trim(), submitLabel: draft.submitLabel.trim(), status: 'notSynced' })
-      navigate('/campaigns/forms')
+      guard.allow(() => navigate('/campaigns/forms'))
       if (mode === 'sync') store.startSync(saved)
       else toast(t('forms.builder.draftSaved', { name: saved.name }))
     } finally {
@@ -264,6 +269,8 @@ function Builder({ form }) {
           <p className="omni-form-builder__note">{t('forms.preview.note')}</p>
         </aside>
       </div>
+
+      {guard.blocked && <UnsavedChangesDialog onStay={guard.stay} onDiscard={guard.leave} />}
     </div>
   )
 }

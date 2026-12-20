@@ -6,7 +6,10 @@
 //   getAdmin({ token })          → { uid, email, role } | null (signed out)
 //   getOverview()                → the Overview page data (see below)
 //   getCompanies() · updateCompanyPlan · updateCompany · deleteCompany ·
-//   loginAsCompany               → the Companies page (bottom of the file)
+//   loginAsCompany               → the Companies page
+//   getPlans() · createPlan · updatePlan · deletePlan
+//                                → Billing › Plans
+//   getOrders() · deleteOrder    → Billing › Orders (bottom of the file)
 // Every call sends the ADMIN token ('' = none – never the user's token,
 // see apiClient); a 401 (or `logout: true`) on a signed-in call signs the
 // admin out.
@@ -152,4 +155,82 @@ export async function loginAsCompany({ uid }) {
   const body = await adminCall((options) => api.post('/api/admin/auto_login', { uid }, options))
   if (!body?.token) throw new ApiError(body?.msg ?? 'Could not log in as this company', { status: 422 })
   return body.token
+}
+
+// ---------- Plans (Billing › Plans) ----------
+// Plans come back as the backend stores them (flags as 1/0, some numbers as
+// strings) – plans.utils.js turns them into the form / card shape and back.
+
+// A failed write may come back as HTTP 200 + { success: false, msg }
+function ensureSuccess(body, fallback) {
+  if (body?.success === false) throw new ApiError(body.msg ?? fallback, { status: 422 })
+  return body
+}
+
+export async function getPlans(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_plans', null, { ...options, signal }))
+  return body.data ?? []
+}
+
+export async function createPlan(payload) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/add_plan', payload, options)), 'Could not create the plan')
+}
+
+// payload = the whole plan + its `id`
+export async function updatePlan(payload) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/update_plan_data', payload, options)), 'Could not save the plan')
+}
+
+export async function deletePlan({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/del_plan', { id }, options)), 'Could not delete the plan')
+}
+
+// ---------- Orders (Billing › Orders) ----------
+// get_orders has no company details (name / email come back null) and no
+// status: the company is looked up in get_users by `uid` (GAP-O01) and every
+// order counts as paid until the backend sends a status (GAP-O02).
+// `data` holds the bought plan as a JSON string for offline orders; for
+// gateway payments it is only the payment token – then the plan is unknown
+// (GAP-O03).
+
+function orderPlan(raw) {
+  if (!raw || typeof raw !== 'string' || !raw.trim().startsWith('{')) return null
+  try {
+    const plan = JSON.parse(raw)?.plan
+    return plan ? { id: plan.id, title: plan.title ?? '', days: Number(plan.plan_duration_in_days) || null } : null
+  } catch {
+    return null
+  }
+}
+
+function toOrder(order, companies) {
+  const user = companies.get(order.uid)
+  const name = (user?.name ?? order.name ?? '').trim()
+  return {
+    id: order.id,
+    code: `ORD-${order.id}`,
+    uid: order.uid,
+    company: name ? { name, email: user?.email ?? order.email ?? '' } : null,
+    plan: orderPlan(order.data),
+    amount: Number(order.amount) || 0,
+    method: (order.payment_mode ?? '').toLowerCase(),
+    status: 'paid',
+    createdAt: order.orderCreatedAt ?? null,
+  }
+}
+
+// → orders, newest first (GAP-O09)
+export async function getOrders(_params, { signal } = {}) {
+  const [orders, users] = await Promise.all([
+    adminCall((options) => api.get('/api/admin/get_orders', null, { ...options, signal })),
+    adminCall((options) => api.get('/api/admin/get_users', null, { ...options, signal })),
+  ])
+  const companies = new Map((users.data ?? []).map((user) => [user.uid, user]))
+  return (orders.data ?? [])
+    .map((order) => toOrder(order, companies))
+    .sort((a, b) => new Date(b.createdAt ?? 0) - new Date(a.createdAt ?? 0) || b.id - a.id)
+}
+
+export async function deleteOrder({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/del_order', { id }, options)), 'Could not delete the order')
 }

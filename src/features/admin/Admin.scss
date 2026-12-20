@@ -733,3 +733,568 @@
   font-size: 13px;
   line-height: 20px;
 }
+
+// ---------- Plans (Figma "Plans — Default") ----------
+// Cards: 3 a row (gap 16) → 2 → 1; radius 16, border 1px, padding 24, gap 20
+.omni-admin-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-admin-plans__empty {
+  min-height: 254px;
+}
+
+.omni-admin-card.omni-admin-plan {
+  gap: 20px;
+}
+
+.omni-admin-plan__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.omni-admin-plan__title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &.is-placeholder {
+    color: var(--omni-text-subtle);
+  }
+}
+
+.omni-admin-plan__menu {
+  margin-inline-start: auto;
+}
+
+.omni-admin-plan__description {
+  color: var(--omni-text-muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+// Tag (Figma "Tag / Trial", "Tag / Paid"): radius 6, padding 2 8
+.omni-admin-plan-tag {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--omni-plan-tag-bg);
+  color: var(--omni-plan-tag-fg);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+
+  &--trial {
+    background: var(--omni-label-amber-bg);
+    color: var(--omni-label-amber-fg);
+  }
+}
+
+// Price box: navy/50, radius 12, padding 16, gap 4
+.omni-admin-plan-price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--omni-plan-soft-bg);
+}
+
+.omni-admin-plan-price__row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.omni-admin-plan-price__value {
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-admin-plan-price__strike {
+  color: var(--omni-text-subtle);
+  font-size: 13px;
+}
+
+.omni-admin-plan-price__days {
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.omni-admin-plan__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.omni-admin-plan__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.omni-admin-plan__section-title {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.omni-admin-plan__features {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+// ✓ on (navy) / 🔒 off (greyed); limit badge on the end (navy/100, radius 6, padding 2 8)
+.omni-admin-plan-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  line-height: 18px;
+
+  &.is-off {
+    color: var(--omni-text-subtle);
+  }
+}
+
+.omni-admin-plan-feature__icon {
+  flex-shrink: 0;
+  width: 16px;
+}
+
+.omni-admin-plan-feature__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.omni-admin-plan-feature__count {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--omni-plan-tag-bg);
+  color: var(--omni-plan-tag-fg);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+// Edit plan: 40px, full width, pinned to the card bottom
+.omni-admin-plan__edit {
+  width: 100%;
+  margin-top: auto;
+}
+
+.omni-admin-plan__bone-price {
+  height: 92px;
+  border-radius: 12px;
+}
+
+.omni-admin-plan-dialog .omni-modal__body:empty {
+  display: none;
+}
+
+// ---------- Plan editor (Figma "Plans · New plan", "Plans · Edit plan") ----------
+// [←] title in the header card (34px icon button, radius 8)
+.omni-admin-plan-editor__topbar .omni-topbar__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.omni-admin-plan-editor__back {
+  flex-shrink: 0;
+  color: var(--omni-text-muted);
+}
+
+// Form (fill) + preview (340), gap 20; one column under 1200px
+.omni-admin-plan-editor__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-admin-plan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .omni-field__hint {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+.omni-admin-plan-form__title {
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.omni-admin-plan-form__subtitle {
+  margin-top: 2px;
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.omni-admin-plan-form__description {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.omni-admin-plan-form__type {
+  align-self: flex-start;
+}
+
+// Price · Original price · Duration (3 columns, gap 16); Trial = duration only
+.omni-admin-plan-form__prices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Feature rows: label (+ hint) · [limit] · switch, divided by lines
+.omni-admin-plan-form__rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.omni-admin-plan-form__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--omni-border);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.omni-admin-plan-form__row-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+}
+
+.omni-admin-plan-form__row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.omni-admin-plan-form__row-label {
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.omni-admin-plan-form__row-hint {
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.omni-admin-plan-form__limit {
+  flex-shrink: 0;
+  width: 120px;
+
+  .has-error & {
+    border-color: var(--omni-negative);
+  }
+}
+
+// QR options box: navy/50, radius 12, padding 4 16
+.omni-admin-plan-form__options {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 16px;
+  border-bottom: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-plan-soft-bg);
+
+  .omni-admin-plan-form__row {
+    padding: 12px 0;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  + .omni-admin-plan-form__row {
+    padding-top: 12px;
+  }
+}
+
+// The QR add-on row sits on top of its options box
+.omni-admin-plan-form__row:has(+ .omni-admin-plan-form__options) {
+  padding-bottom: 12px;
+  border-bottom: 0;
+}
+
+// Preview (340, sticky): label · card (padding 24, gap 16) · note
+.omni-admin-plan-preview {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  @media (max-width: 1199.98px) {
+    position: static;
+  }
+}
+
+.omni-admin-plan-preview__label {
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.omni-admin-plan-preview__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--omni-border);
+  border-radius: 16px;
+  background: var(--omni-surface);
+}
+
+.omni-admin-plan-preview__note {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+// ---------- Orders (Figma "Orders — Default") ----------
+// No status tabs yet (GAP-O02): search + Filters sit on the end side
+.omni-admin-orders__toolbar {
+  justify-content: flex-end;
+}
+
+.omni-admin-order__unknown {
+  color: var(--omni-text-subtle);
+  font-style: italic;
+}
+
+.omni-admin-order__amount {
+  color: var(--omni-text-strong);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-admin-order__date {
+  color: var(--omni-text-strong);
+}
+
+.omni-admin-order__method {
+  white-space: nowrap;
+}
+
+// Filters button + panel (Figma "Orders — Filters open"): 220 wide, radius 12
+.omni-admin-filters {
+  position: relative;
+}
+
+.omni-admin-filters__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--omni-border);
+  border-radius: 8px;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.is-active,
+  &:hover {
+    border-color: var(--omni-text-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-admin-filters__count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--omni-primary);
+  color: var(--omni-primary-fg);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.omni-admin-filters__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 220px;
+  padding: 12px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface-solid);
+  box-shadow: var(--omni-overlay-shadow);
+}
+
+.omni-admin-filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.omni-admin-filters__label {
+  margin-bottom: 2px;
+  padding: 0;
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.omni-admin-filters__select {
+  width: 100%;
+}
+
+.omni-admin-filters__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+// Order drawer: amount box + details card
+.omni-admin-order-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--omni-plan-soft-bg);
+}
+
+.omni-admin-order-amount__label {
+  color: var(--omni-text-muted);
+  font-size: 11px;
+}
+
+.omni-admin-order-amount__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.omni-admin-order-amount__value {
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-admin-order-details {
+  margin: 0;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+}
+
+.omni-admin-order-details__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 12px;
+
+  + .omni-admin-order-details__row {
+    border-top: 1px solid var(--omni-border);
+  }
+
+  dt {
+    color: var(--omni-text-muted);
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--omni-text-strong);
+    font-weight: 600;
+    text-align: end;
+  }
+}
+
+.omni-admin-order-drawer__footer {
+  justify-content: space-between;
+}

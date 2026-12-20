@@ -10,9 +10,13 @@
 // only one page – so a table footer can always be a <Pagination />; the
 // controls appear once there are 2+ pages.
 // Pair it with usePagination() (shared/hooks) for client-side paging.
+// Optional "Rows per page [25 ⌄]" before the controls (Figma "Orders"):
+//   pageSize={size} onPageSizeChange={setSize}  (pageSizes default 10/25/50/100)
+// Without onPageSizeChange nothing changes for the other pages.
 // =============================================================
 import { useTranslation } from 'react-i18next'
 import Icon from '@/shared/components/Icon/Icon'
+import Select from '@/shared/components/Select/Select'
 import './Pagination.scss'
 
 // [1, '…', 4, 5, 6, '…', 21] – first, last and a window around the current page
@@ -23,10 +27,12 @@ function pageItems(page, count) {
   return [1, ...(start > 2 ? ['…'] : []), ...Array.from({ length: end - start + 1 }, (_, i) => start + i), ...(end < count - 1 ? ['…'] : []), count]
 }
 
-function Pagination({ page, pageCount, onChange, label, summary, className = '' }) {
+const PAGE_SIZES = [10, 25, 50, 100]
+
+function Pagination({ page, pageCount, onChange, label, summary, pageSize, pageSizes = PAGE_SIZES, onPageSizeChange, className = '' }) {
   const { t } = useTranslation()
   const hasPages = pageCount > 1
-  if (!hasPages && !summary) return null
+  if (!hasPages && !summary && !onPageSizeChange) return null
 
   const go = (target) => onChange(Math.min(pageCount, Math.max(1, target)))
 
@@ -35,6 +41,21 @@ function Pagination({ page, pageCount, onChange, label, summary, className = '' 
       {summary && (
         <span className="omni-pagination__summary" aria-live="polite">
           {summary}
+        </span>
+      )}
+
+      {onPageSizeChange && (
+        <span className="omni-pagination__size">
+          <span aria-hidden="true">{t('common.pagination.rowsPerPage')}</span>
+          <Select
+            label={t('common.pagination.rowsPerPage')}
+            size="sm"
+            align="end"
+            value={pageSize}
+            options={pageSizes.map((size) => ({ value: size, label: String(size) }))}
+            onChange={onPageSizeChange}
+            className="omni-pagination__size-select"
+          />
         </span>
       )}
 

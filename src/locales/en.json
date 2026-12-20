@@ -7,12 +7,19 @@
     "pagination": {
       "previous": "Previous",
       "next": "Next",
-      "page": "Page {{page}}"
+      "page": "Page {{page}}",
+      "rowsPerPage": "Rows per page"
     },
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "country": "Country",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "unsaved": {
+      "title": "Discard your changes?",
+      "text": "Your changes haven’t been saved.",
+      "stay": "Keep editing",
+      "discard": "Discard"
+    }
   },
   "sidebar": {
     "navigation": "Main navigation",
@@ -56,7 +63,10 @@
       "companies": "Companies",
       "billing": "Billing",
       "flowTemplates": "Flow templates",
-      "website": "Website"
+      "website": "Website",
+      "plans": "Plans",
+      "orders": "Orders",
+      "paymentGateways": "Payment gateways"
     },
     "account": {
       "profile": "My profile",
@@ -3732,6 +3742,205 @@
       "deleted": {
         "title": "Company deleted",
         "text": "{{name}} was removed."
+      }
+    },
+    "plans": {
+      "title": "Plans",
+      "subtitle": "Subscription plans companies can buy.",
+      "new": "New plan",
+      "paid": "Paid",
+      "trial": "Trial",
+      "edit": "Edit plan",
+      "actions": "More actions for {{name}}",
+      "notIncluded": "not included",
+      "forDays_one": "for {{count}} day",
+      "forDays_other": "for {{count}} days",
+      "loading": "Loading plans…",
+      "loadError": "Couldn’t load the plans",
+      "refreshError": "Couldn’t refresh the plans. Showing the last loaded list.",
+      "empty": {
+        "title": "No plans yet",
+        "text": "Create a plan so companies can subscribe from your website."
+      },
+      "sections": {
+        "core": "Core",
+        "qr": "QR add-on",
+        "instagram": "Instagram add-on",
+        "telegram": "Telegram add-on"
+      },
+      "features": {
+        "contactLimit": "Contact limit",
+        "chatTags": "Chat tags",
+        "chatNotes": "Chat notes",
+        "chatbot": "WhatsApp chatbot",
+        "cloudApi": "Cloud API",
+        "waForms": "WhatsApp Forms",
+        "qrAddon": "QR add-on",
+        "qrAccounts": "QR accounts",
+        "qrApi": "QR API access",
+        "waWarmer": "WhatsApp warmer",
+        "instagramInbox": "Instagram inbox",
+        "telegramInbox": "Telegram inbox"
+      },
+      "delete": {
+        "action": "Delete plan",
+        "title": "Delete the {{name}} plan?",
+        "text": "It will be removed from your website and can’t be restored.",
+        "confirm": "Delete plan"
+      },
+      "deleted": {
+        "title": "Plan deleted",
+        "text": "{{name}} was removed from your website."
+      },
+      "saved": {
+        "title": "Plan saved",
+        "text": "{{name}} is live on your website."
+      },
+      "discard": {
+        "text": "Changes to {{name}} haven’t been saved.",
+        "textNew": "This plan hasn’t been saved."
+      },
+      "form": {
+        "newTitle": "New plan",
+        "editTitle": "Edit plan",
+        "back": "Back to plans",
+        "create": "Create plan",
+        "save": "Save changes",
+        "details": "Plan details",
+        "name": "Plan name",
+        "namePlaceholder": "e.g. Premium",
+        "description": "Description",
+        "descriptionPlaceholder": "One short line shown under the plan name",
+        "type": "Plan type",
+        "priceDuration": "Price & duration",
+        "duration": "Duration",
+        "price": "Price",
+        "originalPrice": "Original price",
+        "optional": "Optional",
+        "originalHint": "Shown crossed out.",
+        "durationLabel": "Duration",
+        "currency": "SAR",
+        "days": "days",
+        "features": "Features",
+        "contactLimitHint": "Maximum contacts per company",
+        "limitPlaceholder": "e.g. 1,000",
+        "addons": "Add-ons",
+        "addonsHint": "Extra channels and tools included in this plan",
+        "qrHint": "Connect WhatsApp by scanning a QR code",
+        "instagramHint": "Instagram add-on",
+        "telegramHint": "Telegram add-on",
+        "preview": "Preview",
+        "previewNote": "This is how the plan appears on your pricing page."
+      },
+      "errors": {
+        "summary_one": "1 field needs your attention",
+        "summary_other": "{{count}} fields need your attention",
+        "fixToCreate_one": "Fix it to create the plan.",
+        "fixToCreate_other": "Fix them to create the plan.",
+        "fixToSave_one": "Fix it to save the plan.",
+        "fixToSave_other": "Fix them to save the plan.",
+        "createFailed": "Couldn’t create the plan",
+        "saveFailed": "Couldn’t save the plan",
+        "titleRequired": "Plan name is required.",
+        "priceRequired": "Enter a price (0 for free).",
+        "priceStrikeHigher": "Enter an original price higher than the price, or leave it empty.",
+        "durationRequired": "Enter the duration in days.",
+        "contactLimitRequired": "Set a contact limit or turn it off.",
+        "qrAccountsRequired": "Set the number of QR accounts or turn it off."
+      }
+    },
+    "orders": {
+      "title": "Orders",
+      "subtitle": "Plan purchases made through your website.",
+      "export": "Export",
+      "search": "Search company or order ID",
+      "loading": "Loading orders…",
+      "loadError": "Couldn’t load the orders",
+      "refreshError": "Couldn’t refresh the orders. Showing the last loaded list.",
+      "pages": "Order pages",
+      "showing": "Showing {{from}}–{{to}} of {{count}} orders",
+      "deletedCompany": "Deleted company",
+      "copied": "{{code}} copied",
+      "copyFailed": "Couldn’t copy the order ID",
+      "empty": {
+        "title": "No orders yet",
+        "text": "Orders appear here when companies buy a plan."
+      },
+      "noResults": {
+        "title": "No orders match “{{query}}”",
+        "titleFilters": "No orders match these filters",
+        "text": "Try another search or change the filters.",
+        "clear": "Clear filters"
+      },
+      "columns": {
+        "company": "Company",
+        "plan": "Plan",
+        "amount": "Amount",
+        "method": "Payment method",
+        "status": "Status",
+        "date": "Date",
+        "actions": "Actions"
+      },
+      "status": {
+        "paid": "Paid"
+      },
+      "methods": {
+        "stripe": "Stripe",
+        "mercadopago": "MercadoPago",
+        "paypal": "PayPal",
+        "razorpay": "Razorpay",
+        "paystack": "Paystack",
+        "offline": "Offline payment"
+      },
+      "actions": {
+        "view": "View",
+        "details": "View details",
+        "copy": "Copy order ID",
+        "delete": "Delete order",
+        "more": "More actions for {{code}}"
+      },
+      "filters": {
+        "button": "Filters",
+        "method": "Payment method",
+        "date": "Date",
+        "reset": "Reset",
+        "apply": "Apply",
+        "ranges": {
+          "all": "All time",
+          "7": "Last 7 days",
+          "30": "Last 30 days",
+          "90": "Last 90 days"
+        }
+      },
+      "details": {
+        "title": "Order {{code}}",
+        "amount": "Amount",
+        "orderId": "Order ID",
+        "company": "Company",
+        "plan": "Plan",
+        "method": "Payment method",
+        "date": "Date",
+        "planDays_one": "{{plan}} · {{count}} day",
+        "planDays_other": "{{plan}} · {{count}} days",
+        "dateTime": "{{date}}, {{time}}"
+      },
+      "delete": {
+        "title": "Delete order {{code}}?",
+        "text": "The record will be removed from Orders. The company’s plan won’t change."
+      },
+      "deleted": {
+        "title": "Order deleted",
+        "text": "{{code}} was removed from Orders."
+      },
+      "csv": {
+        "order": "Order ID",
+        "company": "Company",
+        "email": "Email",
+        "plan": "Plan",
+        "amount": "Amount (SAR)",
+        "method": "Payment method",
+        "status": "Status",
+        "date": "Date"
       }
     }
   }
