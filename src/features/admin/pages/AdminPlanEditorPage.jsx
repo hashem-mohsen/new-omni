@@ -112,12 +112,12 @@ function PlanEditor({ initial, isNew }) {
       />
 
       {errorCount > 0 && (
-        <Notice tone="danger" icon="alert-circle" title={t('admin.plans.errors.summary', { count: errorCount })} className="omni-admin-plan-editor__alert">
+        <Notice tone="danger" icon="alert-circle" title={t('admin.plans.errors.summary', { count: errorCount })} className="omni-admin-alert">
           {t(isNew ? 'admin.plans.errors.fixToCreate' : 'admin.plans.errors.fixToSave', { count: errorCount })}
         </Notice>
       )}
       {serverError && (
-        <Notice tone="danger" icon="alert-circle" title={t(isNew ? 'admin.plans.errors.createFailed' : 'admin.plans.errors.saveFailed')} className="omni-admin-plan-editor__alert">
+        <Notice tone="danger" icon="alert-circle" title={t(isNew ? 'admin.plans.errors.createFailed' : 'admin.plans.errors.saveFailed')} className="omni-admin-alert">
           {serverError}
         </Notice>
       )}

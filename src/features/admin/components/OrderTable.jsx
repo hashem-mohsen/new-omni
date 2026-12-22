@@ -4,7 +4,7 @@
 //   Date (day + time) · [View] [⋯ View details / Copy order ID / Delete order]
 // Built on the shared <DataTable />; row actions use the shared <Menu />.
 // Also exports the small parts the order drawer reuses:
-//   <PaymentMethod method="stripe" />  <OrderStatus status="paid" />
+//   <PaymentMethod method="stripe" />  <OrderStatus status="paid" | "pending" />
 // =============================================================
 import { useTranslation } from 'react-i18next'
 import Avatar from '@/shared/components/Avatar/Avatar'
@@ -26,7 +26,7 @@ export function PaymentMethod({ method }) {
 export function OrderStatus({ status }) {
   const { t } = useTranslation()
   return (
-    <Pill tone="green" dot size="sm">
+    <Pill tone={status === 'pending' ? 'amber' : 'green'} dot size="sm">
       {t(`admin.orders.status.${status}`)}
     </Pill>
   )

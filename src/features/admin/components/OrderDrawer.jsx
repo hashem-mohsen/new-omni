@@ -5,13 +5,14 @@
 //   details card (border, radius 12, rows divided by lines):
 //     Order ID · Company · Plan ("Premium · 365 days") · Payment method · Date
 //   [🗑 Delete order]                                           [Close]
-// The "Waiting for payment confirmation" notice of Figma "— Pending" waits
-// for an order status from the API (GAP-O02 / GAP-O16).
+// Pending (Figma "— Pending"): amber "Waiting for payment confirmation"
+// notice under the amount box.
 // =============================================================
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import Button from '@/shared/components/Button/Button'
 import Drawer from '@/shared/components/Drawer/Drawer'
+import Notice from '@/shared/components/Notice/Notice'
 import { OrderStatus } from './OrderTable'
 import { useOrderText } from '../useOrderText'
 
@@ -53,6 +54,12 @@ function OrderDrawer({ order, onDelete, onClose }) {
               <OrderStatus status={order.status} />
             </span>
           </div>
+
+          {order.status === 'pending' && (
+            <Notice tone="warning" icon="alert-circle" className="omni-admin-alert" title={t('admin.orders.pending.title')}>
+              {t('admin.orders.pending.text', { method: text.method(order.method) })}
+            </Notice>
+          )}
 
           <dl className="omni-admin-order-details">
             {rows.map((row) => (

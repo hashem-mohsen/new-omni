@@ -307,9 +307,10 @@
     }
   }
 
-  // Open group / group holding the active page (e.g. "Automation" ⌄)
+  // Open group / group holding the active page (e.g. "Automation" ⌄):
+  // white text only – the background belongs to the active sub-item, so the
+  // two rows never light up together (decision 2026-12-20)
   &.is-current {
-    background: var(--omni-sidebar-hover-bg);
     color: var(--omni-sidebar-text);
   }
 }

@@ -3,8 +3,8 @@
 //   <TopBar /> Admin / Billing / Orders + Export
 //   card: [search company or order ID] [≡ Filters]
 //         table · "Showing 1–8 of 8 orders" · Rows per page [25 ⌄] · pages
-// The All / Paid / Pending / Failed tabs and the Pending notice wait for an
-// order status from the API – every order shows as Paid for now (GAP-O02).
+//   [All 8 | Paid 5 | Pending 2] status tabs on the start side (no Failed –
+//   the API has no failed orders, GAP-O02)
 // States: loading (skeleton rows), error (retry), "No orders yet",
 // no results (+ Clear filters). View / ⋯ = details drawer, Copy order ID,
 // Delete order (also from the drawer).
@@ -19,6 +19,7 @@ import EmptyState from '@/shared/components/EmptyState/EmptyState'
 import Pagination from '@/shared/components/Pagination/Pagination'
 import Panel from '@/shared/components/Panel/Panel'
 import SearchInput from '@/shared/components/SearchInput/SearchInput'
+import SegmentedTabs from '@/shared/components/SegmentedTabs/SegmentedTabs'
 import { useToast } from '@/shared/components/Toast/toastStore'
 import { useApiData } from '@/shared/hooks/useApiData'
 import { usePagination } from '@/shared/hooks/usePagination'
@@ -28,7 +29,7 @@ import OrderTable from '../components/OrderTable'
 import OrderFilters from '../components/OrderFilters'
 import OrderDrawer from '../components/OrderDrawer'
 import DeleteOrderDialog from '../components/DeleteOrderDialog'
-import { DEFAULT_FILTERS, PAGE_SIZE, activeFilterCount, filterOrders } from '../orders.utils'
+import { DEFAULT_FILTERS, ORDER_TABS, PAGE_SIZE, activeFilterCount, countByStatus, filterOrders } from '../orders.utils'
 import { ADMIN_ROUTES } from '../admin.routes'
 import { getOrders } from '../admin.api'
 import { useOrderText } from '../useOrderText'
@@ -54,6 +55,7 @@ function AdminOrdersPage() {
   const toast = useToast()
   const text = useOrderText()
   const { data, loading, error, reload } = useApiData(getOrders)
+  const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState(DEFAULT_FILTERS)
   const [pageSize, setPageSize] = useState(PAGE_SIZE)
@@ -62,14 +64,16 @@ function AdminOrdersPage() {
   const [deletingId, setDeletingId] = useState(null)
 
   const orders = data ?? []
-  const rows = filterOrders(orders, { query, filters })
-  const pager = usePagination(rows, pageSize, [query, filters, pageSize])
+  const counts = countByStatus(orders)
+  const rows = filterOrders(orders, { query, status: tab, filters })
+  const pager = usePagination(rows, pageSize, [tab, query, filters, pageSize])
   const viewing = viewingId !== null && orders.find((order) => order.id === viewingId)
   const deleting = deletingId !== null && orders.find((order) => order.id === deletingId)
   const hasOrders = orders.length > 0
-  const filtered = query.trim() !== '' || activeFilterCount(filters) > 0
+  const filtered = tab !== 'all' || query.trim() !== '' || activeFilterCount(filters) > 0
 
   const clearFilters = () => {
+    setTab('all')
     setQuery('')
     setFilters(DEFAULT_FILTERS)
   }
@@ -136,7 +140,13 @@ function AdminOrdersPage() {
 
     return (
       <Panel className="omni-admin-card omni-admin-companies">
-        <div className="omni-admin-companies__toolbar omni-admin-orders__toolbar">
+        <div className="omni-admin-companies__toolbar">
+          <SegmentedTabs
+            label={t('admin.orders.tabs.label')}
+            value={tab}
+            items={ORDER_TABS.map((id) => ({ value: id, label: t(`admin.orders.tabs.${id}`), count: counts[id] }))}
+            onChange={setTab}
+          />
           <div className="omni-admin-companies__filters">
             <SearchInput size="sm" value={query} onChange={setQuery} placeholder={t('admin.orders.search')} className="omni-admin-companies__search" />
             <OrderFilters value={filters} onApply={setFilters} />

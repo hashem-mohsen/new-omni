@@ -7,7 +7,10 @@
 //   /admin/*  → admin panel, its own session (AdminSessionProvider):
 //               /admin/login, /admin/forgot-password while signed out,
 //               /admin/overview, /admin/companies, /admin/billing/plans
-//               (+ /new, /:id/edit), /admin/billing/orders (AdminShell) while signed in;
+//               (+ /new, /:id/edit), /admin/billing/orders, /admin/billing/gateways,
+//               /admin/channels/whatsapp/:tab, /admin/channels/instagram | messenger | telegram,
+//               /admin/flow-templates
+//               (AdminShell) while signed in;
 //               /admin → overview
 // <ToastProvider> lets any page show a toast (useToast).
 // Add a <Route> inside AppShell (and a `path` in sidebarMenu.js)
@@ -68,6 +71,12 @@ import AdminCompaniesPage from '@/features/admin/pages/AdminCompaniesPage'
 import AdminPlansPage from '@/features/admin/pages/AdminPlansPage'
 import AdminPlanEditorPage from '@/features/admin/pages/AdminPlanEditorPage'
 import AdminOrdersPage from '@/features/admin/pages/AdminOrdersPage'
+import AdminGatewaysPage from '@/features/admin/pages/AdminGatewaysPage'
+import AdminWhatsAppPage from '@/features/admin/pages/AdminWhatsAppPage'
+import AdminInstagramPage from '@/features/admin/pages/AdminInstagramPage'
+import AdminMessengerPage from '@/features/admin/pages/AdminMessengerPage'
+import AdminTelegramPage from '@/features/admin/pages/AdminTelegramPage'
+import AdminFlowTemplatesPage from '@/features/admin/pages/AdminFlowTemplatesPage'
 import { ADMIN_ROUTES } from '@/features/admin/admin.routes'
 
 // Sidebar + content frame shared by every app screen
@@ -162,6 +171,13 @@ function App() {
               <Route path={ADMIN_ROUTES.newPlan} element={<AdminPlanEditorPage />} />
               <Route path={ADMIN_ROUTES.editPlan} element={<AdminPlanEditorPage />} />
               <Route path={ADMIN_ROUTES.orders} element={<AdminOrdersPage />} />
+              <Route path={ADMIN_ROUTES.gateways} element={<AdminGatewaysPage />} />
+              <Route path={ADMIN_ROUTES.whatsapp} element={<AdminWhatsAppPage />} />
+              <Route path={ADMIN_ROUTES.whatsappTab} element={<AdminWhatsAppPage />} />
+              <Route path={ADMIN_ROUTES.instagram} element={<AdminInstagramPage />} />
+              <Route path={ADMIN_ROUTES.messenger} element={<AdminMessengerPage />} />
+              <Route path={ADMIN_ROUTES.telegram} element={<AdminTelegramPage />} />
+              <Route path={ADMIN_ROUTES.flowTemplates} element={<AdminFlowTemplatesPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to={ADMIN_ROUTES.root} replace />} />

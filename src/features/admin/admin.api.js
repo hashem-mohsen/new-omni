@@ -9,7 +9,14 @@
 //   loginAsCompany               → the Companies page
 //   getPlans() · createPlan · updatePlan · deletePlan
 //                                → Billing › Plans
-//   getOrders() · deleteOrder    → Billing › Orders (bottom of the file)
+//   getOrders() · deleteOrder    → Billing › Orders
+//   getWebSettings() · updateWebSettings · getLinkLogs · deleteLinkLog
+//                                → Channels › WhatsApp
+//   updateInstagramSettings      → Channels › Instagram
+//   getMessengerConfig() · saveMessengerConfig · getTelegramConfig() ·
+//   saveTelegramConfig           → Channels › Messenger / Telegram
+//   getFlowTemplates() · addFlowTemplate · deleteFlowTemplate
+//                                → Flow templates (bottom of the file)
 // Every call sends the ADMIN token ('' = none – never the user's token,
 // see apiClient); a 401 (or `logout: true`) on a signed-in call signs the
 // admin out.
@@ -186,9 +193,10 @@ export async function deletePlan({ id }) {
 }
 
 // ---------- Orders (Billing › Orders) ----------
-// get_orders has no company details (name / email come back null) and no
-// status: the company is looked up in get_users by `uid` (GAP-O01) and every
-// order counts as paid until the backend sends a status (GAP-O02).
+// get_orders has no company details (name / email come back null): the
+// company is looked up in get_users by `uid` (GAP-O01).
+// Status (GAP-O02, decision 2026-12-21): `data` starting with "STRIPE_" is a
+// Stripe payment still waiting for confirmation → pending; anything else → paid.
 // `data` holds the bought plan as a JSON string for offline orders; for
 // gateway payments it is only the payment token – then the plan is unknown
 // (GAP-O03).
@@ -203,6 +211,8 @@ function orderPlan(raw) {
   }
 }
 
+const orderStatus = (data) => (typeof data === 'string' && data.startsWith('STRIPE_') ? 'pending' : 'paid')
+
 function toOrder(order, companies) {
   const user = companies.get(order.uid)
   const name = (user?.name ?? order.name ?? '').trim()
@@ -214,7 +224,7 @@ function toOrder(order, companies) {
     plan: orderPlan(order.data),
     amount: Number(order.amount) || 0,
     method: (order.payment_mode ?? '').toLowerCase(),
-    status: 'paid',
+    status: orderStatus(order.data),
     createdAt: order.orderCreatedAt ?? null,
   }
 }
@@ -233,4 +243,113 @@ export async function getOrders(_params, { signal } = {}) {
 
 export async function deleteOrder({ id }) {
   ensureSuccess(await adminCall((options) => api.post('/api/admin/del_order', { id }, options)), 'Could not delete the order')
+}
+
+// ---------- Channels › WhatsApp ----------
+// get_web_pvt returns ALL the platform settings in one object (embedded
+// signup, payment gateways, Instagram, Messenger, Telegram, FCM…), and
+// update_embed_config expects that whole object back – the page edits a few
+// fields and sends everything else unchanged.
+export async function getWebSettings(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/web/get_web_pvt', null, { ...options, signal }))
+  return body.data ?? {}
+}
+
+export async function updateWebSettings(settings) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/update_embed_config', settings, options)), 'Could not save the settings')
+}
+
+// WhatsApp click-to-chat links generated on the website
+export async function getLinkLogs(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_wa_gen', null, { ...options, signal }))
+  return (body.data ?? [])
+    .map((log) => ({ id: log.id, email: log.email ?? '', mobile: log.wa_mobile ?? '', message: log.msg ?? '', createdAt: log.createdAt ?? null }))
+    .sort((a, b) => new Date(b.createdAt ?? 0) - new Date(a.createdAt ?? 0) || b.id - a.id)
+}
+
+// "de_wa_den_link" is the real backend path
+export async function deleteLinkLog({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/de_wa_den_link', { id }, options)), 'Could not delete the link log')
+}
+
+// ---------- Channels › Instagram ----------
+// Same get_web_pvt object; update_insta_config also expects all of it back.
+// Note the path: /api/web/…, not /api/admin/….
+export async function updateInstagramSettings(settings) {
+  ensureSuccess(await adminCall((options) => api.post('/api/web/update_insta_config', settings, options)), 'Could not save the Instagram settings')
+}
+
+// ---------- Channels › Messenger ----------
+// GET and POST share /api/messenger/config. The OAuth redirect URL is not in
+// the response: it is the webhook URL's base + /callback
+// (…/api/messenger/webhook/<token> → …/api/messenger/callback).
+export async function getMessengerConfig(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/messenger/config', null, { ...options, signal }))
+  const webhookUrl = body.webhookUrl ?? ''
+  return {
+    appId: body.data?.messenger_app_id ?? '',
+    appSecret: body.data?.messenger_app_secret ?? '',
+    webhookUrl,
+    verifyToken: body.webhookSecret ?? '',
+    redirectUrl: webhookUrl ? webhookUrl.replace(/\/webhook\/[^/]*\/?$/, '/callback') : '',
+  }
+}
+
+export async function saveMessengerConfig({ appId, appSecret }) {
+  ensureSuccess(
+    await adminCall((options) => api.post('/api/messenger/config', { messenger_app_id: appId, messenger_app_secret: appSecret }, options)),
+    'Could not save the Messenger settings',
+  )
+}
+
+// ---------- Channels › Telegram ----------
+export async function getTelegramConfig(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_tele_config', null, { ...options, signal }))
+  return { apiId: String(body.data?.teleAppId ?? ''), apiHash: String(body.data?.teleHash ?? '') }
+}
+
+export async function saveTelegramConfig({ apiId, apiHash }) {
+  ensureSuccess(
+    await adminCall((options) => api.post('/api/admin/update_tele_config', { teleAppId: apiId, teleHash: apiHash }, options)),
+    'Could not save the Telegram settings',
+  )
+}
+
+// ---------- Flow templates ----------
+// `data` comes back as a JSON string of the flow builder's { nodes, edges };
+// add_flow_template takes it as an object. `source` is the template type:
+// 'wa_chatbot' | 'webhook_automation'.
+function parseFlow(raw) {
+  if (raw && typeof raw === 'object') return { nodes: raw.nodes ?? [], edges: raw.edges ?? [] }
+  try {
+    const flow = JSON.parse(raw)
+    return { nodes: flow?.nodes ?? [], edges: flow?.edges ?? [] }
+  } catch {
+    return { nodes: [], edges: [] }
+  }
+}
+
+export async function getFlowTemplates(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_flow_templates', null, { ...options, signal }))
+  return (body.data ?? [])
+    .map((template) => ({
+      id: template.id,
+      title: template.title ?? '',
+      description: template.description ?? '',
+      source: template.source ?? '',
+      flow: parseFlow(template.data),
+      createdAt: template.created_at ?? null,
+    }))
+    .sort((a, b) => new Date(b.createdAt ?? 0) - new Date(a.createdAt ?? 0) || b.id - a.id)
+}
+
+export async function addFlowTemplate({ title, description, source, flow }) {
+  ensureSuccess(
+    await adminCall((options) => api.post('/api/admin/add_flow_template', { title, description, source, data: flow }, options)),
+    'Could not add the flow template',
+  )
+}
+
+export async function deleteFlowTemplate({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/delete_flow_template', { id }, options)), 'Could not delete the flow template')
 }

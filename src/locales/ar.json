@@ -66,7 +66,11 @@
       "website": "الموقع",
       "plans": "الباقات",
       "orders": "الطلبات",
-      "paymentGateways": "بوابات الدفع"
+      "paymentGateways": "بوابات الدفع",
+      "whatsapp": "واتساب",
+      "instagram": "إنستجرام",
+      "messenger": "ماسنجر",
+      "telegram": "تيليجرام"
     },
     "account": {
       "profile": "ملفي الشخصي",
@@ -4202,7 +4206,8 @@
         "actions": "الإجراءات"
       },
       "status": {
-        "paid": "مدفوع"
+        "paid": "مدفوع",
+        "pending": "قيد الانتظار"
       },
       "methods": {
         "stripe": "Stripe",
@@ -4265,6 +4270,424 @@
         "method": "طريقة الدفع",
         "status": "الحالة",
         "date": "التاريخ"
+      },
+      "tabs": {
+        "label": "التصفية حسب الحالة",
+        "all": "الكل",
+        "paid": "مدفوع",
+        "pending": "قيد الانتظار"
+      },
+      "pending": {
+        "title": "في انتظار تأكيد الدفع",
+        "text": "تُفعّل الباقة بمجرد أن يؤكد {{method}} الدفع."
+      }
+    },
+    "gateways": {
+      "title": "بوابات الدفع",
+      "subtitle": "اختر طرق دفع الشركات للباقات.",
+      "save": "حفظ التغييرات",
+      "saved": "تم حفظ إعدادات الدفع",
+      "enabled": "مفعّلة",
+      "toggle": "تفعيل {{name}}",
+      "loading": "جارٍ تحميل بوابات الدفع…",
+      "loadError": "تعذّر تحميل بوابات الدفع",
+      "names": {
+        "stripe": "Stripe",
+        "paypal": "PayPal",
+        "razorpay": "Razorpay",
+        "paystack": "Paystack",
+        "mercadopago": "MercadoPago",
+        "offline": "الدفع اليدوي"
+      },
+      "fields": {
+        "keyId": "Key ID",
+        "clientId": "Client ID",
+        "publicKey": "المفتاح العام",
+        "secretKey": "المفتاح السري",
+        "accessToken": "Access token",
+        "title": "العنوان",
+        "instructions": "تعليمات الدفع"
+      },
+      "placeholders": {
+        "keyId": "أدخل Key ID",
+        "clientId": "أدخل Client ID",
+        "publicKey": "أدخل المفتاح العام",
+        "secretKey": "أدخل المفتاح السري",
+        "accessToken": "أدخل Access token",
+        "title": "مثال: الدفع اليدوي",
+        "instructions": "اشرح للشركات طريقة الدفع وإرسال إثبات الدفع"
+      },
+      "errors": {
+        "required": "{{field}} مطلوب لتفعيل {{gateway}}.",
+        "title": "لا يمكن تفعيل {{name}} بعد",
+        "text": "أضف {{fields}}، ثم احفظ.",
+        "titleMany": "لا يمكن تفعيل {{names}} بعد",
+        "textMany": "املأ الحقول المحددة، ثم احفظ."
+      }
+    },
+    "whatsapp": {
+      "title": "واتساب",
+      "subtitle": "إعدادات الربط التي تستخدمها الشركات لإضافة أرقام واتساب.",
+      "save": "حفظ التغييرات",
+      "loading": "جارٍ تحميل إعدادات واتساب…",
+      "loadError": "تعذّر تحميل إعدادات واتساب",
+      "tabs": {
+        "label": "إعدادات واتساب",
+        "signup": "التسجيل المدمج",
+        "logs": "سجل الروابط",
+        "qrStorage": "تخزين QR"
+      },
+      "signup": {
+        "webhook": "Webhook",
+        "webhookHint": "الصق هذا الرابط في إعدادات Webhook لتطبيقك على Meta.",
+        "webhookUrl": "رابط Webhook",
+        "copied": "تم نسخ رابط Webhook",
+        "credentials": "بيانات التطبيق",
+        "credentialsHint": "من لوحة تحكم تطبيقك على Meta.",
+        "fields": {
+          "appId": "App ID",
+          "appSecret": "App secret",
+          "configId": "Configuration ID"
+        },
+        "configHint": "تجده في Facebook Login for Business ← Configurations.",
+        "required": "{{field}} مطلوب.",
+        "missing": {
+          "title": "بعض البيانات ناقصة",
+          "text": "أضف {{fields}} لإكمال الإعداد."
+        },
+        "saveFailed": "تعذّر حفظ الإعدادات",
+        "saved": "تم حفظ إعدادات واتساب",
+        "status": {
+          "configuredText": "يمكن للشركات ربط أرقام واتساب من خلال التسجيل المدمج من Meta.",
+          "incompleteText": "لا يمكن للشركات استخدام التسجيل المدمج حتى يتم حفظ كل البيانات."
+        },
+        "steps": {
+          "step1": "أنشئ تطبيقًا في Meta for Developers",
+          "step2": "الصق رابط Webhook في التطبيق",
+          "step3": "انسخ App ID و App secret هنا"
+        }
+      },
+      "logs": {
+        "search": "ابحث بالبريد أو الرقم أو الرسالة",
+        "range": "التاريخ",
+        "loading": "جارٍ تحميل سجل الروابط…",
+        "loadError": "تعذّر تحميل سجل الروابط",
+        "refreshError": "تعذّر تحديث سجل الروابط. يتم عرض آخر قائمة تم تحميلها.",
+        "pages": "صفحات سجل الروابط",
+        "showing": "عرض {{from}}–{{to}} من {{count}} رابط",
+        "columns": {
+          "email": "البريد الإلكتروني",
+          "mobile": "رقم الجوال",
+          "message": "الرسالة",
+          "created": "تاريخ الإنشاء",
+          "actions": "الإجراءات"
+        },
+        "empty": {
+          "title": "لم يتم إنشاء روابط بعد",
+          "text": "يتم تسجيل كل رابط محادثة واتساب يُنشأ على موقعك هنا."
+        },
+        "noResults": {
+          "title": "لا توجد روابط تطابق “{{query}}”",
+          "titleFilters": "لا توجد روابط في هذه الفترة",
+          "text": "جرّب بحثًا آخر أو فترة أخرى."
+        },
+        "delete": {
+          "label": "حذف سجل رابط {{email}}",
+          "title": "حذف سجل الرابط؟",
+          "text": "سيتم حذف السجل. الرابط نفسه سيظل يعمل.",
+          "confirm": "حذف"
+        },
+        "deleted": "تم حذف سجل الرابط"
+      },
+      "qr": {
+        "title": "تخزين جلسات QR",
+        "addon": "إضافة",
+        "info": {
+          "title": "مكان حفظ جلسات QR",
+          "text": "تُطبق التغييرات بعد إعادة تشغيل الخدمة."
+        },
+        "changed": {
+          "title": "أعد تشغيل الخدمة للتطبيق",
+          "text": "سيتم استخدام التخزين الجديد بعد إعادة تشغيل الخدمة."
+        },
+        "inactive": {
+          "title": "إضافة QR غير مفعّلة",
+          "text": "فعّل الإضافة لتتمكن الشركات من ربط واتساب بمسح رمز QR.",
+          "activate": "تفعيل الإضافة"
+        },
+        "options": {
+          "local": {
+            "title": "محلي",
+            "text": "يُحفظ على قرص الخادم."
+          },
+          "mysql": {
+            "title": "MySQL",
+            "text": "يُحفظ في قاعدة بيانات MySQL."
+          },
+          "mongodb": {
+            "title": "MongoDB",
+            "text": "يُحفظ في قاعدة بيانات MongoDB."
+          }
+        },
+        "saved": "تم حفظ إعداد تخزين QR",
+        "activated": "تم تفعيل إضافة QR"
+      }
+    },
+    "channels": {
+      "copy": "نسخ",
+      "copied": "تم النسخ",
+      "copyFailed": "تعذّر النسخ. حدد النص وانسخه يدويًا.",
+      "status": {
+        "title": "الحالة",
+        "configured": "مُعد",
+        "incomplete": "غير مكتمل",
+        "notSetUp": "غير مُعد"
+      },
+      "steps": {
+        "title": "خطوات الإعداد",
+        "openMeta": "فتح Meta for Developers",
+        "guide": "دليل الإعداد"
+      }
+    },
+    "instagram": {
+      "title": "إنستجرام",
+      "subtitle": "بيانات التطبيق لصندوق وارد إنستجرام والردود التلقائية.",
+      "loading": "جارٍ تحميل إعدادات إنستجرام…",
+      "loadError": "تعذّر تحميل إعدادات إنستجرام",
+      "webhook": "Webhook",
+      "webhookHint": "الصق هذه القيم في إعدادات Webhook لتطبيقك على Meta.",
+      "callbackUrl": "Callback URL",
+      "verifyToken": "Verify token",
+      "redirectUrl": "OAuth redirect URL",
+      "redirectHint": "أضفه في Valid OAuth Redirect URIs.",
+      "copied": {
+        "callbackUrl": "تم نسخ Callback URL",
+        "verifyToken": "تم نسخ Verify token",
+        "redirectUrl": "تم نسخ OAuth redirect URL"
+      },
+      "secretHint": "احتفظ به سرًا. لا يظهر للشركات أبدًا.",
+      "errors": {
+        "title": "تعذّر حفظ إعدادات إنستجرام",
+        "text": "راجع الحقول المحددة.",
+        "appIdRequired": "App ID مطلوب.",
+        "secretRequired": "App secret مطلوب.",
+        "secretLength": "يبدو أن هذا المفتاح غير صحيح. يجب أن يكون {{count}} حرفًا."
+      },
+      "saved": "تم حفظ إعدادات إنستجرام",
+      "status": {
+        "configuredText": "يمكن للشركات ربط حسابات إنستجرام الخاصة بها.",
+        "incompleteText": "لا يمكن للشركات ربط إنستجرام حتى تكون البيانات صحيحة."
+      },
+      "steps": {
+        "step1": "أنشئ تطبيقًا في Meta for Developers",
+        "step2": "أضف منتج Instagram",
+        "step3": "الصق قيم Webhook",
+        "step4": "انسخ App ID و App secret هنا"
+      }
+    },
+    "messenger": {
+      "title": "ماسنجر",
+      "subtitle": "اربط تطبيق فيسبوك لتتمكن الشركات من استخدام ماسنجر.",
+      "loading": "جارٍ تحميل إعدادات ماسنجر…",
+      "loadError": "تعذّر تحميل إعدادات ماسنجر",
+      "urls": "روابط تطبيق فيسبوك",
+      "urlsHint": "انسخها إلى تطبيقك على Facebook for Developers.",
+      "redirectUrl": "OAuth redirect URL",
+      "redirectHint": "Facebook Login ← Settings ← Valid OAuth Redirect URIs.",
+      "webhookUrl": "Webhook callback URL",
+      "webhookHint": "Messenger ← Settings ← Webhooks.",
+      "verifyHint": "الصقه بجانب Callback URL عند إعداد Webhooks.",
+      "copied": {
+        "redirectUrl": "تم نسخ OAuth redirect URL",
+        "webhookUrl": "تم نسخ رابط Webhook"
+      },
+      "credentialsHint": "تطبيق فيسبوك ← Settings ← Basic.",
+      "appIdPlaceholder": "مثال: 1127061296728025",
+      "secretPlaceholder": "الصق App secret",
+      "errors": {
+        "title": "تعذّر حفظ إعدادات ماسنجر"
+      },
+      "saved": "تم حفظ إعدادات ماسنجر",
+      "status": {
+        "configuredText": "يمكن للشركات ربط صفحات فيسبوك الخاصة بها بماسنجر.",
+        "incompleteText": "لا يمكن للشركات ربط ماسنجر حتى يتم حفظ كل البيانات."
+      },
+      "steps": {
+        "openFacebook": "فتح Facebook for Developers",
+        "step1": {
+          "title": "أنشئ تطبيق فيسبوك",
+          "text": "اختر “Business” كنوع التطبيق."
+        },
+        "step2": {
+          "title": "أضف منتج Messenger",
+          "text": "من لوحة التطبيق أضف Messenger واضغط Set up."
+        },
+        "step3": {
+          "title": "انسخ App ID و App secret",
+          "text": "Settings ← Basic. الصقهما في هذه الصفحة."
+        },
+        "step4": {
+          "title": "أضف OAuth redirect URL",
+          "text": "Facebook Login ← Settings ← Valid OAuth Redirect URIs."
+        },
+        "step5": {
+          "title": "أعد إعداد Webhooks",
+          "text": "استخدم Callback URL و Verify token. اشترك في messages و messaging_postbacks."
+        },
+        "step6": {
+          "title": "فعّل التطبيق",
+          "text": "حوّل التطبيق إلى Live واطلب pages_messaging إن لزم."
+        }
+      },
+      "live": {
+        "title": "أبقِ التطبيق في وضع Live",
+        "text": "في وضع Development يمكن فقط لمسؤولي التطبيق والمختبرين ربط صفحة."
+      }
+    },
+    "telegram": {
+      "title": "تيليجرام",
+      "subtitle": "بيانات API التي تستخدمها الشركات لربط حسابات تيليجرام.",
+      "loading": "جارٍ تحميل إعدادات تيليجرام…",
+      "loadError": "تعذّر تحميل إعدادات تيليجرام",
+      "credentials": "بيانات API",
+      "credentialsHint": "من my.telegram.org ← API development tools.",
+      "open": "فتح my.telegram.org",
+      "apiId": "API ID",
+      "apiHash": "API hash",
+      "apiIdPlaceholder": "مثال: 1234567",
+      "hashPlaceholder": "Hash من {{count}} حرفًا",
+      "errors": {
+        "title": "تعذّر حفظ إعدادات تيليجرام",
+        "apiIdRequired": "API ID مطلوب.",
+        "apiIdNumbers": "استخدم أرقامًا فقط.",
+        "hashRequired": "API hash مطلوب.",
+        "hashLength": "يجب أن يكون API hash من {{count}} حرفًا.",
+        "banner": {
+          "apiIdRequired": "أضف API ID ثم احفظ.",
+          "apiIdNumbers": "يجب أن يحتوي API ID على أرقام فقط.",
+          "hashRequired": "أضف API hash ثم احفظ.",
+          "hashLength": "يجب أن يكون API hash من {{count}} حرفًا."
+        }
+      },
+      "saved": "تم حفظ إعدادات تيليجرام",
+      "status": {
+        "configured": "يمكن للشركات ربط حسابات تيليجرام الخاصة بها.",
+        "incomplete": "لا يمكن للشركات ربط تيليجرام حتى تكون البيانات صحيحة.",
+        "notSetUp": "أضف بيانات API لتتمكن الشركات من ربط تيليجرام."
+      },
+      "steps": {
+        "step1": {
+          "title": "سجّل الدخول إلى my.telegram.org",
+          "text": "استخدم رقم هاتف حساب تيليجرام الخاص بك."
+        },
+        "step2": {
+          "title": "افتح API development tools",
+          "text": "املأ اسم التطبيق والاسم المختصر."
+        },
+        "step3": {
+          "title": "انسخ API ID و hash",
+          "text": "الصقهما في هذه الصفحة واحفظ."
+        }
+      }
+    },
+    "flowTemplates": {
+      "title": "قوالب التدفقات",
+      "subtitle": "تدفقات جاهزة يمكن للشركات استيرادها بنقرة واحدة.",
+      "search": "ابحث في القوالب",
+      "loading": "جارٍ تحميل القوالب…",
+      "loadError": "تعذّر تحميل قوالب التدفقات",
+      "refreshError": "تعذّر تحديث القوالب. يتم عرض آخر قائمة تم تحميلها.",
+      "count_zero": "{{count}} قالب",
+      "count_one": "قالب واحد",
+      "count_two": "قالبان",
+      "count_few": "{{count}} قوالب",
+      "count_many": "{{count}} قالبًا",
+      "count_other": "{{count}} قالب",
+      "steps_zero": "{{count}} خطوة",
+      "steps_one": "خطوة واحدة",
+      "steps_two": "خطوتان",
+      "steps_few": "{{count}} خطوات",
+      "steps_many": "{{count}} خطوة",
+      "steps_other": "{{count}} خطوة",
+      "tabs": {
+        "label": "التصفية حسب النوع",
+        "all": "الكل"
+      },
+      "types": {
+        "wa_chatbot": "روبوت واتساب",
+        "webhook_automation": "أتمتة Webhook"
+      },
+      "columns": {
+        "template": "القالب",
+        "type": "النوع",
+        "size": "الحجم",
+        "added": "تاريخ الإضافة",
+        "actions": "الإجراءات"
+      },
+      "actions": {
+        "delete": "حذف القالب",
+        "more": "إجراءات أخرى لـ {{name}}",
+        "edit": "تعديل",
+        "download": "تنزيل JSON"
+      },
+      "empty": {
+        "title": "لا توجد قوالب بعد",
+        "text": "القوالب التي تضيفها هنا تظهر في مكتبة قوالب كل شركة."
+      },
+      "noResults": {
+        "title": "لا توجد قوالب تطابق “{{query}}”",
+        "titleType": "لا توجد قوالب من هذا النوع",
+        "text": "جرّب بحثًا أو نوعًا آخر."
+      },
+      "new": {
+        "button": "قالب جديد",
+        "title": "قالب تدفق جديد",
+        "subtitle": "أضف تدفقًا جاهزًا يمكن للشركات استيراده.",
+        "name": "اسم القالب",
+        "namePlaceholder": "مثال: حجز موعد",
+        "description": "الوصف",
+        "descriptionPlaceholder": "ماذا يفعل التدفق، يظهر للشركات",
+        "type": "النوع",
+        "save": "حفظ القالب",
+        "saving": "جارٍ الحفظ…"
+      },
+      "created": {
+        "title": "تمت إضافة القالب",
+        "text": "{{name}} موجود في مكتبة قوالب كل شركة."
+      },
+      "delete": {
+        "title": "حذف “{{name}}”؟",
+        "text": "سيتم حذفه من مكتبة قوالب كل شركة. التدفقات التي تم استيرادها لن تتغير."
+      },
+      "deleted": {
+        "title": "تم حذف القالب",
+        "text": "تم حذف {{name}}."
+      },
+      "json": {
+        "label": "بيانات التدفق (JSON)",
+        "paste": "الصق JSON التدفق هنا",
+        "or": "أو",
+        "uploadFile": "ارفع ملف ‎.json",
+        "hint": "صدّر التدفق من المنشئ، ثم الصقه أو ارفعه هنا.",
+        "upload": "رفع ‎.json",
+        "replace": "استبدال الملف",
+        "valid_zero": "JSON صحيح · {{count}} خطوة",
+        "valid_one": "JSON صحيح · خطوة واحدة",
+        "valid_two": "JSON صحيح · خطوتان",
+        "valid_few": "JSON صحيح · {{count}} خطوات",
+        "valid_many": "JSON صحيح · {{count}} خطوة",
+        "valid_other": "JSON صحيح · {{count}} خطوة",
+        "missingComma": "JSON غير صحيح. توجد فاصلة ناقصة في نهاية السطر {{line}}.",
+        "syntaxLine": "JSON غير صحيح. راجع السطر {{line}}.",
+        "syntax": "JSON غير صحيح. راجع الأقواس وعلامات التنصيص والفواصل.",
+        "notObject": "يجب أن يكون التدفق كائن JSON، مثل { \"nodes\": [ … ] }.",
+        "noNodes": "يجب أن يحتوي التدفق على قائمة \"nodes\".",
+        "tooBig": "حجم الملف أكبر من 1 ميجابايت."
+      },
+      "edit": {
+        "title": "تعديل قالب التدفق",
+        "subtitle": "حدّث البيانات أو استبدل JSON التدفق.",
+        "pending": "حفظ التعديلات سيكون متاحًا بعد ربط endpoint تحديث القالب."
       }
     }
   }

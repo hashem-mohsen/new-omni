@@ -1,7 +1,8 @@
 // =============================================================
 // Admin sidebar menu (same shape as layout/Sidebar/sidebarMenu.js)
 //   id → "sidebar.nav.<id>",  section title → "sidebar.sections.<title>"
-// Overview, Companies and Billing › Plans / Orders have pages; the others only
+// Overview, Companies, Billing (Plans, Orders, Payment gateways) and
+// Channels (WhatsApp, Instagram, Messenger, Telegram) and Flow templates have pages; the others only
 // highlight until their screens are designed (GAP-010, GAP-P14).
 // =============================================================
 import { ADMIN_ROUTES } from './admin.routes'
@@ -21,10 +22,19 @@ export const ADMIN_MENU = [
       {
         id: 'billing',
         icon: 'credit-card',
-        children: [{ id: 'plans', path: ADMIN_ROUTES.plans }, { id: 'orders', path: ADMIN_ROUTES.orders }, { id: 'paymentGateways' }],
+        children: [{ id: 'plans', path: ADMIN_ROUTES.plans }, { id: 'orders', path: ADMIN_ROUTES.orders }, { id: 'paymentGateways', path: ADMIN_ROUTES.gateways }],
       },
-      { id: 'channels', icon: 'channels' },
-      { id: 'flowTemplates', icon: 'automation' },
+      {
+        id: 'channels',
+        icon: 'channels',
+        children: [
+          { id: 'whatsapp', path: ADMIN_ROUTES.whatsapp },
+          { id: 'instagram', path: ADMIN_ROUTES.instagram },
+          { id: 'messenger', path: ADMIN_ROUTES.messenger },
+          { id: 'telegram', path: ADMIN_ROUTES.telegram },
+        ],
+      },
+      { id: 'flowTemplates', icon: 'automation', path: ADMIN_ROUTES.flowTemplates },
     ],
   },
   {

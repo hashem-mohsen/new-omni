@@ -1122,11 +1122,6 @@
 }
 
 // ---------- Orders (Figma "Orders — Default") ----------
-// No status tabs yet (GAP-O02): search + Filters sit on the end side
-.omni-admin-orders__toolbar {
-  justify-content: flex-end;
-}
-
 .omni-admin-order__unknown {
   color: var(--omni-text-subtle);
   font-style: italic;
@@ -1297,4 +1292,856 @@
 
 .omni-admin-order-drawer__footer {
   justify-content: space-between;
+}
+
+// ---------- Payment gateways (Figma "Payment gateways — Default") ----------
+// Cards 2 a row (gap 16) → 1 under 992px; radius 16, padding 20, gap 16
+.omni-admin-gateways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-admin-card.omni-admin-gateway {
+  gap: 16px;
+  padding: 20px;
+
+  .omni-input {
+    border-color: var(--omni-border);
+    border-radius: 10px;
+  }
+
+  .omni-field.has-error .omni-input,
+  .omni-field.has-error .omni-textarea {
+    border-color: var(--omni-negative);
+  }
+
+  .omni-field__hint {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  // Off: greyed, read-only fields
+  &.is-off {
+    .omni-field__label,
+    .omni-input,
+    .omni-textarea {
+      opacity: 0.55;
+    }
+  }
+}
+
+.omni-admin-gateway__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// 40 × 40, radius 9, border 1px, navy/50
+.omni-admin-gateway__logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--omni-border);
+  border-radius: 9px;
+  background: var(--omni-plan-soft-bg);
+  color: var(--omni-plan-tag-fg);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.omni-admin-gateway__heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.omni-admin-gateway__name {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.omni-admin-gateway__eye {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--omni-text-muted);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-admin-gateway__textarea {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  border-color: var(--omni-border);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.omni-admin-gateway__bone {
+  height: 40px;
+  border-radius: 10px;
+}
+
+// ---------- Channels › WhatsApp (Figma "Channels · WhatsApp") ----------
+// Tabs hug their text (Figma: padding 10 / 12, gap 24, 2px navy underline,
+// 14px medium – ink/600, the active one strong)
+.omni-tabs.omni-admin-whatsapp__tabs {
+  gap: 24px;
+
+  .omni-tabs__tab {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 10px 0 12px;
+    color: var(--omni-text-muted);
+
+    &:hover,
+    &[aria-selected='true'] {
+      color: var(--omni-text-strong);
+    }
+
+    &[aria-selected='true']::after {
+      height: 2px;
+      border-radius: 0;
+    }
+  }
+
+  .omni-tabs__label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  [aria-selected='true'] .omni-tabs__label {
+    font-weight: 600;
+  }
+}
+
+.omni-admin-whatsapp__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// Main column (fill) + side column (340), gap 16; one column under 1200px
+.omni-admin-whatsapp__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-admin-whatsapp__main,
+.omni-admin-whatsapp__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.omni-admin-whatsapp__card {
+  .omni-input {
+    border-color: var(--omni-border);
+    border-radius: 10px;
+  }
+
+  .omni-field.has-error .omni-input {
+    border-color: var(--omni-negative);
+  }
+
+  .omni-field__hint {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+// Read-only URL (navy/50, radius 10, 40px) + Copy (30px, radius 8)
+.omni-admin-copy-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 12px 6px;
+  border: 1px solid var(--omni-border);
+  border-radius: 10px;
+  background: var(--omni-plan-soft-bg);
+}
+
+.omni-admin-copy-field__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-admin-copy-field__button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--omni-border);
+  border-radius: 8px;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-strong);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+// Side cards: padding 20; Status gap 12, Setup steps gap 10
+.omni-admin-card.omni-admin-whatsapp__status,
+.omni-admin-card.omni-admin-whatsapp__steps {
+  gap: 12px;
+  padding: 20px;
+}
+
+.omni-admin-card.omni-admin-whatsapp__steps {
+  gap: 10px;
+}
+
+.omni-admin-whatsapp__status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.omni-admin-whatsapp__side-title {
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.omni-admin-whatsapp__side-text {
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.omni-admin-whatsapp__step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--omni-text-strong);
+    font-size: 12px;
+  }
+}
+
+// 22px circle, navy/100
+.omni-admin-whatsapp__step-number {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--omni-plan-tag-bg);
+  color: var(--omni-plan-tag-fg);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.omni-admin-whatsapp__meta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-inline-start: 12px;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Link logs
+.omni-admin-log__email,
+.omni-admin-log__message {
+  color: var(--omni-text-strong);
+}
+
+.omni-admin-log__email {
+  font-weight: 600;
+}
+
+// 📞 chip: navy/50, border 1px, radius 6, padding 2 8, gap 5
+.omni-admin-log__mobile {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--omni-border);
+  border-radius: 6px;
+  background: var(--omni-plan-soft-bg);
+  color: var(--omni-text-strong);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.omni-admin-log__delete {
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--omni-danger-solid);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--omni-tone-red-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+// QR storage
+.omni-admin-qr {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.omni-admin-qr__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--omni-text-strong);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.omni-admin-qr__addon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--omni-label-amber-bg);
+  color: var(--omni-label-amber-fg);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+// Info notice: navy/50 with a navy border (Figma)
+.omni-notice.omni-admin-qr__info {
+  --omni-notice-bg: var(--omni-plan-soft-bg);
+  --omni-notice-border: var(--omni-plan-tag-fg);
+  --omni-notice-fg: var(--omni-plan-tag-fg);
+}
+
+.omni-admin-qr__options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &.is-inactive {
+    opacity: 0.55;
+  }
+}
+
+// Card: radius 14, border 1.5px, padding 20, gap 12; picked = navy/50 + navy border
+.omni-admin-qr__option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border: 1.5px solid var(--omni-border);
+  border-radius: 14px;
+  background: var(--omni-surface-solid);
+  cursor: pointer;
+
+  &.is-checked {
+    border-color: var(--omni-plan-tag-fg);
+    background: var(--omni-plan-soft-bg);
+  }
+
+  &:has(.omni-admin-qr__radio:focus-visible) {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+
+  &:has(.omni-admin-qr__radio:disabled) {
+    cursor: default;
+  }
+}
+
+.omni-admin-qr__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.omni-admin-qr__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+// 40 × 40, radius 9, border 1px
+.omni-admin-qr__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--omni-border);
+  border-radius: 9px;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-strong);
+
+  .omni-admin-qr__option:not(.is-checked) & {
+    background: var(--omni-plan-soft-bg);
+  }
+}
+
+.omni-admin-qr__dot {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--omni-border);
+  border-radius: 50%;
+  background: var(--omni-surface-solid);
+
+  .is-checked & {
+    border-color: var(--omni-plan-tag-fg);
+    box-shadow: inset 0 0 0 4px var(--omni-surface-solid);
+    background: var(--omni-plan-tag-fg);
+  }
+}
+
+.omni-admin-qr__name {
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.omni-admin-qr__description {
+  color: var(--omni-text-muted);
+  font-size: 12px;
+}
+
+// ---------- Admin banners (Figma "… — Error"): radius 12, padding 12 16, gap 12,
+// 18px icon centred on the banner's height ----------
+.omni-notice.omni-admin-alert {
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+
+  .omni-notice__icon.omni-icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 0;
+  }
+}
+
+// ---------- Channels › Instagram (same layout as WhatsApp embedded signup) ----------
+.omni-admin-instagram__key {
+  color: var(--omni-text-muted);
+}
+
+// ---------- Channels › Messenger / Telegram ----------
+// Setup guide with a title + text per step (Figma "Setup guide")
+.omni-admin-whatsapp__steps.is-detailed .omni-admin-whatsapp__step-list {
+  gap: 14px;
+
+  li {
+    align-items: flex-start;
+  }
+}
+
+.omni-admin-whatsapp__step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.omni-admin-whatsapp__steps.is-detailed .omni-admin-whatsapp__step-title {
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.omni-admin-whatsapp__step-text {
+  color: var(--omni-text-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.omni-admin-whatsapp__step-link {
+  margin: 6px 0 0 8px;
+}
+
+// App ID | App secret side by side (one column on small screens)
+.omni-admin-messenger__credentials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-admin-telegram__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+// "Open my.telegram.org ↗" – outlined 30px button
+.omni-admin-telegram__open {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--omni-border);
+  border-radius: 8px;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--omni-text-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+// ---------- Flow templates (Figma "Flow templates (JSON) — Row actions") ----------
+.omni-admin-template {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+// 32px tile, radius 8, border, navy/50
+.omni-admin-template__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--omni-border);
+  border-radius: 8px;
+  background: var(--omni-plan-soft-bg);
+  color: var(--omni-text-strong);
+}
+
+// Type tag (radius 6, padding 2 8): chatbot navy/100 · webhook amber
+.omni-admin-template-type {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--omni-plan-tag-bg);
+  color: var(--omni-plan-tag-fg);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+
+  &--webhook {
+    background: var(--omni-label-amber-bg);
+    color: var(--omni-label-amber-fg);
+  }
+}
+
+.omni-admin-templates__count {
+  margin: 0;
+}
+
+// ---------- New flow template dialog (Figma "Flow templates (JSON) — New template") ----------
+// 640 wide; content 592
+.omni-modal__dialog.omni-admin-template-dialog {
+  --omni-modal-w: 640px;
+}
+
+.omni-admin-template-dialog__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-admin-json__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.omni-admin-json__upload,
+.omni-admin-json__file-link,
+.omni-admin-json__paste {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--omni-text-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+}
+
+.omni-admin-json__upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+// Empty: 200px dropzone, navy/50, radius 10, gap 10
+.omni-admin-json__drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 200px;
+  padding: 10px;
+  border: 1px solid var(--omni-border);
+  border-radius: 10px;
+  background: var(--omni-plan-soft-bg);
+
+  &.is-dragging,
+  &:focus-visible {
+    border-color: var(--omni-link);
+    outline: none;
+    box-shadow: var(--omni-focus-ring);
+  }
+}
+
+.omni-admin-json__drop-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--omni-border);
+  border-radius: 50%;
+  background: var(--omni-surface-solid);
+  color: var(--omni-text-strong);
+}
+
+.omni-admin-json__paste {
+  font-size: 13px;
+}
+
+.omni-admin-json__or {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+}
+
+.omni-admin-json__file-link {
+  font-size: 12px;
+}
+
+// File chip: name · size
+.omni-admin-json__file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--omni-border);
+  border-radius: 8px;
+  color: var(--omni-text-strong);
+  font-size: 12px;
+}
+
+.omni-admin-json__file-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omni-admin-json__file-size {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+}
+
+// Code box with line numbers – 18px lines, padding 10
+.omni-admin-json__editor {
+  position: relative;
+  display: flex;
+  height: 200px;
+  overflow: hidden;
+  border: 1px solid var(--omni-border);
+  border-radius: 10px;
+  background: var(--omni-plan-soft-bg);
+  direction: ltr;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 18px;
+
+  &:focus-within {
+    border-color: var(--omni-link);
+    box-shadow: var(--omni-focus-ring);
+  }
+
+  .has-error & {
+    border-color: var(--omni-negative);
+  }
+}
+
+.omni-admin-json__gutter {
+  flex-shrink: 0;
+  width: 36px;
+  overflow: hidden;
+  padding: 10px 8px 10px 0;
+  color: var(--omni-text-subtle);
+  text-align: end;
+  user-select: none;
+
+  span {
+    display: block;
+    height: 18px;
+  }
+
+  .is-error {
+    color: var(--omni-negative);
+    font-weight: 600;
+  }
+}
+
+// Red band behind the line with the error
+.omni-admin-json__error-line {
+  position: absolute;
+  inset-inline: 0;
+  background: var(--omni-tone-red-bg);
+  pointer-events: none;
+}
+
+.omni-admin-json__textarea {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 10px 10px 10px 4px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--omni-text-strong);
+  font: inherit;
+  white-space: pre;
+  overflow: auto;
+  resize: none;
+}
+
+.omni-admin-json__status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 11px;
+
+  &.is-valid {
+    color: var(--omni-positive);
+  }
+
+  &.is-error {
+    color: var(--omni-negative);
+  }
+}
+
+.omni-admin-template-dialog__note {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-size: 12px;
 }

@@ -66,7 +66,11 @@
       "website": "Website",
       "plans": "Plans",
       "orders": "Orders",
-      "paymentGateways": "Payment gateways"
+      "paymentGateways": "Payment gateways",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "telegram": "Telegram"
     },
     "account": {
       "profile": "My profile",
@@ -3882,7 +3886,8 @@
         "actions": "Actions"
       },
       "status": {
-        "paid": "Paid"
+        "paid": "Paid",
+        "pending": "Pending"
       },
       "methods": {
         "stripe": "Stripe",
@@ -3941,6 +3946,412 @@
         "method": "Payment method",
         "status": "Status",
         "date": "Date"
+      },
+      "tabs": {
+        "label": "Filter by status",
+        "all": "All",
+        "paid": "Paid",
+        "pending": "Pending"
+      },
+      "pending": {
+        "title": "Waiting for payment confirmation",
+        "text": "The plan activates once {{method}} confirms the payment."
+      }
+    },
+    "gateways": {
+      "title": "Payment gateways",
+      "subtitle": "Choose how companies pay for plans.",
+      "save": "Save changes",
+      "saved": "Payment settings saved",
+      "enabled": "Enabled",
+      "toggle": "Enable {{name}}",
+      "loading": "Loading payment gateways…",
+      "loadError": "Couldn’t load the payment gateways",
+      "names": {
+        "stripe": "Stripe",
+        "paypal": "PayPal",
+        "razorpay": "Razorpay",
+        "paystack": "Paystack",
+        "mercadopago": "MercadoPago",
+        "offline": "Offline payment"
+      },
+      "fields": {
+        "keyId": "Key ID",
+        "clientId": "Client ID",
+        "publicKey": "Public key",
+        "secretKey": "Secret key",
+        "accessToken": "Access token",
+        "title": "Title",
+        "instructions": "Payment instructions"
+      },
+      "placeholders": {
+        "keyId": "Enter key ID",
+        "clientId": "Enter client ID",
+        "publicKey": "Enter public key",
+        "secretKey": "Enter secret key",
+        "accessToken": "Enter access token",
+        "title": "e.g. Pay offline",
+        "instructions": "Tell companies how to pay and send proof of payment"
+      },
+      "errors": {
+        "required": "{{field}} is required to enable {{gateway}}.",
+        "title": "{{name}} can’t be enabled yet",
+        "text": "Add the {{fields}}, then save.",
+        "titleMany": "{{names}} can’t be enabled yet",
+        "textMany": "Fill in the highlighted fields, then save."
+      }
+    },
+    "whatsapp": {
+      "title": "WhatsApp",
+      "subtitle": "Connection settings companies use to add WhatsApp numbers.",
+      "save": "Save changes",
+      "loading": "Loading WhatsApp settings…",
+      "loadError": "Couldn’t load the WhatsApp settings",
+      "tabs": {
+        "label": "WhatsApp settings",
+        "signup": "Embedded signup",
+        "logs": "Link logs",
+        "qrStorage": "QR storage"
+      },
+      "signup": {
+        "webhook": "Webhook",
+        "webhookHint": "Paste this URL in your Meta app’s webhook settings.",
+        "webhookUrl": "Webhook URL",
+        "copied": "Webhook URL copied",
+        "credentials": "App credentials",
+        "credentialsHint": "From your Meta app dashboard.",
+        "fields": {
+          "appId": "App ID",
+          "appSecret": "App secret",
+          "configId": "Configuration ID"
+        },
+        "configHint": "Found under Facebook Login for Business → Configurations.",
+        "required": "{{field}} is required.",
+        "missing": {
+          "title": "Some details are missing",
+          "text": "Add the {{fields}} to finish setup."
+        },
+        "saveFailed": "Couldn’t save the settings",
+        "saved": "WhatsApp settings saved",
+        "status": {
+          "configuredText": "Companies can connect WhatsApp numbers through Meta embedded signup.",
+          "incompleteText": "Companies can’t use embedded signup until all credentials are saved."
+        },
+        "steps": {
+          "step1": "Create an app in Meta for Developers",
+          "step2": "Paste the webhook URL in the app",
+          "step3": "Copy the App ID and secret here"
+        }
+      },
+      "logs": {
+        "search": "Search email, mobile or message",
+        "range": "Date",
+        "loading": "Loading link logs…",
+        "loadError": "Couldn’t load the link logs",
+        "refreshError": "Couldn’t refresh the link logs. Showing the last loaded list.",
+        "pages": "Link log pages",
+        "showing": "Showing {{from}}–{{to}} of {{count}} links",
+        "columns": {
+          "email": "Email",
+          "mobile": "Mobile",
+          "message": "Message",
+          "created": "Created",
+          "actions": "Actions"
+        },
+        "empty": {
+          "title": "No links generated yet",
+          "text": "Every WhatsApp click-to-chat link created on your website is logged here."
+        },
+        "noResults": {
+          "title": "No links match “{{query}}”",
+          "titleFilters": "No links in this period",
+          "text": "Try another search or date range."
+        },
+        "delete": {
+          "label": "Delete the link log of {{email}}",
+          "title": "Delete this link log?",
+          "text": "The record will be removed. The link itself keeps working.",
+          "confirm": "Delete"
+        },
+        "deleted": "Link log deleted"
+      },
+      "qr": {
+        "title": "QR session storage",
+        "addon": "Add-on",
+        "info": {
+          "title": "Where QR sessions are saved",
+          "text": "Changes take effect after the service restarts."
+        },
+        "changed": {
+          "title": "Restart the service to apply",
+          "text": "The new storage is used after the service restarts."
+        },
+        "inactive": {
+          "title": "QR add-on isn’t active",
+          "text": "Activate the add-on to let companies connect WhatsApp by scanning a QR code.",
+          "activate": "Activate add-on"
+        },
+        "options": {
+          "local": {
+            "title": "Local",
+            "text": "Saved on the server’s disk."
+          },
+          "mysql": {
+            "title": "MySQL",
+            "text": "Saved in your MySQL database."
+          },
+          "mongodb": {
+            "title": "MongoDB",
+            "text": "Saved in your MongoDB database."
+          }
+        },
+        "saved": "QR storage saved",
+        "activated": "QR add-on activated"
+      }
+    },
+    "channels": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Couldn’t copy. Select the text and copy it instead.",
+      "status": {
+        "title": "Status",
+        "configured": "Configured",
+        "incomplete": "Incomplete",
+        "notSetUp": "Not set up"
+      },
+      "steps": {
+        "title": "Setup steps",
+        "openMeta": "Open Meta for Developers",
+        "guide": "Setup guide"
+      }
+    },
+    "instagram": {
+      "title": "Instagram",
+      "subtitle": "App credentials for Instagram inbox and auto-replies.",
+      "loading": "Loading Instagram settings…",
+      "loadError": "Couldn’t load the Instagram settings",
+      "webhook": "Webhook",
+      "webhookHint": "Paste these values in your Meta app’s webhook settings.",
+      "callbackUrl": "Callback URL",
+      "verifyToken": "Verify token",
+      "redirectUrl": "OAuth redirect URL",
+      "redirectHint": "Add it under Valid OAuth Redirect URIs.",
+      "copied": {
+        "callbackUrl": "Callback URL copied",
+        "verifyToken": "Verify token copied",
+        "redirectUrl": "OAuth redirect URL copied"
+      },
+      "secretHint": "Keep it private. It’s never shown to companies.",
+      "errors": {
+        "title": "Couldn’t save Instagram settings",
+        "text": "Check the highlighted fields.",
+        "appIdRequired": "App ID is required.",
+        "secretRequired": "App secret is required.",
+        "secretLength": "This secret doesn’t look right. It should be {{count}} characters."
+      },
+      "saved": "Instagram settings saved",
+      "status": {
+        "configuredText": "Companies can connect their Instagram accounts.",
+        "incompleteText": "Companies can’t connect Instagram until the credentials are valid."
+      },
+      "steps": {
+        "step1": "Create an app in Meta for Developers",
+        "step2": "Add the Instagram product",
+        "step3": "Paste the webhook values",
+        "step4": "Copy the App ID and secret here"
+      }
+    },
+    "messenger": {
+      "title": "Messenger",
+      "subtitle": "Connect your Facebook app so companies can use Messenger.",
+      "loading": "Loading Messenger settings…",
+      "loadError": "Couldn’t load the Messenger settings",
+      "urls": "URLs for your Facebook app",
+      "urlsHint": "Copy these into your app on Facebook for Developers.",
+      "redirectUrl": "OAuth redirect URL",
+      "redirectHint": "Facebook Login → Settings → Valid OAuth Redirect URIs.",
+      "webhookUrl": "Webhook callback URL",
+      "webhookHint": "Messenger → Settings → Webhooks.",
+      "verifyHint": "Paste it next to the callback URL when you set up webhooks.",
+      "copied": {
+        "redirectUrl": "OAuth redirect URL copied",
+        "webhookUrl": "Webhook URL copied"
+      },
+      "credentialsHint": "Facebook app → Settings → Basic.",
+      "appIdPlaceholder": "e.g. 1127061296728025",
+      "secretPlaceholder": "Paste your app secret",
+      "errors": {
+        "title": "Couldn’t save Messenger settings"
+      },
+      "saved": "Messenger settings saved",
+      "status": {
+        "configuredText": "Companies can connect their Facebook Pages to Messenger.",
+        "incompleteText": "Companies can’t connect Messenger until all credentials are saved."
+      },
+      "steps": {
+        "openFacebook": "Open Facebook for Developers",
+        "step1": {
+          "title": "Create a Facebook app",
+          "text": "Choose “Business” as the app type."
+        },
+        "step2": {
+          "title": "Add the Messenger product",
+          "text": "In the app dashboard, add Messenger and click Set up."
+        },
+        "step3": {
+          "title": "Copy App ID and secret",
+          "text": "Settings → Basic. Paste them on this page."
+        },
+        "step4": {
+          "title": "Add the OAuth redirect URL",
+          "text": "Facebook Login → Settings → Valid OAuth Redirect URIs."
+        },
+        "step5": {
+          "title": "Set up webhooks",
+          "text": "Use the callback URL and verify token. Subscribe to messages and messaging_postbacks."
+        },
+        "step6": {
+          "title": "Go live",
+          "text": "Switch the app to Live and request pages_messaging if needed."
+        }
+      },
+      "live": {
+        "title": "Keep the app in Live mode",
+        "text": "In Development mode only app admins and testers can connect a Page."
+      }
+    },
+    "telegram": {
+      "title": "Telegram",
+      "subtitle": "API credentials companies use to connect Telegram accounts.",
+      "loading": "Loading Telegram settings…",
+      "loadError": "Couldn’t load the Telegram settings",
+      "credentials": "API credentials",
+      "credentialsHint": "From my.telegram.org → API development tools.",
+      "open": "Open my.telegram.org",
+      "apiId": "API ID",
+      "apiHash": "API hash",
+      "apiIdPlaceholder": "e.g. 1234567",
+      "hashPlaceholder": "{{count}}-character hash",
+      "errors": {
+        "title": "Couldn’t save Telegram settings",
+        "apiIdRequired": "API ID is required.",
+        "apiIdNumbers": "Use numbers only.",
+        "hashRequired": "API hash is required.",
+        "hashLength": "The API hash should be {{count}} characters.",
+        "banner": {
+          "apiIdRequired": "Add the API ID, then save.",
+          "apiIdNumbers": "The API ID must be numbers only.",
+          "hashRequired": "Add the API hash, then save.",
+          "hashLength": "The API hash should be {{count}} characters."
+        }
+      },
+      "saved": "Telegram settings saved",
+      "status": {
+        "configured": "Companies can connect their Telegram accounts.",
+        "incomplete": "Companies can’t connect Telegram until the credentials are valid.",
+        "notSetUp": "Add your API credentials so companies can connect Telegram."
+      },
+      "steps": {
+        "step1": {
+          "title": "Sign in to my.telegram.org",
+          "text": "Use the phone number of your Telegram account."
+        },
+        "step2": {
+          "title": "Open API development tools",
+          "text": "Fill in the app name and short name."
+        },
+        "step3": {
+          "title": "Copy API ID and hash",
+          "text": "Paste them on this page and save."
+        }
+      }
+    },
+    "flowTemplates": {
+      "title": "Flow templates",
+      "subtitle": "Ready-made flows companies can import in one click.",
+      "search": "Search templates",
+      "loading": "Loading flow templates…",
+      "loadError": "Couldn’t load the flow templates",
+      "refreshError": "Couldn’t refresh the templates. Showing the last loaded list.",
+      "count_one": "{{count}} template",
+      "count_other": "{{count}} templates",
+      "steps_one": "{{count}} step",
+      "steps_other": "{{count}} steps",
+      "tabs": {
+        "label": "Filter by type",
+        "all": "All"
+      },
+      "types": {
+        "wa_chatbot": "WhatsApp chatbot",
+        "webhook_automation": "Webhook automation"
+      },
+      "columns": {
+        "template": "Template",
+        "type": "Type",
+        "size": "Size",
+        "added": "Added",
+        "actions": "Actions"
+      },
+      "actions": {
+        "delete": "Delete template",
+        "more": "More actions for {{name}}",
+        "edit": "Edit",
+        "download": "Download JSON"
+      },
+      "empty": {
+        "title": "No templates yet",
+        "text": "Templates you add here appear in every company’s template library."
+      },
+      "noResults": {
+        "title": "No templates match “{{query}}”",
+        "titleType": "No templates of this type",
+        "text": "Try another search or type."
+      },
+      "new": {
+        "button": "New template",
+        "title": "New flow template",
+        "subtitle": "Add a ready-made flow companies can import.",
+        "name": "Template name",
+        "namePlaceholder": "e.g. Appointment booking",
+        "description": "Description",
+        "descriptionPlaceholder": "What the flow does, shown to companies",
+        "type": "Type",
+        "save": "Save template",
+        "saving": "Saving…"
+      },
+      "created": {
+        "title": "Template added",
+        "text": "{{name}} is in every company’s template library."
+      },
+      "delete": {
+        "title": "Delete “{{name}}”?",
+        "text": "It will be removed from every company’s template library. Flows already imported won’t change."
+      },
+      "deleted": {
+        "title": "Template deleted",
+        "text": "{{name}} was removed."
+      },
+      "json": {
+        "label": "Flow data (JSON)",
+        "paste": "Paste the flow JSON here",
+        "or": "or",
+        "uploadFile": "upload a .json file",
+        "hint": "Export the flow from the builder, then paste or upload it here.",
+        "upload": "Upload .json",
+        "replace": "Replace file",
+        "valid_one": "Valid JSON · {{count}} step detected",
+        "valid_other": "Valid JSON · {{count}} steps detected",
+        "missingComma": "Invalid JSON. Missing comma at the end of line {{line}}.",
+        "syntaxLine": "Invalid JSON. Check line {{line}}.",
+        "syntax": "Invalid JSON. Check the brackets, quotes and commas.",
+        "notObject": "The flow must be a JSON object, e.g. { \"nodes\": [ … ] }.",
+        "noNodes": "The flow needs a \"nodes\" list.",
+        "tooBig": "The file is larger than 1 MB."
+      },
+      "edit": {
+        "title": "Edit flow template",
+        "subtitle": "Update the details or replace the flow JSON.",
+        "pending": "Saving changes will be available once the template update endpoint is connected."
       }
     }
   }

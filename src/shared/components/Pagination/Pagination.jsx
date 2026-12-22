@@ -12,6 +12,8 @@
 // Pair it with usePagination() (shared/hooks) for client-side paging.
 // Optional "Rows per page [25 ⌄]" before the controls (Figma "Orders"):
 //   pageSize={size} onPageSizeChange={setSize}  (pageSizes default 10/25/50/100)
+// With it the controls are the compact Figma "Orders" ones: ‹ › icon buttons,
+// always shown (disabled on the first / last page), no page numbers.
 // Without onPageSizeChange nothing changes for the other pages.
 // =============================================================
 import { useTranslation } from 'react-i18next'
@@ -59,7 +61,32 @@ function Pagination({ page, pageCount, onChange, label, summary, pageSize, pageS
         </span>
       )}
 
-      {hasPages && (
+      {onPageSizeChange && (
+        <span className="omni-pagination__controls omni-pagination__controls--compact">
+          <button
+            type="button"
+            className="omni-pagination__arrow"
+            aria-label={t('common.pagination.previous')}
+            title={t('common.pagination.previous')}
+            disabled={page <= 1}
+            onClick={() => go(page - 1)}
+          >
+            <Icon name="chevron-left" size={14} flipRtl />
+          </button>
+          <button
+            type="button"
+            className="omni-pagination__arrow"
+            aria-label={t('common.pagination.next')}
+            title={t('common.pagination.next')}
+            disabled={page >= pageCount}
+            onClick={() => go(page + 1)}
+          >
+            <Icon name="chevron-right" size={14} flipRtl />
+          </button>
+        </span>
+      )}
+
+      {hasPages && !onPageSizeChange && (
         <span className="omni-pagination__controls">
           <button type="button" className="omni-pagination__step" disabled={page <= 1} onClick={() => go(page - 1)}>
             <Icon name="chevron-left" size={12} flipRtl />
