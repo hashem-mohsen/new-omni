@@ -15,6 +15,10 @@ export const ADMIN_ROUTES = {
   messenger: '/admin/channels/messenger',
   telegram: '/admin/channels/telegram',
   flowTemplates: '/admin/flow-templates',
+  pages: '/admin/website/pages',
+  newPage: '/admin/website/pages/new',
+  legalPage: '/admin/website/pages/legal/:slug',
+  editPage: '/admin/website/pages/:id/edit',
   newPlan: '/admin/billing/plans/new',
   editPlan: '/admin/billing/plans/:id/edit',
 }
@@ -24,3 +28,7 @@ export const editPlanPath = (id) => ADMIN_ROUTES.editPlan.replace(':id', id)
 
 // /admin/channels/whatsapp/logs
 export const whatsappTabPath = (tab) => ADMIN_ROUTES.whatsappTab.replace(':tab', tab)
+
+// /admin/website/pages/legal/privacy-policy · /admin/website/pages/20/edit
+export const legalPagePath = (slug) => ADMIN_ROUTES.legalPage.replace(':slug', slug)
+export const editPagePath = (id) => ADMIN_ROUTES.editPage.replace(':id', id)

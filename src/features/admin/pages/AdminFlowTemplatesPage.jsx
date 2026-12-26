@@ -3,7 +3,8 @@
 //   <TopBar /> Admin / Flow templates · [+ New template]
 //   card: [All 3 | WhatsApp chatbot 2 | Webhook automation 1]   [search templates]
 //         table · "3 templates"
-// Edit (row button) → the template dialog filled in · ⋯ Download JSON (the
+// Edit (row button) → the template dialog filled in → update_flow_template ·
+// ⋯ Download JSON (the
 // flow as a .json file) · Delete template (confirm).
 // New template → dialog (name, type, description, flow JSON pasted or
 // uploaded – the builder's export) → add_flow_template.
@@ -66,10 +67,11 @@ function AdminFlowTemplatesPage() {
     URL.revokeObjectURL(url)
   }
 
-  const afterCreate = (template) => {
+  const afterSave = (template, { editing }) => {
     setDialog(null)
     reload()
-    toast(t('admin.flowTemplates.created.title'), { description: t('admin.flowTemplates.created.text', { name: template.title }) })
+    const key = editing ? 'saved' : 'created'
+    toast(t(`admin.flowTemplates.${key}.title`), { description: t(`admin.flowTemplates.${key}.text`, { name: template.title }) })
   }
 
   const afterDelete = (template) => {
@@ -169,7 +171,7 @@ function AdminFlowTemplatesPage() {
 
       {content()}
 
-      {dialog && <TemplateDialog key={dialog.id ?? 'new'} template={editing || undefined} onSaved={afterCreate} onClose={() => setDialog(null)} />}
+      {dialog && <TemplateDialog key={dialog.id ?? 'new'} template={editing || undefined} onSaved={afterSave} onClose={() => setDialog(null)} />}
       {deleting && <DeleteTemplateDialog template={deleting} onDeleted={afterDelete} onClose={() => setDeletingId(null)} />}
     </div>
   )

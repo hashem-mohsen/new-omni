@@ -17,10 +17,12 @@ export default defineConfig({
     // the browser calls /api on localhost and Vite forwards it to the backend,
     // presenting the backend's own origin. /socket.io is the inbox's live
     // connection (shared/api/socketClient.js) – polling and WebSocket.
+    // /media serves uploaded files (page covers…) from the backend.
     proxy: apiTarget
       ? {
           '/api': { target: apiTarget, changeOrigin: true, headers: { origin: apiTarget } },
           '/socket.io': { target: apiTarget, changeOrigin: true, ws: true, headers: { origin: apiTarget } },
+          '/media': { target: apiTarget, changeOrigin: true },
         }
       : undefined,
   },

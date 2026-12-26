@@ -7,8 +7,7 @@
 //   <TemplateDialog template? onSaved onClose />
 //       new: name * | type * · description · flow JSON * (paste / upload –
 //       FlowJsonField) · Save template
-//       edit (`template` given): the same fields filled in – saving waits for
-//       the update endpoint (GAP-FT02)
+//       edit (`template` given): the same fields filled in → update_flow_template
 //   <DeleteTemplateDialog template onDeleted onClose />
 // =============================================================
 import { useId, useState } from 'react'
@@ -22,7 +21,7 @@ import Modal from '@/shared/components/Modal/Modal'
 import Select from '@/shared/components/Select/Select'
 import { useFormat } from '@/shared/hooks/useFormat'
 import { requestErrorKey } from '@/features/auth/auth.errors'
-import { addFlowTemplate, deleteFlowTemplate } from '../admin.api'
+import { addFlowTemplate, deleteFlowTemplate, updateFlowTemplate } from '../admin.api'
 import { TEMPLATE_TYPES, TYPE_ICONS, checkFlowJson, stepCount } from '../flowTemplates.utils'
 import FlowJsonField from './FlowJsonField'
 
@@ -115,8 +114,7 @@ export function TemplateDialog({ template, onSaved, onClose }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const check = checkFlowJson(values.json)
-  // Editing can't be saved until there is an update endpoint (GAP-FT02)
-  const ready = !editing && values.title.trim() !== '' && values.json !== '' && check.ok
+  const ready = values.title.trim() !== '' && values.json !== '' && check.ok
   const set = (field) => (value) => setValues((current) => ({ ...current, [field]: value }))
 
   const create = async () => {
@@ -125,8 +123,9 @@ export function TemplateDialog({ template, onSaved, onClose }) {
     setError(null)
     try {
       const saved = { title: values.title.trim(), description: values.description.trim(), source: values.source, flow: check.flow }
-      await addFlowTemplate(saved)
-      onSaved(saved)
+      if (editing) await updateFlowTemplate({ id: template.id, ...saved })
+      else await addFlowTemplate(saved)
+      onSaved(saved, { editing })
     } catch (problem) {
       setError(errorText(problem))
       setBusy(false)
@@ -146,7 +145,7 @@ export function TemplateDialog({ template, onSaved, onClose }) {
         <>
           <Button onClick={onClose}>{t('common.cancel')}</Button>
           <Button type="submit" variant="primary" disabled={!ready || busy} aria-busy={busy || undefined}>
-            {t(busy ? 'admin.flowTemplates.new.saving' : 'admin.flowTemplates.new.save')}
+            {t(busy ? 'admin.flowTemplates.new.saving' : editing ? 'admin.flowTemplates.edit.save' : 'admin.flowTemplates.new.save')}
           </Button>
         </>
       }
@@ -185,7 +184,6 @@ export function TemplateDialog({ template, onSaved, onClose }) {
         )}
       </FormField>
       <FlowJsonField value={values.json} onChange={set('json')} check={check} />
-      {editing && <p className="omni-admin-template-dialog__note">{t('admin.flowTemplates.edit.pending')}</p>}
       {error && <FieldError>{error}</FieldError>}
     </Modal>
   )

@@ -9,7 +9,7 @@
 //               /admin/overview, /admin/companies, /admin/billing/plans
 //               (+ /new, /:id/edit), /admin/billing/orders, /admin/billing/gateways,
 //               /admin/channels/whatsapp/:tab, /admin/channels/instagram | messenger | telegram,
-//               /admin/flow-templates
+//               /admin/flow-templates, /admin/website/pages (+ /new, /legal/:slug, /:id/edit)
 //               (AdminShell) while signed in;
 //               /admin → overview
 // <ToastProvider> lets any page show a toast (useToast).
@@ -77,6 +77,8 @@ import AdminInstagramPage from '@/features/admin/pages/AdminInstagramPage'
 import AdminMessengerPage from '@/features/admin/pages/AdminMessengerPage'
 import AdminTelegramPage from '@/features/admin/pages/AdminTelegramPage'
 import AdminFlowTemplatesPage from '@/features/admin/pages/AdminFlowTemplatesPage'
+import AdminPagesPage from '@/features/admin/pages/AdminPagesPage'
+import AdminPageEditorPage from '@/features/admin/pages/AdminPageEditorPage'
 import { ADMIN_ROUTES } from '@/features/admin/admin.routes'
 
 // Sidebar + content frame shared by every app screen
@@ -178,6 +180,10 @@ function App() {
               <Route path={ADMIN_ROUTES.messenger} element={<AdminMessengerPage />} />
               <Route path={ADMIN_ROUTES.telegram} element={<AdminTelegramPage />} />
               <Route path={ADMIN_ROUTES.flowTemplates} element={<AdminFlowTemplatesPage />} />
+              <Route path={ADMIN_ROUTES.pages} element={<AdminPagesPage />} />
+              <Route path={ADMIN_ROUTES.newPage} element={<AdminPageEditorPage />} />
+              <Route path={ADMIN_ROUTES.legalPage} element={<AdminPageEditorPage />} />
+              <Route path={ADMIN_ROUTES.editPage} element={<AdminPageEditorPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to={ADMIN_ROUTES.root} replace />} />

@@ -15,8 +15,10 @@
 //   updateInstagramSettings      → Channels › Instagram
 //   getMessengerConfig() · saveMessengerConfig · getTelegramConfig() ·
 //   saveTelegramConfig           → Channels › Messenger / Telegram
-//   getFlowTemplates() · addFlowTemplate · deleteFlowTemplate
-//                                → Flow templates (bottom of the file)
+//   getFlowTemplates() · addFlowTemplate · updateFlowTemplate · deleteFlowTemplate
+//                                → Flow templates
+//   getCustomPages() · getLegalPages() · getPageBySlug · updateLegalPage · addPage · deletePage
+//                                → Website › Pages (bottom of the file)
 // Every call sends the ADMIN token ('' = none – never the user's token,
 // see apiClient); a 401 (or `logout: true`) on a signed-in call signs the
 // admin out.
@@ -350,6 +352,78 @@ export async function addFlowTemplate({ title, description, source, flow }) {
   )
 }
 
+// Same body as add_flow_template + the template's id
+export async function updateFlowTemplate({ id, title, description, source, flow }) {
+  ensureSuccess(
+    await adminCall((options) => api.post('/api/admin/update_flow_template', { id, title, description, source, data: flow }, options)),
+    'Could not save the flow template',
+  )
+}
+
 export async function deleteFlowTemplate({ id }) {
   ensureSuccess(await adminCall((options) => api.post('/api/admin/delete_flow_template', { id }, options)), 'Could not delete the flow template')
+}
+
+// ---------- Website › Pages ----------
+// get_pages lists the custom pages only; the two legal pages are read by slug.
+// Each legal page has its own update endpoint, which takes the whole page.
+// No `updatedAt` – pages carry `createdAt` only.
+const LEGAL_UPDATE_PATHS = {
+  'privacy-policy': '/api/admin/update_privacy_policy',
+  'terms-and-conditions': '/api/admin/update_terms',
+}
+
+function toPage(page) {
+  return {
+    id: page.id,
+    slug: page.slug ?? '',
+    title: page.title ?? '',
+    image: page.image ?? '',
+    content: page.content ?? '',
+    permanent: Number(page.permanent) === 1,
+    createdAt: page.createdAt ?? null,
+    raw: page,
+  }
+}
+
+export async function getPageBySlug({ slug }, { signal } = {}) {
+  const body = await adminCall((options) => api.post('/api/admin/get_page_slug', { slug }, { ...options, signal }))
+  if (!body?.data) throw new ApiError(body?.msg ?? 'Page not found', { status: 404 })
+  return toPage(body.data)
+}
+
+// Custom pages, newest first (the list shows as soon as this one answers)
+export async function getCustomPages(_params, { signal } = {}) {
+  const list = await adminCall((options) => api.get('/api/admin/get_pages', null, { ...options, signal }))
+  return (list.data ?? [])
+    .map(toPage)
+    .filter((page) => !page.permanent)
+    .sort((a, b) => new Date(b.createdAt ?? 0) - new Date(a.createdAt ?? 0) || b.id - a.id)
+}
+
+// → { [slug]: page | null } – a missing legal page doesn't fail the others
+export async function getLegalPages(_params, { signal } = {}) {
+  const slugs = Object.keys(LEGAL_UPDATE_PATHS)
+  const pages = await Promise.all(slugs.map((slug) => getPageBySlug({ slug }, { signal }).catch(() => null)))
+  return Object.fromEntries(slugs.map((slug, index) => [slug, pages[index]]))
+}
+
+// The whole page as get_page_slug returned it, with the new content
+export async function updateLegalPage(page, content) {
+  const path = LEGAL_UPDATE_PATHS[page.slug]
+  ensureSuccess(await adminCall((options) => api.post(path, { ...page.raw, content }, options)), 'Could not save the page')
+}
+
+// multipart: file (optional cover), title, content, slug
+export async function addPage({ title, slug, content, file }) {
+  const form = new FormData()
+  if (file) form.append('file', file)
+  form.append('title', title)
+  form.append('content', content)
+  form.append('slug', slug)
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/add_page', form, options)), 'Could not add the page')
+}
+
+export async function deletePage({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/del_page', { id }, options)), 'Could not delete the page')
 }

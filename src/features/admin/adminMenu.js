@@ -2,7 +2,8 @@
 // Admin sidebar menu (same shape as layout/Sidebar/sidebarMenu.js)
 //   id → "sidebar.nav.<id>",  section title → "sidebar.sections.<title>"
 // Overview, Companies, Billing (Plans, Orders, Payment gateways) and
-// Channels (WhatsApp, Instagram, Messenger, Telegram) and Flow templates have pages; the others only
+// Channels (WhatsApp, Instagram, Messenger, Telegram), Flow templates and
+// Website › Pages have pages; the others only
 // highlight until their screens are designed (GAP-010, GAP-P14).
 // =============================================================
 import { ADMIN_ROUTES } from './admin.routes'
@@ -41,7 +42,17 @@ export const ADMIN_MENU = [
     id: 'contentSystem',
     title: 'contentSystem',
     items: [
-      { id: 'website', icon: 'globe' },
+      {
+        id: 'website',
+        icon: 'globe',
+        children: [
+          { id: 'pages', path: ADMIN_ROUTES.pages },
+          { id: 'faq' },
+          { id: 'partners' },
+          { id: 'testimonials' },
+          { id: 'contactLeads' },
+        ],
+      },
       { id: 'settings', icon: 'settings' },
     ],
   },

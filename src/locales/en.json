@@ -70,7 +70,12 @@
       "whatsapp": "WhatsApp",
       "instagram": "Instagram",
       "messenger": "Messenger",
-      "telegram": "Telegram"
+      "telegram": "Telegram",
+      "pages": "Pages",
+      "faq": "FAQ",
+      "partners": "Partners",
+      "testimonials": "Testimonials",
+      "contactLeads": "Contact leads"
     },
     "account": {
       "profile": "My profile",
@@ -4351,7 +4356,131 @@
       "edit": {
         "title": "Edit flow template",
         "subtitle": "Update the details or replace the flow JSON.",
-        "pending": "Saving changes will be available once the template update endpoint is connected."
+        "save": "Save changes"
+      },
+      "saved": {
+        "title": "Template saved",
+        "text": "{{name}} was updated in every company’s template library."
+      }
+    },
+    "pages": {
+      "title": "Pages",
+      "subtitle": "Legal and custom pages on your website.",
+      "new": "New page",
+      "newTitle": "New page",
+      "edit": "Edit",
+      "back": "Back to pages",
+      "publish": "Publish page",
+      "save": "Save changes",
+      "settings": "Page settings",
+      "added": "Added {{date}}",
+      "loading": "Loading pages…",
+      "loadError": "Couldn’t load the pages",
+      "refreshError": "Couldn’t refresh the pages. Showing the last loaded list.",
+      "copied": "Link to {{url}} copied",
+      "legal": {
+        "title": "Legal pages",
+        "privacy": "Privacy policy",
+        "terms": "Terms & conditions"
+      },
+      "custom": {
+        "title": "Custom pages",
+        "count_one": "{{count}} page",
+        "count_other": "{{count}} pages",
+        "empty": {
+          "title": "No custom pages yet",
+          "text": "Add pages like About or Careers to your website."
+        }
+      },
+      "columns": {
+        "page": "Page",
+        "url": "URL",
+        "added": "Added",
+        "actions": "Actions"
+      },
+      "actions": {
+        "view": "View on website",
+        "copy": "Copy link",
+        "delete": "Delete page",
+        "more": "More actions for {{name}}"
+      },
+      "fields": {
+        "title": "Page title",
+        "titlePlaceholder": "e.g. About us",
+        "content": "Page content",
+        "contentPlaceholderNew": "Tell visitors who you are and what you do…",
+        "contentPlaceholder": "Write the page content…",
+        "url": "URL",
+        "urlHint": "Created from the title. You can edit it.",
+        "urlFixed": "Legal page URLs can’t be changed."
+      },
+      "cover": {
+        "label": "Cover image",
+        "click": "Click to upload",
+        "drag": "or drag a file",
+        "hint": "PNG or JPG, up to 200 KB",
+        "type": "Use a PNG or JPG image.",
+        "size": "The image is larger than 200 KB.",
+        "remove": "Remove the cover image"
+      },
+      "errors": {
+        "titleRequired": "Page title is required.",
+        "slugRequired": "Add a URL for the page.",
+        "slugTaken": "Another page already uses this URL.",
+        "saveFailed": "Couldn’t save the page",
+        "banner": {
+          "titleRequired": "Add a page title to publish",
+          "slugRequired": "Add a URL to publish",
+          "slugTaken": "Choose another URL to publish"
+        }
+      },
+      "editPending": {
+        "title": "Editing custom pages isn’t available yet",
+        "text": "You can view the page here. Saving changes needs the page update endpoint."
+      },
+      "published": {
+        "title": "Page published",
+        "text": "{{url}} is live."
+      },
+      "saved": {
+        "title": "Page saved",
+        "text": "{{url}} was updated."
+      },
+      "delete": {
+        "title": "Delete “{{name}}”?",
+        "text": "The page and its link {{url}} will stop working. This can’t be undone."
+      },
+      "deleted": {
+        "title": "Page deleted",
+        "text": "{{name}} was removed from your website."
+      },
+      "editor": {
+        "toolbar": "Formatting",
+        "block": "Text style",
+        "html": "Edit HTML",
+        "blocks": {
+          "p": "Paragraph",
+          "h1": "Heading 1",
+          "h2": "Heading 2",
+          "h3": "Heading 3"
+        },
+        "marks": {
+          "bold": "Bold",
+          "italic": "Italic",
+          "underline": "Underline"
+        },
+        "url": "URL",
+        "invalidUrl": "Enter a link that starts with https:// or /.",
+        "link": {
+          "title": "Add link",
+          "insert": "Add link",
+          "placeholder": "https://example.com"
+        },
+        "image": {
+          "title": "Add image",
+          "insert": "Add image",
+          "placeholder": "https://example.com/image.png"
+        }
       }
     }
   }
