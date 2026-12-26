@@ -4482,6 +4482,207 @@
           "placeholder": "https://example.com/image.png"
         }
       }
+    },
+    "faq": {
+      "title": "FAQ",
+      "subtitle": "Questions shown on your website.",
+      "loading": "Loading questions…",
+      "loadError": "Couldn’t load the questions",
+      "refreshError": "Couldn’t refresh the questions. Showing the last loaded list.",
+      "saving": "Saving…",
+      "empty": {
+        "title": "No questions yet",
+        "text": "Answer common questions so visitors don’t have to ask."
+      },
+      "new": {
+        "button": "New question",
+        "title": "New question",
+        "save": "Add question"
+      },
+      "edit": {
+        "title": "Edit question",
+        "save": "Save changes"
+      },
+      "fields": {
+        "question": "Question",
+        "questionPlaceholder": "e.g. Do you offer a free trial?",
+        "answer": "Answer",
+        "answerPlaceholder": "Write a short, clear answer"
+      },
+      "actions": {
+        "edit": "Edit",
+        "delete": "Delete “{{name}}”"
+      },
+      "delete": {
+        "title": "Delete this question?",
+        "text": "“{{name}}” will be removed from your website.",
+        "confirm": "Delete"
+      },
+      "created": {
+        "title": "Question added",
+        "text": "“{{name}}” is now on your website."
+      },
+      "saved": {
+        "title": "Changes saved",
+        "text": "“{{name}}” was updated."
+      },
+      "deleted": {
+        "title": "Question deleted",
+        "text": "“{{name}}” was removed from your website."
+      }
+    },
+    "partners": {
+      "title": "Partners",
+      "subtitle": "Logos shown in the “Trusted by” strip on your website.",
+      "card": "Partner logos",
+      "upload": "Upload logo",
+      "rules": "PNG or JPG, up to 200 KB",
+      "count_one": "{{count}} logo",
+      "count_other": "{{count}} logos",
+      "note": "Logos show in this order on your website. Use transparent PNGs for the best result.",
+      "uploading": "Uploading… {{percent}}%",
+      "uploadingLabel": "Upload progress",
+      "added": "Added {{date}}",
+      "logo": "Partner logo",
+      "logoAlt": "Partner logo · {{added}}",
+      "loading": "Loading partner logos…",
+      "loadError": "Couldn’t load the partner logos",
+      "refreshError": "Couldn’t refresh the logos. Showing the last loaded list.",
+      "uploaded": "Logo uploaded",
+      "deleted": "Logo deleted",
+      "empty": {
+        "title": "No partner logos yet",
+        "text": "Upload logos of companies you work with."
+      },
+      "errors": {
+        "sizeTitle": "File is too large",
+        "sizeText": "Max 200 KB. Try again.",
+        "typeTitle": "Unsupported file",
+        "typeText": "Use a PNG or JPG image.",
+        "failedTitle": "Upload failed"
+      },
+      "delete": {
+        "button": "Delete logo",
+        "title": "Delete this logo?",
+        "text": "It will be removed from your website.",
+        "confirm": "Delete"
+      }
+    },
+    "testimonials": {
+      "title": "Testimonials",
+      "subtitle": "Customer quotes shown on your website.",
+      "loading": "Loading testimonials…",
+      "loadError": "Couldn’t load the testimonials",
+      "refreshError": "Couldn’t refresh the testimonials. Showing the last loaded list.",
+      "saving": "Saving…",
+      "empty": {
+        "title": "No testimonials yet",
+        "text": "Add a customer quote to build trust on your website."
+      },
+      "new": {
+        "button": "New testimonial",
+        "title": "New testimonial",
+        "save": "Add testimonial"
+      },
+      "edit": {
+        "title": "Edit testimonial",
+        "save": "Save changes"
+      },
+      "fields": {
+        "title": "Title",
+        "titlePlaceholder": "e.g. Our go-to support tool",
+        "quote": "Quote",
+        "quotePlaceholder": "What did the customer say?",
+        "name": "Reviewer name",
+        "namePlaceholder": "e.g. Sara Ramzy",
+        "position": "Reviewer position",
+        "positionPlaceholder": "e.g. Support lead, Nile Retail"
+      },
+      "actions": {
+        "edit": "Edit {{name}}’s testimonial",
+        "delete": "Delete {{name}}’s testimonial"
+      },
+      "delete": {
+        "title": "Delete this testimonial?",
+        "text": "{{name}}’s quote will be removed from your website.",
+        "confirm": "Delete"
+      },
+      "created": {
+        "title": "Testimonial added",
+        "text": "{{name}}’s quote is now on your website."
+      },
+      "saved": {
+        "title": "Changes saved",
+        "text": "{{name}}’s testimonial was updated."
+      },
+      "deleted": {
+        "title": "Testimonial deleted",
+        "text": "{{name}}’s quote was removed from your website."
+      }
+    },
+    "contactLeads": {
+      "title": "Contact leads",
+      "subtitle": "Messages sent from your website’s contact form.",
+      "export": "Export",
+      "search": "Search name, email or mobile",
+      "loading": "Loading messages…",
+      "loadError": "Couldn’t load the messages",
+      "refreshError": "Couldn’t refresh the messages. Showing the last loaded list.",
+      "pages": "Message pages",
+      "showing_one": "Showing {{from}}–{{to}} of {{count}} message",
+      "showing_other": "Showing {{from}}–{{to}} of {{count}} messages",
+      "columns": {
+        "from": "From",
+        "mobile": "Mobile",
+        "message": "Message",
+        "received": "Received",
+        "actions": "Actions"
+      },
+      "actions": {
+        "view": "View",
+        "delete": "Delete the message from {{name}}",
+        "deleteShort": "Delete",
+        "reply": "Reply by email"
+      },
+      "time": {
+        "today": "Today, {{time}}",
+        "yesterday": "Yesterday",
+        "yesterdayAt": "Yesterday, {{time}}",
+        "dateAt": "{{date}}, {{time}}"
+      },
+      "details": {
+        "subtitle": "Contact form message",
+        "message": "Message",
+        "name": "Name",
+        "email": "Email",
+        "mobile": "Mobile",
+        "received": "Received",
+        "unknown": "Unknown sender"
+      },
+      "empty": {
+        "title": "No messages yet",
+        "text": "Contact form submissions from your website show up here."
+      },
+      "noResults": {
+        "title": "No messages match “{{query}}”",
+        "text": "Try another name, email or mobile number.",
+        "clear": "Clear search"
+      },
+      "delete": {
+        "title": "Delete this message?",
+        "text": "The message from {{name}} will be removed."
+      },
+      "deleted": {
+        "title": "Message deleted",
+        "text": "The message from {{name}} was removed."
+      },
+      "csv": {
+        "name": "Name",
+        "email": "Email",
+        "mobile": "Mobile",
+        "message": "Message",
+        "received": "Received"
+      }
     }
   }
 }

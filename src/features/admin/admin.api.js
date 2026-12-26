@@ -18,7 +18,15 @@
 //   getFlowTemplates() · addFlowTemplate · updateFlowTemplate · deleteFlowTemplate
 //                                → Flow templates
 //   getCustomPages() · getLegalPages() · getPageBySlug · updateLegalPage · addPage · deletePage
-//                                → Website › Pages (bottom of the file)
+//                                → Website › Pages
+//   getFaqs() · addFaq · updateFaq · deleteFaq
+//                                → Website › FAQ
+//   getBrands() · addBrandLogo · deleteBrandLogo
+//                                → Website › Partners
+//   getTestimonials() · addTestimonial · updateTestimonial · deleteTestimonial
+//                                → Website › Testimonials
+//   getContactLeads() · deleteContactLead
+//                                → Website › Contact leads (bottom of the file)
 // Every call sends the ADMIN token ('' = none – never the user's token,
 // see apiClient); a 401 (or `logout: true`) on a signed-in call signs the
 // admin out.
@@ -426,4 +434,99 @@ export async function addPage({ title, slug, content, file }) {
 
 export async function deletePage({ id }) {
   ensureSuccess(await adminCall((options) => api.post('/api/admin/del_page', { id }, options)), 'Could not delete the page')
+}
+
+// ---------- Website › FAQ ----------
+// get_faq comes back oldest first – the order the website shows them (GAP-003)
+export async function getFaqs(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_faq', null, { ...options, signal }))
+  return (body.data ?? []).map((faq) => ({ id: faq.id, question: faq.question ?? '', answer: faq.answer ?? '' }))
+}
+
+export async function addFaq({ question, answer }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/add_faq', { question, answer }, options)), 'Could not add the question')
+}
+
+// Same body as add_faq + the question's id
+export async function updateFaq({ id, question, answer }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/update_faq', { id, question, answer }, options)), 'Could not save the question')
+}
+
+export async function deleteFaq({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/del_faq', { id }, options)), 'Could not delete the question')
+}
+
+// ---------- Website › Partners ----------
+// get_brands: { id, filename (stored name – the original isn't kept), createdAt },
+// oldest first = the order of the website's "Trusted by" strip (GAP-P05)
+export async function getBrands(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_brands', null, { ...options, signal }))
+  return (body.data ?? []).map((brand) => ({ id: brand.id, filename: brand.filename ?? '', createdAt: brand.createdAt ?? null }))
+}
+
+// multipart: file · onProgress(0–100) follows the upload
+export async function addBrandLogo(file, { onProgress } = {}) {
+  const form = new FormData()
+  form.append('file', file)
+  ensureSuccess(
+    await adminCall((options) => api.post('/api/admin/add_brand_image', form, { ...options, onUploadProgress: onProgress })),
+    'Could not upload the logo',
+  )
+}
+
+export async function deleteBrandLogo({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/del_brand_logo', { id }, options)), 'Could not delete the logo')
+}
+
+// ---------- Website › Testimonials ----------
+// get_testi, in the order it comes back (GAP-T06). The quote is sent and
+// kept exactly as typed – the UI adds the quotation marks (GAP-T01).
+export async function getTestimonials(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_testi', null, { ...options, signal }))
+  return (body.data ?? []).map((item) => ({
+    id: item.id,
+    title: item.title ?? '',
+    quote: item.description ?? '',
+    name: item.reviewer_name ?? '',
+    position: item.reviewer_position ?? '',
+  }))
+}
+
+const testimonialBody = ({ title, quote, name, position }) => ({ title, description: quote, reviewer_name: name, reviewer_position: position })
+
+export async function addTestimonial(testimonial) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/add_testimonial', testimonialBody(testimonial), options)), 'Could not add the testimonial')
+}
+
+// Same body as add_testimonial + the testimonial's id
+export async function updateTestimonial({ id, ...testimonial }) {
+  ensureSuccess(
+    await adminCall((options) => api.post('/api/admin/update_testimonial', { id, ...testimonialBody(testimonial) }, options)),
+    'Could not save the testimonial',
+  )
+}
+
+export async function deleteTestimonial({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/del_testi', { id }, options)), 'Could not delete the testimonial')
+}
+
+// ---------- Website › Contact leads ----------
+// Newest first (GAP-L03). Names and emails are shown as stored (GAP-L02).
+export async function getContactLeads(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_contact_leads', null, { ...options, signal }))
+  return (body.data ?? [])
+    .map((lead) => ({
+      id: lead.id,
+      name: (lead.name ?? '').trim(),
+      email: (lead.email ?? '').trim(),
+      mobile: (lead.mobile ?? '').trim(),
+      message: lead.content ?? '',
+      createdAt: lead.createdAt ?? null,
+    }))
+    .sort((a, b) => new Date(b.createdAt ?? 0) - new Date(a.createdAt ?? 0) || b.id - a.id)
+}
+
+// "del_cotact_entry" is the real backend path
+export async function deleteContactLead({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/del_cotact_entry', { id }, options)), 'Could not delete the message')
 }

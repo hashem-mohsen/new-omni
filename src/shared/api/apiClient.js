@@ -15,6 +15,9 @@
 //     false (the backend also reports errors as HTTP 200 + success:false)
 // A FormData body (file uploads) is sent as multipart/form-data as it is.
 // Pass { signal } to cancel a request (AbortController).
+// Pass { onUploadProgress } (0–100) to follow an upload: only then is the
+// request sent with XMLHttpRequest (fetch reports no upload progress) –
+// same headers, token, errors and signal; every other call uses fetch.
 // Pass { token } to send another Bearer token for this one call
 // (e.g. the password-recovery token from the email link, the admin token);
 // { token: '' } sends none. A 401 then never signs the user out.
@@ -31,7 +34,32 @@ export class ApiError extends Error {
   }
 }
 
-async function request(method, path, { query, body, signal, token: customToken } = {}) {
+// fetch-like answer from XMLHttpRequest, reporting upload progress
+function sendWithProgress(url, { method, headers, body, signal }, onUploadProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    const abortError = () => new DOMException('The request was aborted.', 'AbortError')
+    if (signal?.aborted) return reject(abortError())
+    xhr.open(method, url)
+    Object.entries(headers).forEach(([name, value]) => xhr.setRequestHeader(name, value))
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) onUploadProgress((event.loaded / event.total) * 100)
+    }
+    xhr.onload = () =>
+      resolve({
+        ok: xhr.status >= 200 && xhr.status < 300,
+        status: xhr.status,
+        statusText: xhr.statusText,
+        json: async () => JSON.parse(xhr.responseText),
+      })
+    xhr.onerror = () => reject(new TypeError('Network request failed'))
+    xhr.onabort = () => reject(abortError())
+    signal?.addEventListener('abort', () => xhr.abort(), { once: true })
+    xhr.send(body ?? null)
+  })
+}
+
+async function request(method, path, { query, body, signal, token: customToken, onUploadProgress } = {}) {
   const url = new URL(`${API_BASE_URL}${path}`, window.location.origin)
   Object.entries(query ?? {}).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value)
@@ -48,12 +76,13 @@ async function request(method, path, { query, body, signal, token: customToken }
 
   let response
   try {
-    response = await fetch(url, {
+    const init = {
       method,
       headers,
       body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
       signal,
-    })
+    }
+    response = onUploadProgress ? await sendWithProgress(url, init, onUploadProgress) : await fetch(url, init)
   } catch (error) {
     if (error.name === 'AbortError') throw error
     throw new ApiError(error.message, { status: 0 })

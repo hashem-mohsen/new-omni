@@ -9,7 +9,9 @@
 //               /admin/overview, /admin/companies, /admin/billing/plans
 //               (+ /new, /:id/edit), /admin/billing/orders, /admin/billing/gateways,
 //               /admin/channels/whatsapp/:tab, /admin/channels/instagram | messenger | telegram,
-//               /admin/flow-templates, /admin/website/pages (+ /new, /legal/:slug, /:id/edit)
+//               /admin/flow-templates, /admin/website/pages (+ /new, /legal/:slug, /:id/edit),
+//               /admin/website/faq, /admin/website/partners, /admin/website/testimonials,
+//               /admin/website/contact-leads
 //               (AdminShell) while signed in;
 //               /admin → overview
 // <ToastProvider> lets any page show a toast (useToast).
@@ -79,6 +81,10 @@ import AdminTelegramPage from '@/features/admin/pages/AdminTelegramPage'
 import AdminFlowTemplatesPage from '@/features/admin/pages/AdminFlowTemplatesPage'
 import AdminPagesPage from '@/features/admin/pages/AdminPagesPage'
 import AdminPageEditorPage from '@/features/admin/pages/AdminPageEditorPage'
+import AdminFaqPage from '@/features/admin/pages/AdminFaqPage'
+import AdminPartnersPage from '@/features/admin/pages/AdminPartnersPage'
+import AdminTestimonialsPage from '@/features/admin/pages/AdminTestimonialsPage'
+import AdminContactLeadsPage from '@/features/admin/pages/AdminContactLeadsPage'
 import { ADMIN_ROUTES } from '@/features/admin/admin.routes'
 
 // Sidebar + content frame shared by every app screen
@@ -184,6 +190,10 @@ function App() {
               <Route path={ADMIN_ROUTES.newPage} element={<AdminPageEditorPage />} />
               <Route path={ADMIN_ROUTES.legalPage} element={<AdminPageEditorPage />} />
               <Route path={ADMIN_ROUTES.editPage} element={<AdminPageEditorPage />} />
+              <Route path={ADMIN_ROUTES.faq} element={<AdminFaqPage />} />
+              <Route path={ADMIN_ROUTES.partners} element={<AdminPartnersPage />} />
+              <Route path={ADMIN_ROUTES.testimonials} element={<AdminTestimonialsPage />} />
+              <Route path={ADMIN_ROUTES.contactLeads} element={<AdminContactLeadsPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to={ADMIN_ROUTES.root} replace />} />

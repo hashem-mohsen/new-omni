@@ -54,6 +54,7 @@
   --omni-plan-soft-bg: #{$omni-navy-50}; // admin plans: price box, QR options
   --omni-plan-tag-bg: #{$omni-navy-100}; // admin plans: Paid tag, limit badges
   --omni-plan-tag-fg: #{$omni-navy-800};
+  --omni-admin-empty-icon: #{$omni-navy-950}; // admin soft empty-state icon
   --omni-avatar-bg: #{$omni-l-indigo-100};
   --omni-avatar-fg: #{$omni-l-indigo-800};
 
@@ -346,6 +347,7 @@
   --omni-plan-soft-bg: rgba(255, 255, 255, 0.05);
   --omni-plan-tag-bg: rgba(255, 255, 255, 0.1);
   --omni-plan-tag-fg: var(--omni-text-strong);
+  --omni-admin-empty-icon: var(--omni-text-strong);
 
   @each $tone in green, blue, pink, indigo, amber, red {
     --omni-tone-#{$tone}-bg: color-mix(

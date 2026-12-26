@@ -19,6 +19,10 @@ export const ADMIN_ROUTES = {
   newPage: '/admin/website/pages/new',
   legalPage: '/admin/website/pages/legal/:slug',
   editPage: '/admin/website/pages/:id/edit',
+  faq: '/admin/website/faq',
+  partners: '/admin/website/partners',
+  testimonials: '/admin/website/testimonials',
+  contactLeads: '/admin/website/contact-leads',
   newPlan: '/admin/billing/plans/new',
   editPlan: '/admin/billing/plans/:id/edit',
 }

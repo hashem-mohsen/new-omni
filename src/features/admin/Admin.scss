@@ -2438,3 +2438,342 @@
   font-size: 12px;
   resize: vertical;
 }
+
+// ---------- Website › FAQ (Figma "Website · FAQ") ----------
+// Rows: 32px ❔ tile (radius 8, navy/50) · question / full answer · Edit 🗑,
+// divided by lines
+.omni-admin-card.omni-admin-faq {
+  padding-block: 4px;
+}
+
+.omni-admin-faq__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omni-admin-faq__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+
+  + .omni-admin-faq__row {
+    border-top: 1px solid var(--omni-border);
+  }
+}
+
+.omni-admin-faq__tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--omni-border);
+  border-radius: 8px;
+  background: var(--omni-plan-soft-bg);
+  color: var(--omni-text-strong);
+}
+
+.omni-admin-faq__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.omni-admin-faq__question {
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+// The whole answer, wrapped (GAP-009)
+.omni-admin-faq__answer {
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre-line;
+}
+
+.omni-admin-faq-dialog .omni-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+// ---------- Website › Partners (Figma "Website · Partners") ----------
+// Grid of 204px cards (gap 16). Upload tile 204 × 138: dashed 4/4, radius 12,
+// padding 16, gap 8, navy/50. Logo card: radius 12, border, padding 12,
+// gap 10; logo area 88px, radius 8, navy/50 – the image is contained.
+.omni-admin-partners__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 204px);
+  gap: 16px;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.omni-admin-partners__upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 138px;
+  padding: 16px;
+  border: 1px dashed var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-plan-soft-bg);
+  color: var(--omni-text-strong);
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+
+  strong {
+    font-weight: 600;
+    line-height: 16px;
+  }
+
+  &.is-dragging,
+  &:hover:not(:disabled) {
+    border-color: var(--omni-link);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--omni-link);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: progress;
+  }
+
+  &.has-error {
+    border-color: var(--omni-tone-red-fg);
+    background: var(--omni-tone-red-bg);
+
+    .omni-icon,
+    strong {
+      color: var(--omni-tone-red-fg);
+    }
+  }
+}
+
+.omni-admin-partners__hint {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// Uploading bar: 150 × 6, radius 3, navy on navy/100
+.omni-admin-partners__bar.omni-progress-bar {
+  width: 150px;
+  max-width: 100%;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.omni-admin-partners__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface);
+  transition: border-color 0.15s ease;
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--omni-primary);
+  }
+}
+
+.omni-admin-partners__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--omni-plan-soft-bg);
+  color: var(--omni-text-subtle);
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.omni-admin-partners__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.omni-admin-partners__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--omni-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.omni-admin-partners__delete.omni-icon-btn {
+  width: 24px;
+  height: 24px;
+  color: var(--omni-danger-solid);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--omni-tone-red-bg);
+  }
+}
+
+.omni-admin-partners__note {
+  margin: 0;
+  color: var(--omni-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.omni-admin-partners__bone {
+  height: 138px;
+  border-radius: 12px;
+}
+
+// ---------- Website › Testimonials (Figma "Website · Testimonials") ----------
+// Cards 2 a row (gap 16; 1 below 992px), same height in a row: radius 16,
+// border, padding 24, gap 14 · gold #D5A815 mark (--omni-warning) · title ·
+// “quote” · footer under a line pinned to the bottom
+.omni-admin-testimonials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-admin-card.omni-admin-testimonial {
+  flex: 1;
+  gap: 14px;
+  border-radius: 16px;
+}
+
+.omni-admin-testimonial__mark {
+  color: var(--omni-warning);
+}
+
+.omni-admin-testimonial__title {
+  margin: 0;
+  color: var(--omni-text-strong);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.omni-admin-testimonial__quote {
+  margin: 0;
+  color: var(--omni-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.omni-admin-testimonial__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--omni-border);
+}
+
+// Soft avatar (Testimonials, Contact leads): navy/100, initials navy/900 · 12px · 600
+.omni-avatar.omni-admin-avatar--soft {
+  --omni-avatar-bg: var(--omni-plan-tag-bg);
+  --omni-avatar-fg: var(--omni-plan-tag-fg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+// Soft empty state icon (Testimonials, Contact leads): 64px circle,
+// navy/50, 1px line, icon #0B1538
+.omni-admin-empty-soft .omni-icon-tile.omni-admin-empty__icon {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--omni-border);
+  border-radius: 50%;
+  background: var(--omni-plan-soft-bg);
+  color: var(--omni-admin-empty-icon);
+}
+
+// ✎ icon button (Testimonials): edit.svg is drawn on a 32 grid with its own
+// padding, so it fills the 28px button; muted ink as Figma
+.omni-admin-edit-btn.omni-icon-btn {
+  color: var(--omni-text-muted);
+}
+
+// Red 🗑 icon button (FAQ, Testimonials, Contact leads)
+.omni-admin-delete-btn.omni-icon-btn {
+  color: var(--omni-danger-solid);
+}
+
+.omni-admin-testimonial__bone {
+  height: 200px;
+  border-radius: 16px;
+}
+
+// ---------- Website › Contact leads (Figma "Website · Contact leads") ----------
+.omni-admin-leads__message {
+  display: block;
+  max-width: 320px;
+  overflow: hidden;
+  color: var(--omni-text-strong);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.omni-admin-leads__full-message {
+  color: var(--omni-text-strong);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
