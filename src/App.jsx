@@ -11,13 +11,20 @@
 //               /admin/channels/whatsapp/:tab, /admin/channels/instagram | messenger | telegram,
 //               /admin/flow-templates, /admin/website/pages (+ /new, /legal/:slug, /:id/edit),
 //               /admin/website/faq, /admin/website/partners, /admin/website/testimonials,
-//               /admin/website/contact-leads
+//               /admin/website/contact-leads, /admin/settings/general,
+//               /admin/settings/appearance (+ /new, /:id/edit),
+//               /admin/settings/languages (+ /:code/edit), /admin/settings/smtp,
+//               /admin/settings/social-login, /admin/settings/updates
 //               (AdminShell) while signed in;
 //               /admin → overview
 // <ToastProvider> lets any page show a toast (useToast).
 // Add a <Route> inside AppShell (and a `path` in sidebarMenu.js)
 // for each new app screen.
+import { useEffect } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { loadBrandTheme, useBrandThemeScope } from '@/shared/theme/brandTheme'
+import { getAuthToken, subscribeAuthToken } from '@/shared/session/authToken'
+import { adminToken } from '@/features/admin/adminSession'
 import AppLayout from '@/layout/AppLayout'
 import LandingPage from '@/features/landing/LandingPage'
 import { GuestOnly, RequireAuth } from '@/features/auth/AuthGuards'
@@ -85,6 +92,14 @@ import AdminFaqPage from '@/features/admin/pages/AdminFaqPage'
 import AdminPartnersPage from '@/features/admin/pages/AdminPartnersPage'
 import AdminTestimonialsPage from '@/features/admin/pages/AdminTestimonialsPage'
 import AdminContactLeadsPage from '@/features/admin/pages/AdminContactLeadsPage'
+import AdminGeneralSettingsPage from '@/features/admin/pages/AdminGeneralSettingsPage'
+import AdminAppearancePage from '@/features/admin/pages/AdminAppearancePage'
+import AdminThemeEditorPage from '@/features/admin/pages/AdminThemeEditorPage'
+import AdminLanguagesPage from '@/features/admin/pages/AdminLanguagesPage'
+import AdminTranslationsPage from '@/features/admin/pages/AdminTranslationsPage'
+import AdminSmtpPage from '@/features/admin/pages/AdminSmtpPage'
+import AdminSocialLoginPage from '@/features/admin/pages/AdminSocialLoginPage'
+import AdminUpdatesPage from '@/features/admin/pages/AdminUpdatesPage'
 import { ADMIN_ROUTES } from '@/features/admin/admin.routes'
 
 // Sidebar + content frame shared by every app screen
@@ -115,6 +130,20 @@ function AppShell() {
 }
 
 function App() {
+  // Each account's active theme: the user's / agent's on the app, the
+  // admin's on /admin – loaded again on sign in / out (shared/theme/brandTheme.js)
+  useBrandThemeScope()
+  useEffect(() => {
+    loadBrandTheme('app', getAuthToken())
+    loadBrandTheme('admin', adminToken.get())
+    const offUser = subscribeAuthToken((token) => loadBrandTheme('app', token))
+    const offAdmin = adminToken.subscribe((token) => loadBrandTheme('admin', token))
+    return () => {
+      offUser()
+      offAdmin()
+    }
+  }, [])
+
   return (
     <ToastProvider>
       <Routes>
@@ -194,6 +223,15 @@ function App() {
               <Route path={ADMIN_ROUTES.partners} element={<AdminPartnersPage />} />
               <Route path={ADMIN_ROUTES.testimonials} element={<AdminTestimonialsPage />} />
               <Route path={ADMIN_ROUTES.contactLeads} element={<AdminContactLeadsPage />} />
+              <Route path={ADMIN_ROUTES.settingsGeneral} element={<AdminGeneralSettingsPage />} />
+              <Route path={ADMIN_ROUTES.appearance} element={<AdminAppearancePage />} />
+              <Route path={ADMIN_ROUTES.newTheme} element={<AdminThemeEditorPage />} />
+              <Route path={ADMIN_ROUTES.editTheme} element={<AdminThemeEditorPage />} />
+              <Route path={ADMIN_ROUTES.languages} element={<AdminLanguagesPage />} />
+              <Route path={ADMIN_ROUTES.editTranslations} element={<AdminTranslationsPage />} />
+              <Route path={ADMIN_ROUTES.smtp} element={<AdminSmtpPage />} />
+              <Route path={ADMIN_ROUTES.socialLogin} element={<AdminSocialLoginPage />} />
+              <Route path={ADMIN_ROUTES.updates} element={<AdminUpdatesPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to={ADMIN_ROUTES.root} replace />} />

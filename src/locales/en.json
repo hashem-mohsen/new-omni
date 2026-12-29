@@ -75,7 +75,14 @@
       "faq": "FAQ",
       "partners": "Partners",
       "testimonials": "Testimonials",
-      "contactLeads": "Contact leads"
+      "contactLeads": "Contact leads",
+      "general": "General",
+      "appearance": "Appearance",
+      "languages": "Languages",
+      "smtp": "Email (SMTP)",
+      "socialLogin": "Social login",
+      "pushNotifications": "Push notifications",
+      "updates": "Updates"
     },
     "account": {
       "profile": "My profile",
@@ -4003,7 +4010,8 @@
         "title": "{{name}} can’t be enabled yet",
         "text": "Add the {{fields}}, then save.",
         "titleMany": "{{names}} can’t be enabled yet",
-        "textMany": "Fill in the highlighted fields, then save."
+        "textMany": "Fill in the highlighted fields, then save.",
+        "saveTitle": "Couldn’t save the payment settings"
       }
     },
     "whatsapp": {
@@ -4683,6 +4691,456 @@
         "message": "Message",
         "received": "Received"
       }
+    },
+    "general": {
+      "title": "General",
+      "subtitle": "Your platform’s name, logo, currency and website basics.",
+      "loading": "Loading settings…",
+      "loadError": "Couldn’t load the settings",
+      "saved": "Settings saved",
+      "branding": "Branding",
+      "homePage": "Home page",
+      "customHome": "Custom home page",
+      "customHomeHint": "Send visitors to your own URL instead of the built-in page",
+      "loginHeaderFooter": "Header and footer on login page",
+      "loginHeaderFooterHint": "Show your site’s navigation on the login screen",
+      "currency": "Currency",
+      "seo": "SEO",
+      "tutorials": "Tutorial videos",
+      "tutorialsHint": "YouTube links shown to companies.",
+      "logo": {
+        "label": "Logo",
+        "hint": "PNG or JPG, up to 200 KB.",
+        "alt": "Platform logo",
+        "replace": "Replace",
+        "upload": "Upload",
+        "remove": "Remove",
+        "type": "Use a PNG or JPG image.",
+        "size": "The image is larger than 200 KB."
+      },
+      "fields": {
+        "appName": "Platform name",
+        "appNameHint": "Shown in the browser tab and emails.",
+        "customHome": "Home page URL",
+        "currencyCode": "Currency code",
+        "symbol": "Symbol",
+        "exchangeRate": "Exchange rate",
+        "exchangeRateHint": "Against USD.",
+        "metaDescription": "Meta description",
+        "metaCount": "{{count}} / {{max}} characters",
+        "homeTutorial": "Home page tutorial",
+        "chatbotTutorial": "Chatbot tutorial",
+        "broadcastTutorial": "Broadcast tutorial"
+      },
+      "errors": {
+        "title": "Check the highlighted fields",
+        "urlTitle": "Check the custom home page URL",
+        "saveTitle": "Couldn’t save the settings",
+        "nameRequired": "Enter the platform name",
+        "urlInvalid": "Enter a full URL that starts with https://",
+        "rateInvalid": "Enter a number greater than 0",
+        "metaLength": "Keep it to {{count}} characters"
+      }
+    },
+    "appearance": {
+      "title": "Appearance",
+      "subtitle": "Themes for the company workspace and your website.",
+      "loading": "Loading themes…",
+      "loadError": "Couldn’t load the themes",
+      "newTheme": "New theme",
+      "editTheme": "Edit theme",
+      "active": "Active theme",
+      "all_one": "All themes · {{count}}",
+      "all_other": "All themes · {{count}}",
+      "protected": "Protected",
+      "protectedHint": "The default theme can’t be deleted",
+      "updated": "Updated {{date}}",
+      "copyName": "{{name}} (Copy)",
+      "empty": {
+        "title": "No other themes",
+        "text": "Create a theme or import one to see it here."
+      },
+      "menu": {
+        "label": "Actions for {{name}}",
+        "edit": "Edit",
+        "activate": "Set active",
+        "duplicate": "Duplicate",
+        "export": "Export",
+        "delete": "Delete theme"
+      },
+      "activate": {
+        "title": "Switch to {{name}}?",
+        "text": "Your account will use this theme right away."
+      },
+      "activated": "{{name}} is now active",
+      "delete": {
+        "title": "Delete the {{name}} theme?",
+        "text": "It will be removed for good. The active theme won’t change."
+      },
+      "deleted": {
+        "title": "Theme deleted",
+        "text": "{{name}} was removed."
+      },
+      "duplicated": {
+        "title": "Theme duplicated",
+        "text": "{{name}} was added to your themes."
+      },
+      "imported": {
+        "title": "Theme imported",
+        "text": "{{name}} was added to your themes.",
+        "replaced": "{{name}} was replaced with the imported theme."
+      },
+      "import": {
+        "button": "Import theme",
+        "title": "Import theme",
+        "text": "Add a theme exported from another platform.",
+        "drop": "Drop a theme file here",
+        "or": "or",
+        "browse": "browse files",
+        "rules": ".json exported from Appearance · up to 1 MB",
+        "invalid": "This file isn’t a valid theme. Use a .json exported from Appearance.",
+        "tooBig": "The file is larger than 1 MB.",
+        "removeFile": "Remove the file",
+        "exists": "A theme named {{name}} already exists",
+        "existsText": "Choose what to do with the imported theme.",
+        "keep": "Keep both — import as “{{name}}”",
+        "replace": "Replace the existing {{name}} theme",
+        "replaceProtected": "The default theme can’t be replaced",
+        "submit": "Import theme",
+        "importing": "Importing…"
+      },
+      "editor": {
+        "crumb": "Edit theme",
+        "subtitle": "Edit theme",
+        "back": "Back to themes",
+        "untitled": "Untitled theme",
+        "unsaved": "Unsaved changes",
+        "loading": "Loading the theme…",
+        "loadError": "Couldn’t load the theme"
+      },
+      "sections": {
+        "details": "Details",
+        "colors": "Colors",
+        "typography": "Typography",
+        "shape": "Shape"
+      },
+      "fields": {
+        "name": "Theme name",
+        "namePlaceholder": "e.g. Sunset",
+        "mode": "Mode",
+        "description": "Description",
+        "font": "Font",
+        "size": "Base size",
+        "radius": "Corner radius",
+        "shadows": "Shadows"
+      },
+      "modes": {
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "colors": {
+        "primary": "Primary",
+        "accent": "Accent",
+        "background": "Background",
+        "surface": "Surface",
+        "text": "Text",
+        "border": "Border"
+      },
+      "radius": {
+        "none": "None",
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large",
+        "full": "Full"
+      },
+      "shadows": {
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong"
+      },
+      "picker": {
+        "label": "Color picker",
+        "open": "Pick the {{name}} color",
+        "area": "Saturation and brightness",
+        "hue": "Hue",
+        "hex": "Hex color",
+        "opacity": "Opacity",
+        "suggested": "Suggested"
+      },
+      "errors": {
+        "nameRequired": "Theme name is required.",
+        "nameTaken": "A theme with this name already exists.",
+        "hex": "Use a 6-digit hex, e.g. #E8590C",
+        "saveTitle": "Couldn’t save the theme"
+      },
+      "saved": {
+        "title": "Theme saved",
+        "text": "{{name}} is up to date."
+      },
+      "created": {
+        "title": "Theme created",
+        "text": "{{name}} was added to your themes."
+      },
+      "discard": {
+        "title": "Discard changes?",
+        "text": "Your edits to {{name}} won’t be saved.",
+        "textNew": "Your new theme won’t be saved."
+      },
+      "protectedNotice": {
+        "title": "Default theme is protected",
+        "text": "Save your edits as a new theme to keep the default as it is."
+      },
+      "saveAsNew": {
+        "button": "Save as new theme",
+        "title": "Save as new theme",
+        "text": "The default theme stays as it is.",
+        "submit": "Create theme",
+        "defaultName": "{{name}} copy"
+      },
+      "preview": {
+        "title": "Preview",
+        "views": {
+          "workspace": "Workspace",
+          "website": "Website"
+        },
+        "frameLabel": "Theme preview",
+        "navLabel": "Preview screens",
+        "brand": "Nile Retail",
+        "screens": {
+          "inbox": "Inbox",
+          "contacts": "Contacts",
+          "campaigns": "Campaigns",
+          "reports": "Reports"
+        },
+        "inbox": {
+          "incoming": "Hi! Is my order ready?",
+          "reply": "Yes, it ships today.",
+          "thanks": "Great, thank you!",
+          "tag": "Needs follow-up",
+          "placeholder": "Type a message…",
+          "send": "Send"
+        },
+        "contacts": {
+          "search": "Search contacts…",
+          "add": "Add contact",
+          "tags": {
+            "interested": "Interested",
+            "followUp": "Follow-up",
+            "customer": "Customer",
+            "quote": "Quote"
+          }
+        },
+        "campaigns": {
+          "title": "Campaigns",
+          "new": "New campaign",
+          "items": {
+            "winter": "Winter sale",
+            "reminders": "Order reminders",
+            "arrivals": "New arrivals"
+          },
+          "status": {
+            "sent": "Sent",
+            "scheduled": "Scheduled",
+            "draft": "Draft"
+          }
+        },
+        "reports": {
+          "conversations": "Conversations",
+          "resolved": "Resolved",
+          "reply": "Avg. reply",
+          "chart": "Messages this week"
+        },
+        "website": {
+          "tag": "New collection",
+          "title": "Warm picks for winter",
+          "text": "Free delivery on orders over $50.",
+          "shop": "Shop now",
+          "contact": "Contact us",
+          "links": {
+            "shop": "Shop",
+            "about": "About",
+            "contact": "Contact"
+          }
+        }
+      }
+    },
+    "languages": {
+      "title": "Languages",
+      "subtitle": "Languages available on your website and in company workspaces.",
+      "loading": "Loading languages…",
+      "loadError": "Couldn’t load the languages",
+      "add": "Add language",
+      "addSoon": "Adding languages isn’t available yet",
+      "columns": {
+        "language": "Language",
+        "direction": "Direction",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "code": "Code: {{code}}",
+      "ltr": "Left to right",
+      "rtl": "Right to left",
+      "default": "Default",
+      "setDefault": "Set as default",
+      "defaultSet": "{{name}} is now the default language",
+      "edit": "Edit translations",
+      "delete": "Delete {{name}}",
+      "defaultHint": "Set another default language first",
+      "deleteSoon": "Deleting languages isn’t available yet",
+      "empty": {
+        "title": "No languages yet",
+        "text": "Languages added on the server show up here."
+      }
+    },
+    "translations": {
+      "back": "Back to languages",
+      "subtitle": "Edit translations · {{direction}}",
+      "loading": "Loading translations…",
+      "loadError": "Couldn’t load the translations",
+      "progress": "{{done}} of {{total}} translated",
+      "progressLabel": "{{percent}}% translated",
+      "filterLabel": "Show",
+      "filters": {
+        "all": "All",
+        "missing": "Missing",
+        "translated": "Translated"
+      },
+      "search": "Search key or text",
+      "tableLabel": "{{name}} translations",
+      "noResults": "No translations match your search.",
+      "columns": {
+        "key": "Key",
+        "source": "{{name}} · source"
+      },
+      "placeholder": "Enter translation",
+      "inputLabel": "{{name}} translation for {{key}}",
+      "missing": "Missing",
+      "edited": "Edited",
+      "keep": "Keep {{token}} in the translation.",
+      "unsaved_one": "{{count}} unsaved change",
+      "unsaved_other": "{{count}} unsaved changes",
+      "saving": "Saving…",
+      "pages": "Translation pages",
+      "showing": "Showing {{from}}–{{to}} of {{total}}",
+      "errors": {
+        "title_one": "{{count}} translation needs a fix",
+        "title_other": "{{count}} translations need a fix",
+        "text_one": "Fix the highlighted row, then save again.",
+        "text_other": "Fix the highlighted rows, then save again.",
+        "saveTitle": "Couldn’t save the translations"
+      },
+      "saved": {
+        "title": "Translations saved",
+        "text": "{{name}} translations are up to date."
+      },
+      "discard": {
+        "title": "Discard changes?",
+        "text": "Your unsaved translations will be lost."
+      }
+    },
+    "smtp": {
+      "title": "Email (SMTP)",
+      "subtitle": "The mail server used for sign-up, password and billing emails.",
+      "loading": "Loading email settings…",
+      "loadError": "Couldn’t load the email settings",
+      "saved": "Email settings saved",
+      "server": "Mail server",
+      "fields": {
+        "email": "Sender email",
+        "emailHint": "Emails are sent from this address.",
+        "username": "Username",
+        "host": "SMTP host",
+        "port": "Port",
+        "portHint": "Usually 465 (SSL) or 587 (TLS).",
+        "password": "Password"
+      },
+      "test": {
+        "button": "Send test email",
+        "title": "Send a test email",
+        "text": "We’ll send a short message using these settings.",
+        "to": "Send to",
+        "send": "Send test email"
+      },
+      "sent": {
+        "title": "Test email sent",
+        "text": "Check {{email}}."
+      },
+      "errors": {
+        "title": "Check the highlighted fields",
+        "text": "Fill in every field before saving or testing.",
+        "saveTitle": "Couldn’t save the email settings",
+        "testTitle": "Test email couldn’t be sent",
+        "loginText": "The server refused the login. Check the username and password.",
+        "loginFailed": "Login failed with this password.",
+        "emailRequired": "Enter an email address",
+        "emailInvalid": "Enter a valid email address",
+        "usernameRequired": "Enter the username",
+        "hostRequired": "Enter the SMTP host",
+        "portRequired": "Enter the port",
+        "portInvalid": "Use a port from 1 to 65535",
+        "passwordRequired": "Enter the password"
+      }
+    },
+    "socialLogin": {
+      "title": "Social login",
+      "subtitle": "Let companies sign in with Google or Facebook.",
+      "loading": "Loading social login…",
+      "loadError": "Couldn’t load the social login settings",
+      "saved": "Social login saved",
+      "on": "On",
+      "off": "Off",
+      "toggle": "Turn on {{name}} sign-in",
+      "google": {
+        "name": "Google",
+        "text": "Sign in with a Google account",
+        "clientId": "Client ID",
+        "clientIdHint": "From Google Cloud Console → Credentials."
+      },
+      "facebook": {
+        "name": "Facebook",
+        "text": "Sign in with a Facebook account",
+        "appId": "App ID",
+        "secret": "App secret",
+        "redirect": "Redirect URI",
+        "redirectHint": "Add it in your Facebook app under Valid OAuth Redirect URIs.",
+        "copied": "Redirect URI copied"
+      },
+      "errors": {
+        "title": "Check the highlighted fields",
+        "text": "A provider that’s on needs all its details.",
+        "saveTitle": "Couldn’t save social login",
+        "clientIdRequired": "Enter the client ID",
+        "appIdRequired": "Enter the app ID",
+        "secretRequired": "Enter the app secret"
+      }
+    },
+    "updates": {
+      "title": "Updates",
+      "subtitle": "Keep your platform on the latest version.",
+      "loading": "Checking for updates…",
+      "loadError": "Couldn’t check for updates",
+      "current": "Current version",
+      "latestVersion": "Latest version",
+      "available": {
+        "title": "Version {{version}} is available",
+        "text": "Back up your database before updating. Updates usually take a few minutes."
+      },
+      "upToDate": {
+        "title": "You’re up to date",
+        "text": "Version {{version}} is the latest release."
+      },
+      "updateNow": "Update now",
+      "confirm": {
+        "title": "Update to {{version}}?",
+        "text": "You’ll finish the update on the vendor’s site. Make sure you have a recent backup."
+      },
+      "whatsNew": "What’s new",
+      "version": "Version {{version}}",
+      "latest": "Latest",
+      "installed": "Installed",
+      "showOlder": "Show older versions",
+      "showFewer": "Show fewer versions",
+      "noChangelog": "No release notes yet."
     }
   }
 }

@@ -23,6 +23,15 @@ export const ADMIN_ROUTES = {
   partners: '/admin/website/partners',
   testimonials: '/admin/website/testimonials',
   contactLeads: '/admin/website/contact-leads',
+  settingsGeneral: '/admin/settings/general',
+  appearance: '/admin/settings/appearance',
+  newTheme: '/admin/settings/appearance/new',
+  editTheme: '/admin/settings/appearance/:id/edit',
+  languages: '/admin/settings/languages',
+  editTranslations: '/admin/settings/languages/:code/edit',
+  smtp: '/admin/settings/smtp',
+  socialLogin: '/admin/settings/social-login',
+  updates: '/admin/settings/updates',
   newPlan: '/admin/billing/plans/new',
   editPlan: '/admin/billing/plans/:id/edit',
 }
@@ -36,3 +45,9 @@ export const whatsappTabPath = (tab) => ADMIN_ROUTES.whatsappTab.replace(':tab',
 // /admin/website/pages/legal/privacy-policy · /admin/website/pages/20/edit
 export const legalPagePath = (slug) => ADMIN_ROUTES.legalPage.replace(':slug', slug)
 export const editPagePath = (id) => ADMIN_ROUTES.editPage.replace(':id', id)
+
+// /admin/settings/appearance/theme-sunset/edit
+export const editThemePath = (id) => ADMIN_ROUTES.editTheme.replace(':id', encodeURIComponent(id))
+
+// /admin/settings/languages/Lang-Arabic/edit
+export const editTranslationsPath = (code) => ADMIN_ROUTES.editTranslations.replace(':code', encodeURIComponent(code))

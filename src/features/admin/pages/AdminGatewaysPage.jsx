@@ -8,8 +8,9 @@
 // Save changes is enabled once something changed. An enabled gateway needs
 // all its fields; errors show after the first Save and follow the typing.
 // Saved → toast "Payment settings saved". Leaving with unsaved changes asks
-// first (useUnsavedChanges).
-// UI only: gateways.api.js is a mock until the endpoints exist.
+// first (useUnsavedChanges). A failed save shows the server's message (GAP-PG03).
+// Data: get_payment_gateway_admin → update_pay_gateway with the whole object
+// back (gateways.utils.js maps the card fields to the API keys).
 // =============================================================
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -23,9 +24,10 @@ import { useToast } from '@/shared/components/Toast/toastStore'
 import { useApiData } from '@/shared/hooks/useApiData'
 import { useFormat } from '@/shared/hooks/useFormat'
 import { useUnsavedChanges } from '@/shared/hooks/useUnsavedChanges'
+import { requestErrorKey } from '@/features/auth/auth.errors'
 import GatewayCard from '../components/GatewayCard'
-import { GATEWAYS } from '../gateways.mock'
-import { getGateways, saveGateways } from '../gateways.api'
+import { GATEWAYS, toGatewayPayload, toGatewayValues } from '../gateways.utils'
+import { getPaymentGateways, updatePaymentGateways } from '../admin.api'
 import { ADMIN_ROUTES } from '../admin.routes'
 
 // → { [gatewayId]: { [field]: true } } for enabled gateways with empty fields
@@ -58,13 +60,16 @@ function AdminGatewaysPage() {
   const { t } = useTranslation()
   const toast = useToast()
   const { locale } = useFormat()
-  const { data, error, reload } = useApiData(getGateways)
+  const { data, error, reload } = useApiData(getPaymentGateways)
+  // The last saved API object – newer than `data` after a save
   const [saved, setSaved] = useState(null)
   const [draft, setDraft] = useState(null)
   const [attempted, setAttempted] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState(null)
 
-  const base = saved ?? data
+  const settings = saved ?? data
+  const base = settings ? toGatewayValues(settings) : null
   const values = draft ?? base
   const dirty = Boolean(draft && base && JSON.stringify(draft) !== JSON.stringify(base))
   const guard = useUnsavedChanges(dirty && !saving)
@@ -78,16 +83,23 @@ function AdminGatewaysPage() {
 
   const save = async () => {
     setAttempted(true)
+    setSaveError(null)
     if (Object.keys(gatewayErrors(values)).length) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
     setSaving(true)
     try {
-      setSaved(await saveGateways(values))
+      const next = toGatewayPayload(settings, values)
+      await updatePaymentGateways(next)
+      setSaved(next)
       setDraft(null)
       setAttempted(false)
       toast(t('admin.gateways.saved'))
+    } catch (problem) {
+      const { key, message } = requestErrorKey(problem)
+      setSaveError(key ? t(`auth.errors.${key}`) : message)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     } finally {
       setSaving(false)
     }
@@ -141,6 +153,11 @@ function AdminGatewaysPage() {
 
     return (
       <>
+        {saveError && (
+          <Notice tone="danger" icon="alert-circle" className="omni-admin-alert" title={t('admin.gateways.errors.saveTitle')}>
+            {saveError}
+          </Notice>
+        )}
         {banner()}
         <div className="omni-admin-gateways">
           {GATEWAYS.map((gateway) => (

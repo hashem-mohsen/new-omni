@@ -10,6 +10,8 @@
 //   getPlans() · createPlan · updatePlan · deletePlan
 //                                → Billing › Plans
 //   getOrders() · deleteOrder    → Billing › Orders
+//   getPaymentGateways() · updatePaymentGateways
+//                                → Billing › Payment gateways
 //   getWebSettings() · updateWebSettings · getLinkLogs · deleteLinkLog
 //                                → Channels › WhatsApp
 //   updateInstagramSettings      → Channels › Instagram
@@ -26,13 +28,27 @@
 //   getTestimonials() · addTestimonial · updateTestimonial · deleteTestimonial
 //                                → Website › Testimonials
 //   getContactLeads() · deleteContactLead
-//                                → Website › Contact leads (bottom of the file)
+//                                → Website › Contact leads
+//   getWebPublic() · updateWebConfig
+//                                → Settings › General
+//   listThemes() · getTheme · duplicateTheme · deleteTheme · setActiveTheme
+//   createTheme · updateTheme · renameTheme · importTheme
+//                                → Settings › Appearance
+//   getLanguages() · setDefaultLanguage · getTranslation · updateTranslation
+//                                → Settings › Languages
+//   getSmtp() · updateSmtp · sendTestEmail
+//                                → Settings › Email (SMTP)
+//   getSocialLogin() · updateSocialLogin
+//                                → Settings › Social login
+//   getUpdates()
+//                                → Settings › Updates (bottom of the file)
 // Every call sends the ADMIN token ('' = none – never the user's token,
 // see apiClient); a 401 (or `logout: true`) on a signed-in call signs the
 // admin out.
 // Rejects with ApiError (`error.message` = backend `msg`).
 // =============================================================
 import { api, ApiError } from '@/shared/api/apiClient'
+import { PLATFORM_UPDATE_CHECK_URL } from '@/config/app.config'
 import { adminToken } from './adminSession'
 
 // A missing / expired token comes back as HTTP 200 + { msg, logout: true }
@@ -253,6 +269,18 @@ export async function getOrders(_params, { signal } = {}) {
 
 export async function deleteOrder({ id }) {
   ensureSuccess(await adminCall((options) => api.post('/api/admin/del_order', { id }, options)), 'Could not delete the order')
+}
+
+// ---------- Billing › Payment gateways ----------
+// One settings object (the gateways plus QR, FCM, Instagram, Messenger…);
+// update_pay_gateway takes the whole object back (GAP-PG01).
+export async function getPaymentGateways(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_payment_gateway_admin', null, { ...options, signal }))
+  return body.data ?? {}
+}
+
+export async function updatePaymentGateways(settings) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/update_pay_gateway', settings, options)), 'Could not save the payment settings')
 }
 
 // ---------- Channels › WhatsApp ----------
@@ -529,4 +557,170 @@ export async function getContactLeads(_params, { signal } = {}) {
 // "del_cotact_entry" is the real backend path
 export async function deleteContactLead({ id }) {
   ensureSuccess(await adminCall((options) => api.post('/api/admin/del_cotact_entry', { id }, options)), 'Could not delete the message')
+}
+
+// ---------- Settings › General ----------
+// get_web_public returns the website basics (plus social-login keys the
+// General page does not touch).
+export async function getWebPublic(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_web_public', null, { ...options, signal }))
+  return body.data ?? {}
+}
+
+// multipart: `file` (new logo, optional) + the General fields (GAP-G08).
+// `logo` is always the saved file name. Note the path: /api/web/….
+export async function updateWebConfig(fields, file) {
+  const form = new FormData()
+  if (file) form.append('file', file)
+  Object.entries(fields).forEach(([key, value]) => form.append(key, value ?? ''))
+  ensureSuccess(await adminCall((options) => api.post('/api/web/update_web_config', form, options)), 'Could not save the settings')
+}
+
+// ---------- Settings › Appearance ----------
+// Paths are /api/theme/… and carry the theme id; GET for reads, POST for
+// the rest (GAP-E15). list-themes has no themeData – get-theme returns it
+// as `data` itself.
+const themePath = (action, id) => `/api/theme/${action}/${encodeURIComponent(id)}`
+
+const toTheme = (theme) => ({
+  id: theme.id,
+  name: theme.name ?? '',
+  description: theme.description ?? '',
+  isProtected: Boolean(theme.isProtected),
+  isActive: Boolean(theme.isActive),
+  updatedAt: theme.updatedAt ?? theme.createdAt ?? null,
+})
+
+export async function listThemes(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/theme/list-themes', null, { ...options, signal }))
+  return (body.data ?? []).map(toTheme)
+}
+
+export async function getTheme({ id }, { signal } = {}) {
+  const body = ensureSuccess(await adminCall((options) => api.get(themePath('get-theme', id), null, { ...options, signal })), 'Could not load the theme')
+  return body.data ?? {}
+}
+
+export async function duplicateTheme({ id, name }) {
+  const body = ensureSuccess(await adminCall((options) => api.post(themePath('duplicate-theme', id), { name }, options)), 'Could not duplicate the theme')
+  return toTheme(body.data ?? {})
+}
+
+export async function deleteTheme({ id }) {
+  ensureSuccess(await adminCall((options) => api.post(themePath('delete-theme', id), {}, options)), 'Could not delete the theme')
+}
+
+export async function setActiveTheme({ id }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/theme/set-active-theme', { themeId: id }, options)), 'Could not activate the theme')
+}
+
+// New theme = a copy of cloneFromId with a name and description
+export async function createTheme({ cloneFromId, name, description }) {
+  const body = ensureSuccess(await adminCall((options) => api.post('/api/theme/create-theme', { cloneFromId, name, description }, options)), 'Could not create the theme')
+  return toTheme(body.data ?? {})
+}
+
+export async function updateTheme({ id, themeData }) {
+  ensureSuccess(await adminCall((options) => api.post(themePath('update-theme', id), { themeData }, options)), 'Could not save the theme')
+}
+
+export async function renameTheme({ id, name, description }) {
+  ensureSuccess(await adminCall((options) => api.post(themePath('rename-theme', id), { name, description }, options)), 'Could not rename the theme')
+}
+
+export async function importTheme({ name, description, themeData }) {
+  const body = ensureSuccess(await adminCall((options) => api.post('/api/theme/import-theme', { name, description, themeData }, options)), 'Could not import the theme')
+  return { id: body.data?.id }
+}
+
+// ---------- Settings › Languages ----------
+// The backend names a language by its file name without ".json"
+// ("English", "Lang-Arabic") – that is the `code` every call takes.
+// These files hold the old web app's texts; this app's own texts stay in
+// src/locales (GAP-LG13).
+export async function getLanguages(_params, { signal } = {}) {
+  const [list, preferred] = await Promise.all([
+    adminCall((options) => api.get('/api/web/get-all-translation-name', null, { ...options, signal })),
+    adminCall((options) => api.get('/api/web/get-default-language', null, { ...options, signal })),
+  ])
+  return {
+    files: (list.data ?? []).filter((file) => typeof file === 'string'),
+    defaultCode: typeof preferred.default === 'string' ? preferred.default : '',
+  }
+}
+
+export async function setDefaultLanguage({ code }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/web/set-default-language', { code }, options)), 'Could not set the default language')
+}
+
+// { key: text } – the whole file
+export async function getTranslation({ code }, { signal } = {}) {
+  const body = ensureSuccess(await adminCall((options) => api.get('/api/web/get-one-translation', { code }, { ...options, signal })), 'Could not load the translations')
+  return body.data && typeof body.data === 'object' ? body.data : {}
+}
+
+// Sends the whole file back
+export async function updateTranslation({ code, json }) {
+  ensureSuccess(await adminCall((options) => api.post('/api/web/update-one-translation', { code, updatedjson: json }, options)), 'Could not save the translations')
+}
+
+// ---------- Settings › Email (SMTP) ----------
+// { id, email, username, host, port, password, createdAt } – update_smtp and
+// send_test_email take the whole object back (the test with `to` added).
+export async function getSmtp(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_smtp', null, { ...options, signal }))
+  return body.data ?? {}
+}
+
+export async function updateSmtp(settings) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/update_smtp', settings, options)), 'Could not save the email settings')
+}
+
+export async function sendTestEmail(settings, to) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/send_test_email', { ...settings, to }, options)), 'Could not send the test email')
+}
+
+// ---------- Settings › Social login ----------
+// The web settings object (google_client_id, google_login_active,
+// fb_login_app_id, fb_login_app_sec, fb_login_active…); update_social_login
+// takes the whole object back.
+export async function getSocialLogin(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_social_login', null, { ...options, signal }))
+  return body.data ?? {}
+}
+
+export async function updateSocialLogin(settings) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/update_social_login', settings, options)), 'Could not save the social login settings')
+}
+
+// ---------- Settings › Updates ----------
+// update_to_be_shown (our server) → { show }; check_update_whatscrm (the
+// vendor's server, PLATFORM_UPDATE_CHECK_URL) → the latest version + every
+// version's changelog, newest first. The installed version is in neither
+// (PLATFORM_VERSION in app.config, GAP-U01).
+// The vendor call is a plain fetch: no token goes to a third-party server.
+async function checkVendorUpdates(signal) {
+  let response
+  try {
+    response = await fetch(PLATFORM_UPDATE_CHECK_URL, { headers: { Accept: 'application/json' }, signal })
+  } catch (error) {
+    if (error.name === 'AbortError') throw error
+    throw new ApiError(error.message, { status: 0 })
+  }
+  const json = await response.json().catch(() => null)
+  if (!response.ok || !json || json.success === false) throw new ApiError(json?.msg ?? 'Could not check for updates', { status: response.status })
+  return json
+}
+
+export async function getUpdates(_params, { signal } = {}) {
+  const [flag, check] = await Promise.all([adminCall((options) => api.get('/api/web/update_to_be_shown', null, { ...options, signal })), checkVendorUpdates(signal)])
+  return {
+    show: flag.show !== false,
+    latest: typeof check.version === 'string' ? check.version : '',
+    changelogs: (check.changelogs ?? []).map((entry) => ({
+      version: String(entry.version ?? ''),
+      date: String(entry.date ?? ''),
+      changes: (entry.changes ?? []).map(String),
+    })),
+  }
 }

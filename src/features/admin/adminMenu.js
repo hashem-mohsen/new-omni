@@ -3,7 +3,9 @@
 //   id → "sidebar.nav.<id>",  section title → "sidebar.sections.<title>"
 // Overview, Companies, Billing (Plans, Orders, Payment gateways) and
 // Channels (WhatsApp, Instagram, Messenger, Telegram), Flow templates and
-// Website (Pages, FAQ, Partners, Testimonials, Contact leads) have pages; the others only
+// Website (Pages, FAQ, Partners, Testimonials, Contact leads) and Settings › General,
+// Appearance, Languages, Email (SMTP), Social login, Updates
+// have pages; the others only
 // highlight until their screens are designed (GAP-010, GAP-P14).
 // =============================================================
 import { ADMIN_ROUTES } from './admin.routes'
@@ -53,7 +55,19 @@ export const ADMIN_MENU = [
           { id: 'contactLeads', path: ADMIN_ROUTES.contactLeads },
         ],
       },
-      { id: 'settings', icon: 'settings' },
+      {
+        id: 'settings',
+        icon: 'settings',
+        children: [
+          { id: 'general', path: ADMIN_ROUTES.settingsGeneral },
+          { id: 'appearance', path: ADMIN_ROUTES.appearance },
+          { id: 'languages', path: ADMIN_ROUTES.languages },
+          { id: 'smtp', path: ADMIN_ROUTES.smtp },
+          { id: 'socialLogin', path: ADMIN_ROUTES.socialLogin },
+          { id: 'pushNotifications' },
+          { id: 'updates', path: ADMIN_ROUTES.updates },
+        ],
+      },
     ],
   },
 ]

@@ -8,6 +8,8 @@ import '@/styles/main.scss'
 // App systems – imported first so <html lang/dir/data-bs-theme> are set before render
 import '@/i18n'
 import '@/shared/hooks/useTheme'
+// The platform's active theme (Admin › Appearance) – saved copy applied before render
+import '@/shared/theme/brandTheme'
 import SessionProvider from '@/shared/session/SessionProvider'
 import App from '@/App.jsx'
 

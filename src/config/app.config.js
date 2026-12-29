@@ -27,4 +27,14 @@ export const DEFAULT_LANGUAGE = 'en'
 // Backend API (values come from .env.local – see .env.example).
 // Empty base URL = same origin; in dev Vite proxies /api to the backend.
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
+// Platform version installed on the server – no API returns it (GAP-U01).
+// Change it after every server update, or Admin › Updates keeps offering it.
+export const PLATFORM_VERSION = '6.1.0'
+
+// Admin › Updates › Update now opens the vendor's update site (GAP-U02)
+export const PLATFORM_UPDATE_URL = 'https://envato-buyer.oneoftheprojects.com/user/login'
+
+// Latest version + changelog – on the vendor's server, not ours
+export const PLATFORM_UPDATE_CHECK_URL = 'https://envato-buyer.oneoftheprojects.com/api/web/check_update_whatscrm'
+
 // The API token comes from the sign-in screen (shared/session/authToken.js)
