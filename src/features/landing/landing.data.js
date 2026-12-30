@@ -1,9 +1,7 @@
 // =============================================================
 // Landing page content (Figma "OMNI — 3"). English only for now (L04).
 // Links / buttons go nowhere until auth exists (L06).
-// Pricing is static (L13) but shaped like the API plans
-// (title, description, features) so it can be swapped for a
-// public plans endpoint later.
+// Pricing comes from the public plans API (landing.api.js).
 // =============================================================
 import facebook from "@/assets/icons/social/facebook.png";
 import whatsapp from "@/assets/icons/social/whatsapp.png";
@@ -252,52 +250,7 @@ export const PILLARS = [
   },
 ];
 
-// ---------- 07 Pricing (static – L13) ----------
-export const PLANS = [
-  {
-    id: "essentials",
-    title: "Essentials",
-    price: "Custom",
-    priceNote: "Talk to our team for pricing",
-    description: "For focused teams centralizing customer conversations.",
-    cta: "Talk to sales",
-    featuresTitle: "What’s included",
-    features: [
-      "Unified team inbox",
-      "Core team management",
-      "Essential reporting",
-    ],
-  },
-  {
-    id: "growth",
-    title: "Growth",
-    badge: "Most popular",
-    price: "Custom",
-    priceNote: "Talk to our team for pricing",
-    description: "For growing teams ready to automate and optimize.",
-    cta: "Book a demo",
-    featuresTitle: "Everything in Essentials, plus",
-    features: [
-      "Workflow automation",
-      "Campaign management",
-      "Advanced reporting",
-    ],
-  },
-  {
-    id: "enterprise",
-    title: "Enterprise",
-    price: "Custom",
-    priceNote: "Talk to our team for pricing",
-    description: "For complex organizations and large moderation teams.",
-    cta: "Talk to sales",
-    featuresTitle: "Everything in Growth, plus",
-    features: [
-      "VIP customer routing",
-      "Advanced team controls",
-      "Tailored onboarding",
-    ],
-  },
-];
+// 07 Pricing comes from /api/omni_auth/plans (landing.api.js)
 
 // ---------- 09 Footer ----------
 export const FOOTER_COLUMNS = [

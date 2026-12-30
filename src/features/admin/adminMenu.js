@@ -64,7 +64,7 @@ export const ADMIN_MENU = [
           { id: 'languages', path: ADMIN_ROUTES.languages },
           { id: 'smtp', path: ADMIN_ROUTES.smtp },
           { id: 'socialLogin', path: ADMIN_ROUTES.socialLogin },
-          { id: 'pushNotifications' },
+          { id: 'pushNotifications', path: ADMIN_ROUTES.pushNotifications },
           { id: 'updates', path: ADMIN_ROUTES.updates },
         ],
       },

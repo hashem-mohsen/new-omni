@@ -5505,6 +5505,130 @@
       "showOlder": "عرض الإصدارات الأقدم",
       "showFewer": "عرض إصدارات أقل",
       "noChangelog": "لا توجد ملاحظات إصدار بعد."
+    },
+    "push": {
+      "title": "الإشعارات الفورية",
+      "subtitle": "إشعارات المتصفح للأشخاص اللي سمحوا بيها على موقعك.",
+      "loading": "جارٍ تحميل إعدادات الإشعارات…",
+      "loadError": "تعذّر تحميل إعدادات الإشعارات",
+      "tabs": {
+        "setup": "الإعداد",
+        "send": "إرسال"
+      },
+      "saved": "تم حفظ إعدادات الإشعارات",
+      "copied": "تم نسخ {{name}}",
+      "status": {
+        "title": "إشعارات الويب",
+        "text": "بتجمع المشتركين وتبعت الإشعارات بعد إعداد Firebase.",
+        "configured": "مُعدّة",
+        "notConfigured": "غير مُعدّة",
+        "subscribers": "المشتركون"
+      },
+      "web": {
+        "title": "تطبيق Firebase للويب",
+        "text": "يسمح للمتصفحات بالاشتراك من خلال مشروع Firebase بتاعك.",
+        "path": "Firebase console › Project settings › General › Your apps"
+      },
+      "vapid": {
+        "title": "شهادة Web push",
+        "text": "بتستخدمها المتصفحات للتحقق من إشعاراتك.",
+        "path": "Firebase console › Project settings › Cloud Messaging › Web Push certificates"
+      },
+      "service": {
+        "title": "حساب الخدمة",
+        "text": "يسمح للسيرفر بإرسال الإشعارات من خلال Firebase.",
+        "path": "Firebase console › Project settings › Service accounts › Generate new private key"
+      },
+      "fields": {
+        "apiKey": "مفتاح API",
+        "authDomain": "نطاق المصادقة",
+        "projectId": "معرّف المشروع",
+        "storageBucket": "حاوية التخزين",
+        "messagingSenderId": "معرّف المرسل",
+        "appId": "معرّف التطبيق",
+        "measurementId": "معرّف القياس",
+        "vapidKey": "زوج المفاتيح",
+        "clientEmail": "بريد العميل",
+        "privateKey": "المفتاح الخاص",
+        "privateKeyHint": "الصق private_key من ملف JSON، متضمنًا سطري BEGIN وEND."
+      },
+      "placeholders": {
+        "apiKey": "AIzaSy…",
+        "authDomain": "your-project.firebaseapp.com",
+        "projectId": "your-project",
+        "storageBucket": "your-project.appspot.com",
+        "messagingSenderId": "123456789012",
+        "appId": "1:123456789012:web:…",
+        "measurementId": "G-XXXXXXXXXX",
+        "vapidKey": "الصق المفتاح العام",
+        "clientEmail": "firebase-adminsdk@your-project.iam.gserviceaccount.com"
+      },
+      "errors": {
+        "title": "راجع الحقول المحددة",
+        "text": "فيه بيانات ناقصة أو مش صحيحة.",
+        "saveTitle": "تعذّر حفظ إعدادات الإشعارات",
+        "required": "هذا الحقل مطلوب.",
+        "vapidInvalid": "المفتاح ده شكله ناقص. الصق المفتاح العام كامل.",
+        "emailInvalid": "أدخل بريدًا إلكترونيًا صحيحًا.",
+        "privateKeyInvalid": "الصق المفتاح الخاص كامل، متضمنًا سطري BEGIN وEND."
+      },
+      "send": {
+        "title": "إشعار جديد",
+        "preview": "معاينة",
+        "previewTitle": "عنوان الإشعار",
+        "previewMessage": "رسالتك هتظهر هنا.",
+        "previewHint": "الشكل ممكن يختلف حسب المتصفح والجهاز.",
+        "notSetUpTitle": "اعمل إعداد إشعارات الويب الأول",
+        "notSetUpText": "ضيف مفاتيح Firebase في الإعداد علشان تبدأ الإرسال.",
+        "goToSetup": "اذهب إلى الإعداد",
+        "noSubscribersTitle": "لا يوجد مشتركون بعد",
+        "noSubscribersText": "الإشعارات بتوصل للأشخاص اللي سمحوا بيها على موقعك.",
+        "subscribersError": "تعذّر تحميل المشتركين",
+        "all_zero": "كل المشتركين · {{value}}",
+        "all_one": "كل المشتركين · {{value}}",
+        "all_two": "كل المشتركين · {{value}}",
+        "all_few": "كل المشتركين · {{value}}",
+        "all_many": "كل المشتركين · {{value}}",
+        "all_other": "كل المشتركين · {{value}}",
+        "button": "إرسال الإشعار",
+        "failed": "تعذّر إرسال الإشعار",
+        "privateKeyFailed": "Firebase مقدرش يقرأ المفتاح الخاص. راجعه في الإعداد.",
+        "fields": {
+          "title": "العنوان",
+          "titlePlaceholder": "مثلًا: ميزة جديدة متاحة الآن",
+          "message": "الرسالة",
+          "messagePlaceholder": "خليها قصيرة وواضحة",
+          "link": "الرابط",
+          "linkHint": "بيفتح لما حد يضغط على الإشعار.",
+          "to": "إرسال إلى"
+        },
+        "errors": {
+          "titleRequired": "أضف عنوانًا.",
+          "titleTooLong": "خلي العنوان أقل من 50 حرف.",
+          "messageRequired": "أضف رسالة.",
+          "linkInvalid": "أدخل رابطًا كاملًا يبدأ بـ https://"
+        }
+      },
+      "confirm": {
+        "title_zero": "إرسال إلى {{value}} مشترك؟",
+        "title_one": "إرسال إلى مشترك واحد؟",
+        "title_two": "إرسال إلى مشتركَين؟",
+        "title_few": "إرسال إلى {{value}} مشتركين؟",
+        "title_many": "إرسال إلى {{value}} مشتركًا؟",
+        "title_other": "إرسال إلى {{value}} مشترك؟",
+        "text": "لا يمكن استرجاع الإشعارات بعد إرسالها.",
+        "send": "إرسال الآن",
+        "sending": "جارٍ الإرسال…"
+      },
+      "sent": {
+        "title": "تم إرسال الإشعار",
+        "text_zero": "تم الإرسال إلى {{value}} مشترك.",
+        "text_one": "تم الإرسال إلى مشترك واحد.",
+        "text_two": "تم الإرسال إلى مشتركَين.",
+        "text_few": "تم الإرسال إلى {{value}} مشتركين.",
+        "text_many": "تم الإرسال إلى {{value}} مشتركًا.",
+        "text_other": "تم الإرسال إلى {{value}} مشترك."
+      }
     }
   }
 }

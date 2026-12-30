@@ -40,6 +40,8 @@
 //                                → Settings › Email (SMTP)
 //   getSocialLogin() · updateSocialLogin
 //                                → Settings › Social login
+//   getFcmData() · updateFcmData · getFcmSubscribers · sendFcmNotification
+//                                → Settings › Push notifications
 //   getUpdates()
 //                                → Settings › Updates (bottom of the file)
 // Every call sends the ADMIN token ('' = none – never the user's token,
@@ -691,6 +693,30 @@ export async function getSocialLogin(_params, { signal } = {}) {
 
 export async function updateSocialLogin(settings) {
   ensureSuccess(await adminCall((options) => api.post('/api/admin/update_social_login', settings, options)), 'Could not save the social login settings')
+}
+
+// ---------- Settings › Push notifications ----------
+// { fcm_apiKey, fcm_authDomain, fcm_projectId, fcm_storageBucket,
+// fcm_messagingSenderId, fcm_appId, fcm_measurementId, fcm_vapidKey,
+// fcm_clientEmail, fcm_privateKey } – update_fcm_data takes them all back.
+export async function getFcmData(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_fcm_data', null, { ...options, signal }))
+  return body.data ?? {}
+}
+
+export async function updateFcmData(settings) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/update_fcm_data', settings, options)), 'Could not save the push settings')
+}
+
+// [{ id, uid, token, userEmail, userName, userType }]
+export async function getFcmSubscribers(_params, { signal } = {}) {
+  const body = await adminCall((options) => api.get('/api/admin/get_fcm_subs', null, { ...options, signal }))
+  return Array.isArray(body.data) ? body.data : []
+}
+
+// { audienceType, notification: { title, body, clickUrl }, targetUsers, tokens, totalRecipients }
+export async function sendFcmNotification(payload) {
+  ensureSuccess(await adminCall((options) => api.post('/api/admin/send_fcm_manul', payload, options)), 'Could not send the notification')
 }
 
 // ---------- Settings › Updates ----------

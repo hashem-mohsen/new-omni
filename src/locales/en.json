@@ -5141,6 +5141,118 @@
       "showOlder": "Show older versions",
       "showFewer": "Show fewer versions",
       "noChangelog": "No release notes yet."
+    },
+    "push": {
+      "title": "Push notifications",
+      "subtitle": "Browser notifications for people who allowed them on your website.",
+      "loading": "Loading push settings…",
+      "loadError": "Couldn’t load the push settings",
+      "tabs": {
+        "setup": "Setup",
+        "send": "Send"
+      },
+      "saved": "Push settings saved",
+      "copied": "{{name}} copied",
+      "status": {
+        "title": "Web push",
+        "text": "Collects subscribers and sends notifications once Firebase is set up.",
+        "configured": "Configured",
+        "notConfigured": "Not configured",
+        "subscribers": "Subscribers"
+      },
+      "web": {
+        "title": "Firebase web app",
+        "text": "Lets browsers subscribe through your Firebase project.",
+        "path": "Firebase console › Project settings › General › Your apps"
+      },
+      "vapid": {
+        "title": "Web push certificate",
+        "text": "Used by browsers to verify your notifications.",
+        "path": "Firebase console › Project settings › Cloud Messaging › Web Push certificates"
+      },
+      "service": {
+        "title": "Service account",
+        "text": "Lets the server send notifications through Firebase.",
+        "path": "Firebase console › Project settings › Service accounts › Generate new private key"
+      },
+      "fields": {
+        "apiKey": "API key",
+        "authDomain": "Auth domain",
+        "projectId": "Project ID",
+        "storageBucket": "Storage bucket",
+        "messagingSenderId": "Messaging sender ID",
+        "appId": "App ID",
+        "measurementId": "Measurement ID",
+        "vapidKey": "Key pair",
+        "clientEmail": "Client email",
+        "privateKey": "Private key",
+        "privateKeyHint": "Paste private_key from the JSON file, including the BEGIN and END lines."
+      },
+      "placeholders": {
+        "apiKey": "AIzaSy…",
+        "authDomain": "your-project.firebaseapp.com",
+        "projectId": "your-project",
+        "storageBucket": "your-project.appspot.com",
+        "messagingSenderId": "123456789012",
+        "appId": "1:123456789012:web:…",
+        "measurementId": "G-XXXXXXXXXX",
+        "vapidKey": "Paste the public key",
+        "clientEmail": "firebase-adminsdk@your-project.iam.gserviceaccount.com"
+      },
+      "errors": {
+        "title": "Check the highlighted fields",
+        "text": "Some details are missing or don’t look right.",
+        "saveTitle": "Couldn’t save the push settings",
+        "required": "This field is required.",
+        "vapidInvalid": "This key looks incomplete. Paste the full public key.",
+        "emailInvalid": "Enter a valid email address.",
+        "privateKeyInvalid": "Paste the full private key, including the BEGIN and END lines."
+      },
+      "send": {
+        "title": "New notification",
+        "preview": "Preview",
+        "previewTitle": "Notification title",
+        "previewMessage": "Your message appears here.",
+        "previewHint": "Looks may vary by browser and device.",
+        "notSetUpTitle": "Set up web push first",
+        "notSetUpText": "Add your Firebase keys in Setup to start sending.",
+        "goToSetup": "Go to Setup",
+        "noSubscribersTitle": "No subscribers yet",
+        "noSubscribersText": "Notifications go to people who allowed them on your website.",
+        "subscribersError": "Couldn’t load the subscribers",
+        "all_one": "All subscribers · {{value}}",
+        "all_other": "All subscribers · {{value}}",
+        "button": "Send notification",
+        "failed": "Couldn’t send the notification",
+        "privateKeyFailed": "Firebase couldn’t read the private key. Check it in Setup.",
+        "fields": {
+          "title": "Title",
+          "titlePlaceholder": "e.g. New feature is live",
+          "message": "Message",
+          "messagePlaceholder": "Keep it short and clear",
+          "link": "Link",
+          "linkHint": "Opens when someone clicks the notification.",
+          "to": "Send to"
+        },
+        "errors": {
+          "titleRequired": "Add a title.",
+          "titleTooLong": "Keep the title under 50 characters.",
+          "messageRequired": "Add a message.",
+          "linkInvalid": "Enter a full link starting with https://"
+        }
+      },
+      "confirm": {
+        "title_one": "Send to {{value}} subscriber?",
+        "title_other": "Send to {{value}} subscribers?",
+        "text": "Notifications can’t be recalled once sent.",
+        "send": "Send now",
+        "sending": "Sending…"
+      },
+      "sent": {
+        "title": "Notification sent",
+        "text_one": "Sent to {{value}} subscriber.",
+        "text_other": "Sent to {{value}} subscribers."
+      }
     }
   }
 }

@@ -224,7 +224,7 @@
   height: 34px;
   border: 0.8px solid var(--omni-border);
   border-radius: 8px;
-  background: var(--omni-surface);
+  background: var(--omni-surface-solid);
   color: var(--omni-text);
 }
 
@@ -1112,7 +1112,7 @@
   padding: 24px;
   border: 1px solid var(--omni-border);
   border-radius: 16px;
-  background: var(--omni-surface);
+  background: var(--omni-surface-solid);
 }
 
 .omni-admin-plan-preview__note {
@@ -2597,7 +2597,7 @@
   padding: 12px;
   border: 1px solid var(--omni-border);
   border-radius: 12px;
-  background: var(--omni-surface);
+  background: var(--omni-surface-solid);
   transition: border-color 0.15s ease;
 
   &:hover,
@@ -2800,7 +2800,8 @@
 
 .omni-admin-general__card,
 .omni-admin-smtp__card,
-.omni-admin-social__card {
+.omni-admin-social__card,
+.omni-admin-push__card {
   .omni-input,
   .omni-textarea,
   .omni-select--field .omni-select__button {
@@ -4233,5 +4234,202 @@
 
   &.is-open .omni-icon:last-child {
     transform: rotate(180deg);
+  }
+}
+
+// ---------- Settings › Push notifications ----------
+// Tabs: compact underlined row (Figma "Setup · Send · History"), gap 16
+.omni-tabs.omni-admin-push__tabs {
+  gap: 16px;
+
+  .omni-tabs__tab {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 6px 0 10px;
+  }
+}
+
+.omni-admin-push__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.omni-admin-card.omni-admin-push__card {
+  gap: 14px;
+
+  &.is-disabled {
+    opacity: 0.6;
+  }
+}
+
+.omni-admin-push__section-head {
+  display: flex;
+  flex-direction: column;
+
+  .omni-admin-plan-form__subtitle {
+    margin: 0;
+  }
+}
+
+// Where to find the values in the Firebase console (PN-05)
+.omni-admin-push__path {
+  margin: 4px 0 0;
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: start;
+}
+
+// Subscribers: navy/50 tile, radius 10, padding 12 14
+.omni-admin-push__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-admin-push__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--omni-plan-soft-bg);
+}
+
+.omni-admin-push__stat-label {
+  color: var(--omni-text-muted);
+  font-size: 11px;
+}
+
+.omni-admin-push__stat-value {
+  color: var(--omni-text-strong);
+  font-family: var(--omni-font-brand);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.omni-btn.omni-admin-push__copy {
+  height: 26px;
+  margin-inline-end: -6px;
+}
+
+// Private key: blurred until 👁, the toggle sits in the top end corner (PN-03)
+.omni-admin-push__secret {
+  position: relative;
+
+  .omni-textarea {
+    padding-inline-end: 40px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 16px;
+    white-space: pre;
+  }
+
+  &.is-hidden .omni-textarea:not(:placeholder-shown) {
+    color: transparent;
+    text-shadow: 0 0 6px var(--omni-text-muted);
+  }
+
+  .omni-admin-gateway__eye {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 12px;
+  }
+}
+
+.omni-notice.omni-admin-push__notice .omni-notice__action {
+  margin-inline-start: auto;
+}
+
+// Send: form (flex 1) + preview (304) side by side, stacked under 992px
+.omni-admin-push__send {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 304px;
+  gap: 16px;
+  align-items: start;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omni-admin-push__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.omni-admin-push__counter {
+  color: var(--omni-text-subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.omni-admin-push__send-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.omni-admin-card.omni-admin-push__preview {
+  gap: 12px;
+  padding: 20px;
+}
+
+// Notification card: radius 12, padding 12, deep shadow
+.omni-admin-push__bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--omni-border);
+  border-radius: 12px;
+  background: var(--omni-surface-solid);
+  box-shadow: 0 6px 18px rgb(11 21 56 / 10%);
+}
+
+.omni-brand-logo.omni-admin-push__bubble-icon {
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.omni-admin-push__bubble-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+
+  strong {
+    color: var(--omni-text-strong);
+    font-weight: 600;
+  }
+
+  span {
+    color: var(--omni-text-muted);
+  }
+
+  .is-empty {
+    color: var(--omni-text-subtle);
+  }
+
+  small {
+    color: var(--omni-text-subtle);
+    font-size: 10px;
   }
 }

@@ -14,7 +14,8 @@
 //               /admin/website/contact-leads, /admin/settings/general,
 //               /admin/settings/appearance (+ /new, /:id/edit),
 //               /admin/settings/languages (+ /:code/edit), /admin/settings/smtp,
-//               /admin/settings/social-login, /admin/settings/updates
+//               /admin/settings/social-login, /admin/settings/push-notifications,
+//               /admin/settings/updates
 //               (AdminShell) while signed in;
 //               /admin → overview
 // <ToastProvider> lets any page show a toast (useToast).
@@ -99,6 +100,7 @@ import AdminLanguagesPage from '@/features/admin/pages/AdminLanguagesPage'
 import AdminTranslationsPage from '@/features/admin/pages/AdminTranslationsPage'
 import AdminSmtpPage from '@/features/admin/pages/AdminSmtpPage'
 import AdminSocialLoginPage from '@/features/admin/pages/AdminSocialLoginPage'
+import AdminPushNotificationsPage from '@/features/admin/pages/AdminPushNotificationsPage'
 import AdminUpdatesPage from '@/features/admin/pages/AdminUpdatesPage'
 import { ADMIN_ROUTES } from '@/features/admin/admin.routes'
 
@@ -231,6 +233,7 @@ function App() {
               <Route path={ADMIN_ROUTES.editTranslations} element={<AdminTranslationsPage />} />
               <Route path={ADMIN_ROUTES.smtp} element={<AdminSmtpPage />} />
               <Route path={ADMIN_ROUTES.socialLogin} element={<AdminSocialLoginPage />} />
+              <Route path={ADMIN_ROUTES.pushNotifications} element={<AdminPushNotificationsPage />} />
               <Route path={ADMIN_ROUTES.updates} element={<AdminUpdatesPage />} />
             </Route>
           </Route>

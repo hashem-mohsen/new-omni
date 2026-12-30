@@ -31,6 +31,7 @@ export const ADMIN_ROUTES = {
   editTranslations: '/admin/settings/languages/:code/edit',
   smtp: '/admin/settings/smtp',
   socialLogin: '/admin/settings/social-login',
+  pushNotifications: '/admin/settings/push-notifications',
   updates: '/admin/settings/updates',
   newPlan: '/admin/billing/plans/new',
   editPlan: '/admin/billing/plans/:id/edit',
